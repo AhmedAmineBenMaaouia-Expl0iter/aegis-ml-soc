@@ -336,3 +336,16 @@ cross-dataset generalisation as a limit. Still 29 pages.
 *test* scores (left over from before the switch to validation) and printed a self-contradiction
 ("its F1 0.9978 is lower than 0.9974"); it now compares validation scores and names the tie-break.
 Test suite: 235 pass.
+
+## Step 15 — Published on GitHub (2026-12-25)
+
+Public repository: https://github.com/AhmedAmineBenMaaouia-Expl0iter/aegis-ml-soc (434 files, ~30 MB).
+Before publishing, every file was audited for secrets and private data (5 parallel auditors + verifiers):
+- `.gitignore` was broken (Git does not allow a comment after a pattern on the same line), so the whole
+  11.7 GB `data/` folder, real-traffic captures included, would have been pushed. Fixed.
+- Removed real-traffic details: one real server IP and the PC's LAN IP in code/tests, program names in
+  this journal, the top programs/servers list in `reports/datasets/pc_real_flows.md` (the report
+  generator now only counts them), the unmasked real-traffic screenshot, the Wi-Fi adapter ID in logs.
+- Commits use the GitHub "noreply" e-mail, not a personal address.
+Datasets, captures, logs, the SOC database and trained model binaries stay local: re-download the
+datasets with `scripts/download_datasets.py` and retrain with `python -m aegis ml ...`.
