@@ -9,6 +9,8 @@
 ⚠️ **Educational lab.** It contains a deliberately vulnerable web application and attack simulators.
 Everything is locked to `127.0.0.0/8` (loopback): the tools refuse any other target. Never expose it to a network.
 
+**Équipe :** Ahmed Amine Ben Maaouia, Sadok Mahdi Jeridi, Hiba Hedfi — **Encadrant :** Dr Nader Karmous.
+
 ---
 
 ## What it does

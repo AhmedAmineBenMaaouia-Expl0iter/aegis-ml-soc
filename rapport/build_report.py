@@ -45,8 +45,8 @@ TITLE_PAGE = {
     "school": "Cycle ingénieur — Projet de cybersécurité",
     "title": "Détection et prévention des cyberattaques par Machine Learning avec le framework IDPS",
     "subtitle": "AEGIS : mini-SOC assisté par IA et IDPS à apprentissage automatique",
-    "author": "Réalisé par : [Nom Prénom]",
-    "supervisor": "Encadré par : [Nom de l'encadrant]",
+    "author": ["Réalisé par :", "Ahmed Amine Ben Maaouia", "Sadok Mahdi Jeridi", "Hiba Hedfi"],
+    "supervisor": ["Encadré par :", "Dr Nader Karmous"],
     "year": "Année universitaire 2026–2027",
 }
 
@@ -225,10 +225,18 @@ def title_page(doc: Document) -> None:
     for _ in range(10):
         doc.add_paragraph()
     for key in ("author", "supervisor", "year"):
-        p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_after = Pt(2)
-        add_inline(p, TITLE_PAGE[key], size=Pt(12))
+        lines = TITLE_PAGE[key] if isinstance(TITLE_PAGE[key], list) else [TITLE_PAGE[key]]
+        for i, text in enumerate(lines):
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.paragraph_format.space_after = Pt(2)
+            # the label line ("Réalisé par :") in grey, the names in bold
+            if len(lines) > 1 and i == 0:
+                add_inline(p, text, size=Pt(12), color=GREY)
+            else:
+                add_inline(p, f"**{text}**" if len(lines) > 1 else text, size=Pt(12))
+        if key != "year":
+            p.paragraph_format.space_after = Pt(10)
     doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
 
