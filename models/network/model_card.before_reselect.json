@@ -1,0 +1,1890 @@
+{
+  "format": "aegis-model-card/1",
+  "plane": "network",
+  "dataset": {
+    "name": "cic_combined",
+    "plane": "network",
+    "description": "Union of the prepared CIC flow datasets, for a network-plane model trained on more diverse traffic (two testbeds, two years).",
+    "created_at": "2026-12-11T10:24:31+00:00",
+    "preprocessing": [
+      "concatenate",
+      "zeroday_known_classes_to_test"
+    ],
+    "citation": [
+      "I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani. Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization. ICISSP 2018.",
+      "G. Engelen, V. Rimmer, W. Joosen. Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study. IEEE Security and Privacy Workshops (SPW) 2021.",
+      "L. Liu, G. Engelen, T. Lynar, D. Essam, W. Joosen. Error Prevalence in NIDS datasets: A Case Study on CIC-IDS-2017 and CSE-CIC-IDS-2018. IEEE Conference on Communications and Network Security (CNS) 2022."
+    ],
+    "n_features": 73,
+    "classes": [
+      "benign",
+      "dos",
+      "ddos",
+      "port_scan",
+      "brute_force",
+      "botnet"
+    ],
+    "splits": {
+      "train": 4003105,
+      "val": 857814,
+      "test": 857830,
+      "zeroday": 723,
+      "attempted": 9477
+    },
+    "counts": {
+      "train": {
+        "benign": 2399742,
+        "botnet": 100559,
+        "brute_force": 70789,
+        "ddos": 626599,
+        "dos": 680140,
+        "port_scan": 125276
+      },
+      "val": {
+        "benign": 514233,
+        "botnet": 21548,
+        "brute_force": 15170,
+        "ddos": 134271,
+        "dos": 145746,
+        "port_scan": 26846
+      },
+      "test": {
+        "benign": 514240,
+        "botnet": 21550,
+        "brute_force": 15171,
+        "ddos": 134274,
+        "dos": 145748,
+        "port_scan": 26847
+      },
+      "zeroday": {
+        "heartbleed": 11,
+        "infiltration": 325,
+        "web_attack": 387
+      },
+      "attempted": {
+        "botnet": 1215,
+        "brute_force": 83,
+        "ddos": 13,
+        "dos": 6160,
+        "infiltration": 46,
+        "web_attack": 1960
+      }
+    },
+    "nonfinite_values_replaced": {
+      "train": 0,
+      "val": 0,
+      "test": 0,
+      "zeroday": 0,
+      "attempted": 0
+    }
+  },
+  "profile": "standard",
+  "trained_at": "2026-12-19T04:34:27-08:00",
+  "seed": 42,
+  "supervised": {
+    "name": "lightgbm",
+    "display_name": "LightGBM",
+    "family": "boosting",
+    "kind": "supervised",
+    "threshold": 0.5,
+    "threshold_info": {
+      "threshold": 0.5,
+      "target_fpr": 0.01,
+      "effective_target_fpr": 0.008,
+      "val_fpr": 3.8892875408618275e-05,
+      "val_detection_rate": 0.9999068633015213,
+      "val_macro_f1_attacks": 0.9998987693226435,
+      "default_threshold_metrics": {
+        "threshold": 0.5,
+        "val_fpr": 3.8892875408618275e-05,
+        "val_detection_rate": 0.9999068633015213,
+        "val_macro_f1_attacks": 0.9998987693226435
+      },
+      "fpr_target_met_on_val": true,
+      "raised_above_default": false,
+      "strategy": "default 0.5 already meets the FPR target on validation",
+      "candidates": [
+        {
+          "threshold": 0.5,
+          "val_fpr": 3.8892875408618275e-05,
+          "val_detection_rate": 0.9999068633015213,
+          "val_macro_f1_attacks": 0.9998987693226435,
+          "goal_fpr": 0.008,
+          "retained": 1.0,
+          "accepted": true
+        }
+      ],
+      "n_benign_val": 514233,
+      "rule": "attack if P(attack) = 1 - P(benign) >= threshold, then type = most probable attack class"
+    },
+    "params": {
+      "n_estimators": 3000,
+      "learning_rate": 0.12806346644542044,
+      "num_leaves": 98,
+      "min_child_samples": 73,
+      "subsample": 0.6200523126706164,
+      "colsample_bytree": 0.522033712823052,
+      "reg_lambda": 0.004904861623339547,
+      "reg_alpha": 0.00043058053130081743
+    },
+    "device_trained_on": "cpu",
+    "train_rows": 4003105,
+    "fit_seconds": 233.7644406000618,
+    "hpo": null,
+    "metrics": {
+      "binary": {
+        "n": 857830,
+        "n_attack": 343590,
+        "n_benign": 514240,
+        "tp": 342863,
+        "fp": 25,
+        "fn": 727,
+        "tn": 514215,
+        "detection_rate": 0.9978841060566372,
+        "fpr": 4.861543248288737e-05,
+        "precision": 0.9999270898952428,
+        "f1": 0.9989045533869986,
+        "accuracy": 0.9991233694321718,
+        "roc_auc": 0.9999975673012472,
+        "pr_auc": 0.9999969173055008
+      },
+      "validation": {
+        "n": 857814,
+        "macro_f1_attacks": 0.9998987693226435,
+        "accuracy": 0.9999393807981684,
+        "detection_rate": 0.9999068633015213,
+        "fpr": 3.8892875408618275e-05,
+        "precision": 0.9999417875303068,
+        "roc_auc": 0.9999994175509449
+      },
+      "multiclass": {
+        "n": 857830,
+        "accuracy": 0.9991233694321718,
+        "balanced_accuracy": 0.9985404904857026,
+        "precision_macro": 0.9996142579224839,
+        "recall_macro": 0.9985404904857026,
+        "f1_macro": 0.9990764520438292,
+        "precision_weighted": 0.9991244640634209,
+        "recall_weighted": 0.9991233694321718,
+        "f1_weighted": 0.9991229986636865,
+        "macro_f1_attacks": 0.9990378779271758,
+        "mcc": 0.9985025609459387,
+        "per_class": {
+          "benign": {
+            "precision": 0.9985881905146599,
+            "recall": 0.9999513845675171,
+            "f1": 0.9992693226270961,
+            "support": 514240,
+            "predicted": 514942
+          },
+          "dos": {
+            "precision": 0.9999931133745154,
+            "recall": 0.9962949748881631,
+            "f1": 0.9981406187168551,
+            "support": 145748,
+            "predicted": 145209
+          },
+          "ddos": {
+            "precision": 1.0,
+            "recall": 0.9993520711381205,
+            "f1": 0.9996759305820957,
+            "support": 134274,
+            "predicted": 134187
+          },
+          "port_scan": {
+            "precision": 0.9991042436457284,
+            "recall": 0.9970946474466421,
+            "f1": 0.9980984340044743,
+            "support": 26847,
+            "predicted": 26793
+          },
+          "brute_force": {
+            "precision": 1.0,
+            "recall": 0.9985498648737723,
+            "f1": 0.9992744063324538,
+            "support": 15171,
+            "predicted": 15149
+          },
+          "botnet": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 21550,
+            "predicted": 21550
+          }
+        }
+      },
+      "confusion_matrix": [
+        [
+          514215,
+          1,
+          0,
+          24,
+          0,
+          0
+        ],
+        [
+          540,
+          145208,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          87,
+          0,
+          134187,
+          0,
+          0,
+          0
+        ],
+        [
+          78,
+          0,
+          0,
+          26769,
+          0,
+          0
+        ],
+        [
+          22,
+          0,
+          0,
+          0,
+          15149,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          21550
+        ]
+      ]
+    },
+    "latency": {
+      "n_calls": 500,
+      "p50_ms": 0.5041,
+      "p95_ms": 0.689415,
+      "p99_ms": 0.7969349999999997,
+      "mean_ms": 0.5288951999999999,
+      "max_ms": 1.3578,
+      "method": "predict_proba",
+      "threads": 1
+    },
+    "throughput": {
+      "device": {
+        "rows": 50000,
+        "seconds": 0.5694999999832362,
+        "us_per_sample": 11.389999999664724,
+        "device": "cpu"
+      },
+      "cpu": {
+        "rows": 50000,
+        "seconds": 0.5694999999832362,
+        "us_per_sample": 11.389999999664724,
+        "device": "cpu"
+      }
+    },
+    "size_kb": 1907.666015625,
+    "classes": [
+      "benign",
+      "dos",
+      "ddos",
+      "port_scan",
+      "brute_force",
+      "botnet"
+    ],
+    "extra_splits": {
+      "zeroday": {
+        "n": 723,
+        "threshold": 0.5,
+        "binary": {
+          "n": 723,
+          "n_attack": 723,
+          "n_benign": 0,
+          "tp": 2,
+          "fp": 0,
+          "fn": 721,
+          "tn": 0,
+          "detection_rate": 0.0027662517289073307,
+          "fpr": null,
+          "precision": 1.0,
+          "f1": 0.005517241379310345,
+          "accuracy": 0.0027662517289073307,
+          "roc_auc": null,
+          "pr_auc": null
+        },
+        "n_unknown_label": 723,
+        "unknown_labels": {
+          "heartbleed": {
+            "n": 11,
+            "flagged_rate": 0.0
+          },
+          "infiltration": {
+            "n": 325,
+            "flagged_rate": 0.0
+          },
+          "web_attack": {
+            "n": 387,
+            "flagged_rate": 0.00516795865633075
+          }
+        },
+        "per_label_flagged": {
+          "heartbleed": {
+            "n": 11,
+            "flagged_rate": 0.0
+          },
+          "infiltration": {
+            "n": 325,
+            "flagged_rate": 0.0
+          },
+          "web_attack": {
+            "n": 387,
+            "flagged_rate": 0.00516795865633075
+          }
+        },
+        "summary": {
+          "n": 723,
+          "n_attack": 723,
+          "n_benign": 0,
+          "detection_rate": 0.0027662517289073307,
+          "fpr": null,
+          "per_label": {
+            "heartbleed": {
+              "n": 11,
+              "flagged_rate": 0.0
+            },
+            "infiltration": {
+              "n": 325,
+              "flagged_rate": 0.0
+            },
+            "web_attack": {
+              "n": 387,
+              "flagged_rate": 0.00516795865633075
+            }
+          },
+          "per_raw_label": {
+            "Infiltration - Communication Victim Attacker": {
+              "n": 204,
+              "flagged_rate": 0.0
+            },
+            "Web Attack - Brute Force": {
+              "n": 204,
+              "flagged_rate": 0.0
+            },
+            "Web Attack - XSS": {
+              "n": 131,
+              "flagged_rate": 0.0
+            },
+            "Infiltration - Dropbox Download": {
+              "n": 85,
+              "flagged_rate": 0.0
+            },
+            "Web Attack - SQL": {
+              "n": 39,
+              "flagged_rate": 0.0
+            },
+            "Infiltration": {
+              "n": 36,
+              "flagged_rate": 0.0
+            },
+            "Web Attack - SQL Injection": {
+              "n": 13,
+              "flagged_rate": 0.15384615384615385
+            },
+            "Heartbleed": {
+              "n": 11,
+              "flagged_rate": 0.0
+            }
+          }
+        }
+      },
+      "attempted": {
+        "n": 9477,
+        "threshold": 0.5,
+        "binary": {
+          "n": 9477,
+          "n_attack": 9477,
+          "n_benign": 0,
+          "tp": 1498,
+          "fp": 0,
+          "fn": 7979,
+          "tn": 0,
+          "detection_rate": 0.15806689880763955,
+          "fpr": null,
+          "precision": 1.0,
+          "f1": 0.2729840546697039,
+          "accuracy": 0.15806689880763955,
+          "roc_auc": null,
+          "pr_auc": null
+        },
+        "n_unknown_label": 2006,
+        "multiclass": {
+          "n": 7471,
+          "accuracy": 0.05099718913130772,
+          "balanced_accuracy": 0.018434126114849007,
+          "precision_macro": 0.3333333333333333,
+          "recall_macro": 0.012289417409899339,
+          "f1_macro": 0.023336245813310036,
+          "precision_weighted": 0.8356311069468612,
+          "recall_weighted": 0.05099718913130772,
+          "f1_weighted": 0.09608046701505323,
+          "macro_f1_attacks": 0.028003494975972043,
+          "mcc": 0.029166409061067225,
+          "per_class": {
+            "benign": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "support": 0,
+              "predicted": 6015
+            },
+            "dos": {
+              "precision": 1.0,
+              "recall": 0.06168831168831169,
+              "f1": 0.1162079510703364,
+              "support": 6160,
+              "predicted": 380
+            },
+            "ddos": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 13,
+              "predicted": 0
+            },
+            "port_scan": {
+              "precision": 0.0,
+              "recall": null,
+              "f1": 0.0,
+              "support": 0,
+              "predicted": 1075
+            },
+            "brute_force": {
+              "precision": 1.0,
+              "recall": 0.012048192771084338,
+              "f1": 0.023809523809523808,
+              "support": 83,
+              "predicted": 1
+            },
+            "botnet": {
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1215,
+              "predicted": 0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5780,
+              380,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              52,
+              0,
+              0,
+              30,
+              1,
+              0
+            ],
+            [
+              170,
+              0,
+              0,
+              1045,
+              0,
+              0
+            ]
+          ]
+        },
+        "unknown_labels": {
+          "infiltration": {
+            "n": 46,
+            "flagged_rate": 0.8478260869565217
+          },
+          "web_attack": {
+            "n": 1960,
+            "flagged_rate": 0.001530612244897959
+          }
+        },
+        "per_label_flagged": {
+          "botnet": {
+            "n": 1215,
+            "flagged_rate": 0.8600823045267489
+          },
+          "brute_force": {
+            "n": 83,
+            "flagged_rate": 0.37349397590361444
+          },
+          "ddos": {
+            "n": 13,
+            "flagged_rate": 0.0
+          },
+          "dos": {
+            "n": 6160,
+            "flagged_rate": 0.06168831168831169
+          },
+          "infiltration": {
+            "n": 46,
+            "flagged_rate": 0.8478260869565217
+          },
+          "web_attack": {
+            "n": 1960,
+            "flagged_rate": 0.001530612244897959
+          }
+        },
+        "summary": {
+          "n": 9477,
+          "n_attack": 9477,
+          "n_benign": 0,
+          "detection_rate": 0.15806689880763955,
+          "fpr": null,
+          "per_label": {
+            "botnet": {
+              "n": 1215,
+              "flagged_rate": 0.8600823045267489
+            },
+            "brute_force": {
+              "n": 83,
+              "flagged_rate": 0.37349397590361444
+            },
+            "ddos": {
+              "n": 13,
+              "flagged_rate": 0.0
+            },
+            "dos": {
+              "n": 6160,
+              "flagged_rate": 0.06168831168831169
+            },
+            "infiltration": {
+              "n": 46,
+              "flagged_rate": 0.8478260869565217
+            },
+            "web_attack": {
+              "n": 1960,
+              "flagged_rate": 0.001530612244897959
+            }
+          },
+          "per_raw_label": {
+            "DoS Slowhttptest - Attempted": {
+              "n": 3368,
+              "flagged_rate": 0.05671021377672209
+            },
+            "DoS Slowloris - Attempted": {
+              "n": 1944,
+              "flagged_rate": 0.00051440329218107
+            },
+            "Web Attack - Brute Force - Attempted": {
+              "n": 1300,
+              "flagged_rate": 0.0
+            },
+            "Botnet - Attempted": {
+              "n": 1198,
+              "flagged_rate": 0.8580968280467446
+            },
+            "Web Attack - XSS - Attempted": {
+              "n": 655,
+              "flagged_rate": 0.004580152671755725
+            },
+            "DoS Hulk - Attempted": {
+              "n": 581,
+              "flagged_rate": 0.0017211703958691911
+            },
+            "DoS GoldenEye - Attempted": {
+              "n": 267,
+              "flagged_rate": 0.700374531835206
+            },
+            "Infiltration - Attempted": {
+              "n": 45,
+              "flagged_rate": 0.8666666666666667
+            },
+            "FTP-BruteForce - Attempted": {
+              "n": 44,
+              "flagged_rate": 0.6363636363636364
+            },
+            "SSH-Patator - Attempted": {
+              "n": 27,
+              "flagged_rate": 0.07407407407407407
+            },
+            "Botnet Ares - Attempted": {
+              "n": 17,
+              "flagged_rate": 1.0
+            },
+            "DDoS-LOIC-UDP - Attempted": {
+              "n": 13,
+              "flagged_rate": 0.0
+            },
+            "FTP-Patator - Attempted": {
+              "n": 12,
+              "flagged_rate": 0.08333333333333333
+            },
+            "Web Attack - SQL Injection - Attempted": {
+              "n": 5,
+              "flagged_rate": 0.0
+            },
+            "Infiltration - Dropbox Download - Attempted": {
+              "n": 1,
+              "flagged_rate": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "anomaly": {
+    "name": "ocsvm",
+    "display_name": "One-Class SVM",
+    "family": "kernel",
+    "kind": "anomaly",
+    "threshold": -10.424222568850041,
+    "threshold_info": {
+      "threshold": -10.424222568850041,
+      "target_fpr": 0.01,
+      "val_fpr": 0.01,
+      "n_benign_val": 300000,
+      "rule": "anomaly if anomaly_score = -score_samples(x) >= threshold"
+    },
+    "params": {
+      "nu": 0.01,
+      "gamma_scale": 1.0
+    },
+    "device_trained_on": "cpu",
+    "train_rows": 20000,
+    "fit_seconds": 0.484826699947007,
+    "hpo": null,
+    "metrics": {
+      "binary": {
+        "n": 300000,
+        "n_attack": 128907,
+        "n_benign": 171093,
+        "tp": 9879,
+        "fp": 1263,
+        "fn": 119028,
+        "tn": 169830,
+        "detection_rate": 0.07663664502315623,
+        "fpr": 0.007381950167452789,
+        "precision": 0.886645126548196,
+        "f1": 0.14107919371077265,
+        "accuracy": 0.59903,
+        "roc_auc": 0.47635883610505464,
+        "pr_auc": 0.5003108781860015
+      },
+      "validation": null
+    },
+    "latency": {
+      "n_calls": 500,
+      "p50_ms": 0.2944,
+      "p95_ms": 0.459715,
+      "p99_ms": 0.5839559999999998,
+      "mean_ms": 0.3164316,
+      "max_ms": 0.7379,
+      "method": "score_samples",
+      "threads": 1
+    },
+    "throughput": {
+      "device": {
+        "rows": 50000,
+        "seconds": 1.0807600000407547,
+        "us_per_sample": 21.615200000815094,
+        "device": "cpu"
+      },
+      "cpu": {
+        "rows": 50000,
+        "seconds": 1.0807600000407547,
+        "us_per_sample": 21.615200000815094,
+        "device": "cpu"
+      }
+    },
+    "size_kb": 44.759765625,
+    "extra_splits": {
+      "zeroday": {
+        "n": 723,
+        "n_attack": 723,
+        "n_benign": 0,
+        "detection_rate": 0.6127247579529738,
+        "fpr": null,
+        "per_label": {
+          "heartbleed": {
+            "n": 11,
+            "flagged_rate": 1.0
+          },
+          "infiltration": {
+            "n": 325,
+            "flagged_rate": 0.3230769230769231
+          },
+          "web_attack": {
+            "n": 387,
+            "flagged_rate": 0.8449612403100775
+          }
+        },
+        "per_raw_label": {
+          "Infiltration - Communication Victim Attacker": {
+            "n": 204,
+            "flagged_rate": 0.38235294117647056
+          },
+          "Web Attack - Brute Force": {
+            "n": 204,
+            "flagged_rate": 0.9754901960784313
+          },
+          "Web Attack - XSS": {
+            "n": 131,
+            "flagged_rate": 0.9770992366412213
+          },
+          "Infiltration - Dropbox Download": {
+            "n": 85,
+            "flagged_rate": 0.047058823529411764
+          },
+          "Web Attack - SQL": {
+            "n": 39,
+            "flagged_rate": 0.0
+          },
+          "Infiltration": {
+            "n": 36,
+            "flagged_rate": 0.6388888888888888
+          },
+          "Web Attack - SQL Injection": {
+            "n": 13,
+            "flagged_rate": 0.0
+          },
+          "Heartbleed": {
+            "n": 11,
+            "flagged_rate": 1.0
+          }
+        }
+      },
+      "attempted": {
+        "n": 9477,
+        "n_attack": 9477,
+        "n_benign": 0,
+        "detection_rate": 0.07702859554711407,
+        "fpr": null,
+        "per_label": {
+          "botnet": {
+            "n": 1215,
+            "flagged_rate": 0.0
+          },
+          "brute_force": {
+            "n": 83,
+            "flagged_rate": 0.6024096385542169
+          },
+          "ddos": {
+            "n": 13,
+            "flagged_rate": 1.0
+          },
+          "dos": {
+            "n": 6160,
+            "flagged_rate": 0.10811688311688311
+          },
+          "infiltration": {
+            "n": 46,
+            "flagged_rate": 0.021739130434782608
+          },
+          "web_attack": {
+            "n": 1960,
+            "flagged_rate": 0.0
+          }
+        },
+        "per_raw_label": {
+          "DoS Slowhttptest - Attempted": {
+            "n": 3368,
+            "flagged_rate": 0.1668646080760095
+          },
+          "DoS Slowloris - Attempted": {
+            "n": 1944,
+            "flagged_rate": 0.03909465020576132
+          },
+          "Web Attack - Brute Force - Attempted": {
+            "n": 1300,
+            "flagged_rate": 0.0
+          },
+          "Botnet - Attempted": {
+            "n": 1198,
+            "flagged_rate": 0.0
+          },
+          "Web Attack - XSS - Attempted": {
+            "n": 655,
+            "flagged_rate": 0.0
+          },
+          "DoS Hulk - Attempted": {
+            "n": 581,
+            "flagged_rate": 0.04475043029259897
+          },
+          "DoS GoldenEye - Attempted": {
+            "n": 267,
+            "flagged_rate": 0.00749063670411985
+          },
+          "Infiltration - Attempted": {
+            "n": 45,
+            "flagged_rate": 0.022222222222222223
+          },
+          "FTP-BruteForce - Attempted": {
+            "n": 44,
+            "flagged_rate": 0.9772727272727273
+          },
+          "SSH-Patator - Attempted": {
+            "n": 27,
+            "flagged_rate": 0.25925925925925924
+          },
+          "Botnet Ares - Attempted": {
+            "n": 17,
+            "flagged_rate": 0.0
+          },
+          "DDoS-LOIC-UDP - Attempted": {
+            "n": 13,
+            "flagged_rate": 1.0
+          },
+          "FTP-Patator - Attempted": {
+            "n": 12,
+            "flagged_rate": 0.0
+          },
+          "Web Attack - SQL Injection - Attempted": {
+            "n": 5,
+            "flagged_rate": 0.0
+          },
+          "Infiltration - Dropbox Download - Attempted": {
+            "n": 1,
+            "flagged_rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "selection": {
+    "supervised": {
+      "constraints": {
+        "max_fpr": 0.01,
+        "max_latency_ms": 5.0
+      },
+      "selection_split": "validation",
+      "selected": "lightgbm",
+      "constraints_met": true,
+      "flagged": false,
+      "justification": "LightGBM selected on the validation split: it meets both hard constraints (validation FPR 0.00 % <= 1.00 %, p99 single-sample CPU latency 0.797 ms <= 5 ms) and has the best validation macro-F1 over attack classes (0.9999) among 1 eligible model(s). Reported on the untouched test split: macro-F1 0.9990, FPR 0.00 %.",
+      "selected_metrics": {
+        "name": "lightgbm",
+        "display_name": "LightGBM",
+        "eligible": true,
+        "violations": [],
+        "sel_macro_f1_attacks": 0.9998987693226435,
+        "sel_fpr": 3.8892875408618275e-05,
+        "macro_f1_attacks": 0.9990378779271758,
+        "detection_rate": 0.9978841060566372,
+        "fpr": 4.861543248288737e-05,
+        "latency_p99_ms": 0.7969349999999997,
+        "rank_by_macro_f1": 1
+      }
+    },
+    "anomaly": {
+      "selected": "ocsvm",
+      "criterion": "zeroday_detection_rate",
+      "flagged": false,
+      "constraints": {
+        "max_test_fpr": 0.02
+      },
+      "justification": "One-Class SVM selected: best zero-day detection rate (61.27 %) at the threshold calibrated on benign validation traffic (test FPR 0.74 %).",
+      "selected_metrics": {
+        "name": "ocsvm",
+        "display_name": "One-Class SVM",
+        "eligible": true,
+        "violations": [],
+        "zeroday_detection_rate": 0.6127247579529738,
+        "test_detection_rate": 0.07663664502315623,
+        "test_fpr": 0.007381950167452789,
+        "latency_p99_ms": 0.5839559999999998
+      }
+    },
+    "supervised_ranking": [
+      {
+        "name": "lightgbm",
+        "display_name": "LightGBM",
+        "eligible": true,
+        "violations": [],
+        "sel_macro_f1_attacks": 0.9998987693226435,
+        "sel_fpr": 3.8892875408618275e-05,
+        "macro_f1_attacks": 0.9990378779271758,
+        "detection_rate": 0.9978841060566372,
+        "fpr": 4.861543248288737e-05,
+        "latency_p99_ms": 0.7969349999999997,
+        "rank_by_macro_f1": 1
+      }
+    ],
+    "anomaly_ranking": [
+      {
+        "name": "ocsvm",
+        "display_name": "One-Class SVM",
+        "eligible": true,
+        "violations": [],
+        "zeroday_detection_rate": 0.6127247579529738,
+        "test_detection_rate": 0.07663664502315623,
+        "test_fpr": 0.007381950167452789,
+        "latency_p99_ms": 0.5839559999999998
+      }
+    ],
+    "weighted_scores": [
+      {
+        "name": "lightgbm",
+        "display_name": "LightGBM",
+        "score": 1.0,
+        "normalized": {
+          "detection_rate": 1.0,
+          "one_minus_fpr": 1.0,
+          "macro_f1_attacks": 1.0,
+          "latency": 1.0
+        },
+        "detection_rate": 0.9978841060566372,
+        "fpr": 4.861543248288737e-05,
+        "macro_f1_attacks": 0.9990378779271758,
+        "latency_p99_ms": 0.7969349999999997,
+        "rank": 1
+      }
+    ]
+  },
+  "hybrid": {
+    "supervised": "lightgbm",
+    "anomaly": "ocsvm",
+    "rule": "alert when the supervised model predicts an attack OR the anomaly score reaches its threshold",
+    "test": {
+      "supervised": {
+        "n": 300000,
+        "n_attack": 128907,
+        "n_benign": 171093,
+        "detection_rate": 0.9978046188337328,
+        "fpr": 4.091342135563699e-05,
+        "per_label": {
+          "benign": {
+            "n": 171093,
+            "flagged_rate": 4.091342135563699e-05
+          },
+          "botnet": {
+            "n": 10397,
+            "flagged_rate": 1.0
+          },
+          "brute_force": {
+            "n": 8317,
+            "flagged_rate": 0.9985571720572322
+          },
+          "ddos": {
+            "n": 47163,
+            "flagged_rate": 0.9993215020248924
+          },
+          "dos": {
+            "n": 50905,
+            "flagged_rate": 0.9960514684215696
+          },
+          "port_scan": {
+            "n": 12125,
+            "flagged_rate": 0.9968659793814433
+          }
+        }
+      },
+      "anomaly": {
+        "n": 300000,
+        "n_attack": 128907,
+        "n_benign": 171093,
+        "detection_rate": 0.07663664502315623,
+        "fpr": 0.007381950167452789,
+        "per_label": {
+          "benign": {
+            "n": 171093,
+            "flagged_rate": 0.007381950167452789
+          },
+          "botnet": {
+            "n": 10397,
+            "flagged_rate": 0.01654323362508416
+          },
+          "brute_force": {
+            "n": 8317,
+            "flagged_rate": 0.009979559937477456
+          },
+          "ddos": {
+            "n": 47163,
+            "flagged_rate": 0.10281364629052435
+          },
+          "dos": {
+            "n": 50905,
+            "flagged_rate": 0.023632256163441705
+          },
+          "port_scan": {
+            "n": 12125,
+            "flagged_rate": 0.2945979381443299
+          }
+        }
+      },
+      "hybrid": {
+        "n": 300000,
+        "n_attack": 128907,
+        "n_benign": 171093,
+        "detection_rate": 0.9982778282017268,
+        "fpr": 0.007417018814329049,
+        "per_label": {
+          "benign": {
+            "n": 171093,
+            "flagged_rate": 0.007417018814329049
+          },
+          "botnet": {
+            "n": 10397,
+            "flagged_rate": 1.0
+          },
+          "brute_force": {
+            "n": 8317,
+            "flagged_rate": 0.9985571720572322
+          },
+          "ddos": {
+            "n": 47163,
+            "flagged_rate": 0.999427517333503
+          },
+          "dos": {
+            "n": 50905,
+            "flagged_rate": 0.9968765347215401
+          },
+          "port_scan": {
+            "n": 12125,
+            "flagged_rate": 0.998020618556701
+          }
+        }
+      }
+    },
+    "zeroday": {
+      "supervised": {
+        "n": 723,
+        "n_attack": 723,
+        "n_benign": 0,
+        "detection_rate": 0.0027662517289073307,
+        "fpr": null,
+        "per_label": {
+          "heartbleed": {
+            "n": 11,
+            "flagged_rate": 0.0
+          },
+          "infiltration": {
+            "n": 325,
+            "flagged_rate": 0.0
+          },
+          "web_attack": {
+            "n": 387,
+            "flagged_rate": 0.00516795865633075
+          }
+        },
+        "per_raw_label": {
+          "Infiltration - Communication Victim Attacker": {
+            "n": 204,
+            "flagged_rate": 0.0
+          },
+          "Web Attack - Brute Force": {
+            "n": 204,
+            "flagged_rate": 0.0
+          },
+          "Web Attack - XSS": {
+            "n": 131,
+            "flagged_rate": 0.0
+          },
+          "Infiltration - Dropbox Download": {
+            "n": 85,
+            "flagged_rate": 0.0
+          },
+          "Web Attack - SQL": {
+            "n": 39,
+            "flagged_rate": 0.0
+          },
+          "Infiltration": {
+            "n": 36,
+            "flagged_rate": 0.0
+          },
+          "Web Attack - SQL Injection": {
+            "n": 13,
+            "flagged_rate": 0.15384615384615385
+          },
+          "Heartbleed": {
+            "n": 11,
+            "flagged_rate": 0.0
+          }
+        }
+      },
+      "anomaly": {
+        "n": 723,
+        "n_attack": 723,
+        "n_benign": 0,
+        "detection_rate": 0.6127247579529738,
+        "fpr": null,
+        "per_label": {
+          "heartbleed": {
+            "n": 11,
+            "flagged_rate": 1.0
+          },
+          "infiltration": {
+            "n": 325,
+            "flagged_rate": 0.3230769230769231
+          },
+          "web_attack": {
+            "n": 387,
+            "flagged_rate": 0.8449612403100775
+          }
+        },
+        "per_raw_label": {
+          "Infiltration - Communication Victim Attacker": {
+            "n": 204,
+            "flagged_rate": 0.38235294117647056
+          },
+          "Web Attack - Brute Force": {
+            "n": 204,
+            "flagged_rate": 0.9754901960784313
+          },
+          "Web Attack - XSS": {
+            "n": 131,
+            "flagged_rate": 0.9770992366412213
+          },
+          "Infiltration - Dropbox Download": {
+            "n": 85,
+            "flagged_rate": 0.047058823529411764
+          },
+          "Web Attack - SQL": {
+            "n": 39,
+            "flagged_rate": 0.0
+          },
+          "Infiltration": {
+            "n": 36,
+            "flagged_rate": 0.6388888888888888
+          },
+          "Web Attack - SQL Injection": {
+            "n": 13,
+            "flagged_rate": 0.0
+          },
+          "Heartbleed": {
+            "n": 11,
+            "flagged_rate": 1.0
+          }
+        }
+      },
+      "hybrid": {
+        "n": 723,
+        "n_attack": 723,
+        "n_benign": 0,
+        "detection_rate": 0.6154910096818811,
+        "fpr": null,
+        "per_label": {
+          "heartbleed": {
+            "n": 11,
+            "flagged_rate": 1.0
+          },
+          "infiltration": {
+            "n": 325,
+            "flagged_rate": 0.3230769230769231
+          },
+          "web_attack": {
+            "n": 387,
+            "flagged_rate": 0.8501291989664083
+          }
+        },
+        "per_raw_label": {
+          "Infiltration - Communication Victim Attacker": {
+            "n": 204,
+            "flagged_rate": 0.38235294117647056
+          },
+          "Web Attack - Brute Force": {
+            "n": 204,
+            "flagged_rate": 0.9754901960784313
+          },
+          "Web Attack - XSS": {
+            "n": 131,
+            "flagged_rate": 0.9770992366412213
+          },
+          "Infiltration - Dropbox Download": {
+            "n": 85,
+            "flagged_rate": 0.047058823529411764
+          },
+          "Web Attack - SQL": {
+            "n": 39,
+            "flagged_rate": 0.0
+          },
+          "Infiltration": {
+            "n": 36,
+            "flagged_rate": 0.6388888888888888
+          },
+          "Web Attack - SQL Injection": {
+            "n": 13,
+            "flagged_rate": 0.15384615384615385
+          },
+          "Heartbleed": {
+            "n": 11,
+            "flagged_rate": 1.0
+          }
+        }
+      }
+    },
+    "attempted": {
+      "supervised": {
+        "n": 9477,
+        "n_attack": 9477,
+        "n_benign": 0,
+        "detection_rate": 0.15806689880763955,
+        "fpr": null,
+        "per_label": {
+          "botnet": {
+            "n": 1215,
+            "flagged_rate": 0.8600823045267489
+          },
+          "brute_force": {
+            "n": 83,
+            "flagged_rate": 0.37349397590361444
+          },
+          "ddos": {
+            "n": 13,
+            "flagged_rate": 0.0
+          },
+          "dos": {
+            "n": 6160,
+            "flagged_rate": 0.06168831168831169
+          },
+          "infiltration": {
+            "n": 46,
+            "flagged_rate": 0.8478260869565217
+          },
+          "web_attack": {
+            "n": 1960,
+            "flagged_rate": 0.001530612244897959
+          }
+        },
+        "per_raw_label": {
+          "DoS Slowhttptest - Attempted": {
+            "n": 3368,
+            "flagged_rate": 0.05671021377672209
+          },
+          "DoS Slowloris - Attempted": {
+            "n": 1944,
+            "flagged_rate": 0.00051440329218107
+          },
+          "Web Attack - Brute Force - Attempted": {
+            "n": 1300,
+            "flagged_rate": 0.0
+          },
+          "Botnet - Attempted": {
+            "n": 1198,
+            "flagged_rate": 0.8580968280467446
+          },
+          "Web Attack - XSS - Attempted": {
+            "n": 655,
+            "flagged_rate": 0.004580152671755725
+          },
+          "DoS Hulk - Attempted": {
+            "n": 581,
+            "flagged_rate": 0.0017211703958691911
+          },
+          "DoS GoldenEye - Attempted": {
+            "n": 267,
+            "flagged_rate": 0.700374531835206
+          },
+          "Infiltration - Attempted": {
+            "n": 45,
+            "flagged_rate": 0.8666666666666667
+          },
+          "FTP-BruteForce - Attempted": {
+            "n": 44,
+            "flagged_rate": 0.6363636363636364
+          },
+          "SSH-Patator - Attempted": {
+            "n": 27,
+            "flagged_rate": 0.07407407407407407
+          },
+          "Botnet Ares - Attempted": {
+            "n": 17,
+            "flagged_rate": 1.0
+          },
+          "DDoS-LOIC-UDP - Attempted": {
+            "n": 13,
+            "flagged_rate": 0.0
+          },
+          "FTP-Patator - Attempted": {
+            "n": 12,
+            "flagged_rate": 0.08333333333333333
+          },
+          "Web Attack - SQL Injection - Attempted": {
+            "n": 5,
+            "flagged_rate": 0.0
+          },
+          "Infiltration - Dropbox Download - Attempted": {
+            "n": 1,
+            "flagged_rate": 0.0
+          }
+        }
+      },
+      "anomaly": {
+        "n": 9477,
+        "n_attack": 9477,
+        "n_benign": 0,
+        "detection_rate": 0.07702859554711407,
+        "fpr": null,
+        "per_label": {
+          "botnet": {
+            "n": 1215,
+            "flagged_rate": 0.0
+          },
+          "brute_force": {
+            "n": 83,
+            "flagged_rate": 0.6024096385542169
+          },
+          "ddos": {
+            "n": 13,
+            "flagged_rate": 1.0
+          },
+          "dos": {
+            "n": 6160,
+            "flagged_rate": 0.10811688311688311
+          },
+          "infiltration": {
+            "n": 46,
+            "flagged_rate": 0.021739130434782608
+          },
+          "web_attack": {
+            "n": 1960,
+            "flagged_rate": 0.0
+          }
+        },
+        "per_raw_label": {
+          "DoS Slowhttptest - Attempted": {
+            "n": 3368,
+            "flagged_rate": 0.1668646080760095
+          },
+          "DoS Slowloris - Attempted": {
+            "n": 1944,
+            "flagged_rate": 0.03909465020576132
+          },
+          "Web Attack - Brute Force - Attempted": {
+            "n": 1300,
+            "flagged_rate": 0.0
+          },
+          "Botnet - Attempted": {
+            "n": 1198,
+            "flagged_rate": 0.0
+          },
+          "Web Attack - XSS - Attempted": {
+            "n": 655,
+            "flagged_rate": 0.0
+          },
+          "DoS Hulk - Attempted": {
+            "n": 581,
+            "flagged_rate": 0.04475043029259897
+          },
+          "DoS GoldenEye - Attempted": {
+            "n": 267,
+            "flagged_rate": 0.00749063670411985
+          },
+          "Infiltration - Attempted": {
+            "n": 45,
+            "flagged_rate": 0.022222222222222223
+          },
+          "FTP-BruteForce - Attempted": {
+            "n": 44,
+            "flagged_rate": 0.9772727272727273
+          },
+          "SSH-Patator - Attempted": {
+            "n": 27,
+            "flagged_rate": 0.25925925925925924
+          },
+          "Botnet Ares - Attempted": {
+            "n": 17,
+            "flagged_rate": 0.0
+          },
+          "DDoS-LOIC-UDP - Attempted": {
+            "n": 13,
+            "flagged_rate": 1.0
+          },
+          "FTP-Patator - Attempted": {
+            "n": 12,
+            "flagged_rate": 0.0
+          },
+          "Web Attack - SQL Injection - Attempted": {
+            "n": 5,
+            "flagged_rate": 0.0
+          },
+          "Infiltration - Dropbox Download - Attempted": {
+            "n": 1,
+            "flagged_rate": 0.0
+          }
+        }
+      },
+      "hybrid": {
+        "n": 9477,
+        "n_attack": 9477,
+        "n_benign": 0,
+        "detection_rate": 0.21188139706658224,
+        "fpr": null,
+        "per_label": {
+          "botnet": {
+            "n": 1215,
+            "flagged_rate": 0.8600823045267489
+          },
+          "brute_force": {
+            "n": 83,
+            "flagged_rate": 0.6506024096385542
+          },
+          "ddos": {
+            "n": 13,
+            "flagged_rate": 1.0
+          },
+          "dos": {
+            "n": 6160,
+            "flagged_rate": 0.13847402597402597
+          },
+          "infiltration": {
+            "n": 46,
+            "flagged_rate": 0.8695652173913043
+          },
+          "web_attack": {
+            "n": 1960,
+            "flagged_rate": 0.001530612244897959
+          }
+        },
+        "per_raw_label": {
+          "DoS Slowhttptest - Attempted": {
+            "n": 3368,
+            "flagged_rate": 0.1668646080760095
+          },
+          "DoS Slowloris - Attempted": {
+            "n": 1944,
+            "flagged_rate": 0.03960905349794239
+          },
+          "Web Attack - Brute Force - Attempted": {
+            "n": 1300,
+            "flagged_rate": 0.0
+          },
+          "Botnet - Attempted": {
+            "n": 1198,
+            "flagged_rate": 0.8580968280467446
+          },
+          "Web Attack - XSS - Attempted": {
+            "n": 655,
+            "flagged_rate": 0.004580152671755725
+          },
+          "DoS Hulk - Attempted": {
+            "n": 581,
+            "flagged_rate": 0.04647160068846816
+          },
+          "DoS GoldenEye - Attempted": {
+            "n": 267,
+            "flagged_rate": 0.700374531835206
+          },
+          "Infiltration - Attempted": {
+            "n": 45,
+            "flagged_rate": 0.8888888888888888
+          },
+          "FTP-BruteForce - Attempted": {
+            "n": 44,
+            "flagged_rate": 1.0
+          },
+          "SSH-Patator - Attempted": {
+            "n": 27,
+            "flagged_rate": 0.3333333333333333
+          },
+          "Botnet Ares - Attempted": {
+            "n": 17,
+            "flagged_rate": 1.0
+          },
+          "DDoS-LOIC-UDP - Attempted": {
+            "n": 13,
+            "flagged_rate": 1.0
+          },
+          "FTP-Patator - Attempted": {
+            "n": 12,
+            "flagged_rate": 0.08333333333333333
+          },
+          "Web Attack - SQL Injection - Attempted": {
+            "n": 5,
+            "flagged_rate": 0.0
+          },
+          "Infiltration - Dropbox Download - Attempted": {
+            "n": 1,
+            "flagged_rate": 0.0
+          }
+        }
+      }
+    },
+    "latency_p99_ms_upper_bound": 1.3808909999999996
+  },
+  "comparison": {
+    "supervised": [
+      {
+        "name": "lightgbm",
+        "display_name": "LightGBM",
+        "family": "boosting",
+        "kind": "supervised",
+        "status": "ok",
+        "error": null,
+        "hpo_seconds": 0.0,
+        "device": "cpu",
+        "train_rows": 4003105,
+        "train_subsampled": false,
+        "fit_seconds": 233.7644406000618,
+        "eval_rows": 857830,
+        "eval_subsampled": false,
+        "threshold": 0.5,
+        "macro_f1_attacks": 0.9990378779271758,
+        "detection_rate": 0.9978841060566372,
+        "fpr": 4.861543248288737e-05,
+        "precision": 0.9999270898952428,
+        "f1_attack": 0.9989045533869986,
+        "roc_auc": 0.9999975673012472,
+        "pr_auc": 0.9999969173055008,
+        "accuracy": 0.9991233694321718,
+        "balanced_accuracy": 0.9985404904857026,
+        "precision_macro": 0.9996142579224839,
+        "recall_macro": 0.9985404904857026,
+        "f1_macro": 0.9990764520438292,
+        "f1_weighted": 0.9991229986636865,
+        "mcc": 0.9985025609459387,
+        "val_macro_f1_attacks": 0.9998987693226435,
+        "val_detection_rate": 0.9999068633015213,
+        "val_fpr": 3.8892875408618275e-05,
+        "zeroday_flagged_rate": 0.0027662517289073307,
+        "attempted_detection_rate": 0.15806689880763955,
+        "attempted_macro_f1_attacks": 0.028003494975972043,
+        "throughput_device": "cpu",
+        "throughput_device_us": 11.389999999664724,
+        "throughput_cpu_us": 11.389999999664724,
+        "latency_p50_ms": 0.5041,
+        "latency_p95_ms": 0.689415,
+        "latency_p99_ms": 0.7969349999999997,
+        "latency_mean_ms": 0.5288951999999999,
+        "size_kb": 1907.666015625
+      }
+    ],
+    "anomaly": [
+      {
+        "name": "ocsvm",
+        "display_name": "One-Class SVM",
+        "family": "kernel",
+        "kind": "anomaly",
+        "status": "ok",
+        "error": null,
+        "device": "cpu",
+        "train_rows": 20000,
+        "fit_seconds": 0.484826699947007,
+        "train_subsampled": true,
+        "eval_rows": 300000,
+        "eval_subsampled": true,
+        "threshold": -10.424222568850041,
+        "test_detection_rate": 0.07663664502315623,
+        "test_fpr": 0.007381950167452789,
+        "test_precision": 0.886645126548196,
+        "test_f1": 0.14107919371077265,
+        "test_roc_auc": 0.47635883610505464,
+        "test_pr_auc": 0.5003108781860015,
+        "zeroday_detection_rate": 0.6127247579529738,
+        "attempted_detection_rate": 0.07702859554711407,
+        "throughput_device": "cpu",
+        "throughput_device_us": 21.615200000815094,
+        "throughput_cpu_us": 21.615200000815094,
+        "latency_p50_ms": 0.2944,
+        "latency_p95_ms": 0.459715,
+        "latency_p99_ms": 0.5839559999999998,
+        "latency_mean_ms": 0.3164316,
+        "size_kb": 44.759765625
+      }
+    ]
+  },
+  "feature_importance": {
+    "supervised": {
+      "model": "lightgbm",
+      "method": "built-in (impurity decrease / gain)",
+      "top": [
+        {
+          "feature": "Dst Port",
+          "importance": 0.1524872660536352
+        },
+        {
+          "feature": "Packet Length Mean",
+          "importance": 0.09987806710007499
+        },
+        {
+          "feature": "Bwd Header Length",
+          "importance": 0.0850478986826546
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "importance": 0.0767445477702891
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "importance": 0.06938842502574072
+        },
+        {
+          "feature": "Fwd PSH Flags",
+          "importance": 0.05192554563086837
+        },
+        {
+          "feature": "Flow Bytes/s",
+          "importance": 0.05038585463739863
+        },
+        {
+          "feature": "Packet Length Std",
+          "importance": 0.03966524736548991
+        },
+        {
+          "feature": "Fwd Packet Length Std",
+          "importance": 0.03738354654138939
+        },
+        {
+          "feature": "SYN Flag Count",
+          "importance": 0.03653702180578143
+        },
+        {
+          "feature": "Average Packet Size",
+          "importance": 0.032855290501044965
+        },
+        {
+          "feature": "Fwd Seg Size Min",
+          "importance": 0.027608795046124946
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "importance": 0.021054212647260487
+        },
+        {
+          "feature": "Bwd IAT Total",
+          "importance": 0.017472735035211028
+        },
+        {
+          "feature": "Packet Length Variance",
+          "importance": 0.01712379546574563
+        },
+        {
+          "feature": "Bwd IAT Mean",
+          "importance": 0.015722639659623734
+        },
+        {
+          "feature": "ACK Flag Count",
+          "importance": 0.015473976297720899
+        },
+        {
+          "feature": "Fwd Packet Length Max",
+          "importance": 0.014213766644124617
+        },
+        {
+          "feature": "CWR Flag Count",
+          "importance": 0.013420131502908893
+        },
+        {
+          "feature": "Bwd Packet Length Mean",
+          "importance": 0.012012940641206542
+        }
+      ]
+    },
+    "anomaly": {
+      "model": "ocsvm",
+      "method": "permutation importance on 5,000 validation rows (drop of ROC-AUC attack vs benign, base 0.5036)",
+      "top": [
+        {
+          "feature": "Fwd Seg Size Min",
+          "importance": 0.05426560686600721,
+          "std": 0.0008691213403826289
+        },
+        {
+          "feature": "Dst Port",
+          "importance": 0.03873077695441546,
+          "std": 0.0017814184710956639
+        },
+        {
+          "feature": "CWR Flag Count",
+          "importance": 0.03774729240472596,
+          "std": 0.00036560587645376923
+        },
+        {
+          "feature": "Fwd Act Data Pkts",
+          "importance": 0.033103477122351975,
+          "std": 0.001674623956106114
+        },
+        {
+          "feature": "FWD Init Win Bytes",
+          "importance": 0.03207476060562633,
+          "std": 0.0012792116686931897
+        },
+        {
+          "feature": "Bwd Packet Length Std",
+          "importance": 0.02841832079483751,
+          "std": 0.0004273231530721559
+        },
+        {
+          "feature": "RST Flag Count",
+          "importance": 0.026275827885502256,
+          "std": 0.0002907656810109377
+        },
+        {
+          "feature": "Bwd Packet Length Max",
+          "importance": 0.02474221021224332,
+          "std": 0.001252892730990346
+        },
+        {
+          "feature": "Active Mean",
+          "importance": 0.023452639806768167,
+          "std": 0.0017193241189823714
+        },
+        {
+          "feature": "Fwd PSH Flags",
+          "importance": 0.02311607506280054,
+          "std": 0.0008192554316631759
+        },
+        {
+          "feature": "Active Max",
+          "importance": 0.021893352857114728,
+          "std": 0.0002465887680393805
+        },
+        {
+          "feature": "Total Bwd packets",
+          "importance": 0.02170907447289357,
+          "std": 0.0017087921829007917
+        },
+        {
+          "feature": "Bwd PSH Flags",
+          "importance": 0.020929917363303796,
+          "std": 0.0008640204273379887
+        },
+        {
+          "feature": "Fwd Packet Length Min",
+          "importance": 0.019392516849313052,
+          "std": 0.0013317115255224972
+        },
+        {
+          "feature": "PSH Flag Count",
+          "importance": 0.01792191049452972,
+          "std": 7.53614466965677e-05
+        },
+        {
+          "feature": "Active Min",
+          "importance": 0.017168476701916253,
+          "std": 0.0011233945529459687
+        },
+        {
+          "feature": "Packet Length Std",
+          "importance": 0.01696436542414398,
+          "std": 0.0015068355993127498
+        },
+        {
+          "feature": "Flow IAT Max",
+          "importance": 0.016373863985907972,
+          "std": 0.002390062624874822
+        },
+        {
+          "feature": "Flow Duration",
+          "importance": 0.015964236375234458,
+          "std": 0.00043983049612313053
+        },
+        {
+          "feature": "Idle Max",
+          "importance": 0.015747371520137814,
+          "std": 0.0010303419545882263
+        }
+      ]
+    }
+  },
+  "training_times": {
+    "lightgbm": {
+      "fit_seconds": 233.7644406000618,
+      "hpo_seconds": 0.0
+    },
+    "ocsvm": {
+      "fit_seconds": 0.484826699947007,
+      "hpo_seconds": null
+    }
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_threads": 16,
+    "physical_cores": 8,
+    "ram": {
+      "total_gb": 15.41,
+      "available_gb": 7.46
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "vram_gb": 4.0,
+      "compute_capability": "8.6"
+    },
+    "torch": {
+      "installed": true,
+      "version": "2.14.1+cu126",
+      "cuda_build": "12.6",
+      "cuda_available": true,
+      "device_count": 1,
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "vram_gb": 4.0,
+      "compute_capability": "8.6",
+      "cudnn": 91002
+    },
+    "xgboost": {
+      "installed": true,
+      "version": "2.1.4",
+      "built_with_cuda": true,
+      "cuda_version": "12.4",
+      "cuda_usable": true
+    },
+    "force_cpu": false,
+    "devices": {
+      "torch": "cuda",
+      "xgboost": "cuda",
+      "sklearn": "cpu (16 threads)",
+      "lightgbm": "cpu (8 threads)"
+    }
+  },
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.6.1",
+    "xgboost": "2.1.4",
+    "lightgbm": "4.7.0",
+    "optuna": "5.1.0",
+    "torch": "2.14.1+cu126",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "pyarrow": "26.0.1"
+  },
+  "report": "reports/ml/cic_combined_export/report.md",
+  "files": {
+    "supervised": {
+      "file": "best_model.joblib",
+      "bytes": 1957011,
+      "sha256": "e9d24aa9ade48411f6540ce31870fcd46f6429a9efb1f1d0993d8b7fdb56287b"
+    },
+    "anomaly": {
+      "file": "anomaly_model.joblib",
+      "bytes": 49233,
+      "sha256": "6087702a9dc91498d6373dcb4f36213e67a95240efe44fdfbd575ee602af6391"
+    }
+  },
+  "exported_at": "2026-12-19T04:34:28-08:00"
+}

@@ -1,0 +1,36 @@
+2026-12-19 04:47:40 | INFO    | === AEGIS ML study: dataset=aegis_lab_http profile=full seed=42 ===
+2026-12-19 04:47:44 | INFO    |   Platform      : Windows-11-10.0.26300-SP0
+2026-12-19 04:47:44 | INFO    |   Python        : 3.12.10
+2026-12-19 04:47:44 | INFO    |   CPU           : AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD - 8 cores / 16 threads
+2026-12-19 04:47:44 | INFO    |   RAM           : 15.41 GiB total, 4.45 GiB available
+2026-12-19 04:47:44 | INFO    |   GPU           : NVIDIA GeForce RTX 3050 Laptop GPU (4.0 GiB VRAM, compute 8.6)
+2026-12-19 04:47:44 | INFO    |   PyTorch       : 2.14.1+cu126 (CUDA yes)
+2026-12-19 04:47:44 | INFO    |   XGBoost       : 2.1.4 (built with CUDA: True, GPU usable: True)
+2026-12-19 04:47:44 | INFO    |   Devices used  : torch=cuda, xgboost=cuda, sklearn=cpu (16 threads), lightgbm=cpu (8 threads)
+2026-12-19 04:47:45 | INFO    | loaded aegis_lab_http/train: 36954 rows x 46 features (7 MB)
+2026-12-19 04:47:45 | INFO    | loaded aegis_lab_http/val: 6988 rows x 46 features (1 MB)
+2026-12-19 04:47:45 | INFO    | loaded aegis_lab_http/test: 7406 rows x 46 features (1 MB)
+2026-12-19 04:47:45 | INFO    | loaded aegis_lab_http/zeroday: 2894 rows x 46 features (1 MB)
+2026-12-19 04:47:45 | INFO    | loaded aegis_lab_http/evasion: 3107 rows x 46 features (1 MB)
+2026-12-19 04:47:45 | INFO    | dataset aegis_lab_http (http plane): 46 features, classes ['benign', 'sqli', 'xss', 'brute_force', 'credential_stuffing', 'dos', 'recon'], splits {'train': 36954, 'val': 6988, 'test': 7406, 'zeroday': 2894, 'evasion': 3107}
+2026-12-19 04:47:45 | INFO    | rows used: {'train': 36954, 'val': 6988, 'test': 7406, 'zeroday': 2894, 'evasion': 3107} | torch device cuda | xgboost device cuda
+2026-12-19 04:47:45 | INFO    | [1/1] supervised model MLP (PyTorch)
+2026-12-19 04:47:45 | INFO    |   hyper-parameters reused from reports/ml/aegis_lab_http (no new search)
+2026-12-19 04:47:47 | INFO    |     epoch   1  train loss 0.55176  val loss 0.19375  lr 1.00e-03  (1 s)
+2026-12-19 04:47:48 | INFO    |     epoch   5  train loss 0.01778  val loss 0.01098  lr 1.00e-03  (1 s)
+2026-12-19 04:47:48 | INFO    |     epoch  10  train loss 0.00728  val loss 0.00565  lr 1.00e-03  (2 s)
+2026-12-19 04:47:49 | INFO    |     epoch  15  train loss 0.00468  val loss 0.00286  lr 1.00e-03  (2 s)
+2026-12-19 04:47:50 | INFO    |     epoch  20  train loss 0.00355  val loss 0.00284  lr 1.00e-03  (3 s)
+2026-12-19 04:47:50 | INFO    |     epoch  25  train loss 0.00313  val loss 0.00235  lr 1.00e-03  (4 s)
+2026-12-19 04:47:51 | INFO    |     epoch  30  train loss 0.00312  val loss 0.00164  lr 1.00e-03  (4 s)
+2026-12-19 04:47:52 | INFO    |     epoch  35  train loss 0.00216  val loss 0.00212  lr 1.00e-03  (5 s)
+2026-12-19 04:47:52 | INFO    |     epoch  40  train loss 0.00194  val loss 0.00205  lr 5.00e-04  (5 s)
+2026-12-19 04:47:52 | INFO    |   trained in 7.8 s on cuda (36,954 training rows)
+2026-12-19 04:47:53 | INFO    |   test: macro-F1(attacks) 0.9967 | detection rate 99.83 % | FPR 0.05 % | p99 latency 0.116 ms | threshold 0.500
+2026-12-19 04:47:53 | INFO    | [1/1] anomaly detector One-Class SVM
+2026-12-19 04:47:53 | INFO    |   trained in 0.2 s on cpu (10,131 benign rows)
+2026-12-19 04:47:54 | INFO    |   test: detection rate 86.00 % | FPR 0.79 % | ROC-AUC 0.9930 | zero-day DR 99.79 % | p99 latency 0.715 ms
+2026-12-19 04:47:54 | INFO    | selection (supervised): MLP (PyTorch) selected on the validation split: it meets both hard constraints (validation FPR 0.00 % <= 1.00 %, p99 single-sample CPU latency 0.116 ms <= 5 ms) and has the best validation macro-F1 over attack classes (0.9997) among 1 eligible model(s). Reported on the untouched test split: macro-F1 0.9967, FPR 0.05 %.
+2026-12-19 04:47:54 | INFO    | selection (anomaly): One-Class SVM selected: best zero-day detection rate (99.79 %) at the threshold calibrated on benign validation traffic (test FPR 0.79 %).
+2026-12-19 04:48:30 | INFO    | exported plane 'http' to C:\Users\Ahmed Amine\Desktop\ProjetSoc\models\http (supervised, anomaly)
+2026-12-19 04:48:35 | INFO    | === study finished in 55.5 s - outputs in reports\ml\aegis_lab_http_export ===

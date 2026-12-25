@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-idps"
+version = "1.0.0"
+description = "AEGIS - AI-assisted mini-SOC with a Machine-Learning based IDPS (IDS + IPS). Educational lab."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy", "pandas", "pyarrow", "scipy", "scikit-learn", "xgboost", "lightgbm", "optuna",
+  "matplotlib", "joblib", "pyyaml", "aiohttp", "tqdm", "psutil",
+]
+
+[project.optional-dependencies]
+gpu = ["torch"]
+capture = ["scapy"]
+notebooks = ["notebook", "nbconvert", "nbclient", "ipykernel"]
+report = ["python-docx"]
+dev = ["pytest", "pytest-asyncio", "tabulate"]
+
+[project.scripts]
+aegis = "aegis.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aegis*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.yaml", "*.txt", "*.html", "*.css", "*.js", "*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::DeprecationWarning"]

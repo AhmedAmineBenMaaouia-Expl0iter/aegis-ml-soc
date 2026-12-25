@@ -1,0 +1,107 @@
+<!doctype html>
+<!--
+  AEGIS SOC dashboard - page skeleton.
+  Security: no inline <script>, no inline style attribute, no event-handler attribute: the
+  Content-Security-Policy sent by the server (script-src 'self'; style-src 'self') would block them.
+  Every dynamic part is built by /static/app.js with DOM APIs (text is inserted as text, never as HTML).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>AEGIS · mini-SOC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M32%204%208%2013v17c0%2015%2010%2026%2024%2030%2014-4%2024-15%2024-30V13z%22%20fill%3D%22%2336cfc9%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="/static/style.css">
+<script type="module" src="/static/app.js"></script>
+</head>
+<body class="mode-unknown">
+<a class="skip-link" href="#main" data-i18n="app.skip">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path class="brand-shield" d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13z"/>
+      <path class="brand-check" d="m21 32 8 8 15-16"/>
+    </svg>
+    <div class="brand-text">
+      <span class="brand-name">AEGIS</span>
+      <span class="brand-tag" data-i18n="brand.tagline">AI-assisted mini-SOC</span>
+    </div>
+  </div>
+
+  <div class="mode-switch" role="group" aria-labelledby="mode-label">
+    <span id="mode-label" class="mode-label" data-i18n="top.mode">Mode</span>
+    <button type="button" class="mode-btn" id="mode-ids" data-mode="ids" aria-pressed="false">IDS</button>
+    <button type="button" class="mode-btn" id="mode-ips" data-mode="ips" aria-pressed="false">IPS</button>
+    <span class="mode-hint" id="mode-hint"></span>
+  </div>
+
+  <dl class="indicators">
+    <div class="ind"><dt data-i18n="top.rps">req/s</dt><dd id="ind-rps">–</dd></div>
+    <div class="ind"><dt data-i18n="top.alerts">alerts</dt><dd id="ind-alerts">–</dd></div>
+    <div class="ind"><dt data-i18n="top.blocked">blocked IPs</dt><dd id="ind-blocked">–</dd></div>
+    <div class="ind"><dt data-i18n="top.p95">p95 detection</dt><dd id="ind-p95">–</dd></div>
+    <div class="ind ind-models"><dt data-i18n="top.models">models</dt><dd id="ind-models">–</dd></div>
+  </dl>
+
+  <div class="topbar-right">
+    <button type="button" class="assistant-badge" id="assistant-badge">
+      <span class="assistant-badge-name" id="assistant-badge-name">AI</span>
+      <span class="assistant-badge-kind" id="assistant-badge-kind"></span>
+    </button>
+    <span class="conn" id="conn" role="status">
+      <span class="conn-dot" aria-hidden="true"></span><span id="conn-text">…</span>
+    </span>
+    <button type="button" class="btn btn-ghost lang-toggle" id="lang-toggle" data-i18n="top.lang_toggle"
+            aria-label="Language / Langue">FR</button>
+  </div>
+</header>
+
+<nav class="sidenav" aria-label="Main">
+  <a class="nav-item" href="#/overview" data-view="overview">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+    <span data-i18n="nav.overview">Overview</span>
+  </a>
+  <a class="nav-item" href="#/alerts" data-view="alerts">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2.5 20h19L12 3zM12 10v4.5M12 17.5v.01"/></svg>
+    <span data-i18n="nav.alerts">Alerts</span>
+    <span class="nav-badge" id="nav-badge-alerts" hidden></span>
+  </a>
+  <a class="nav-item" href="#/response" data-view="response">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v6c0 4.6 3.2 7.9 7.5 9 4.3-1.1 7.5-4.4 7.5-9V6L12 3zM9 12l2 2 4-4"/></svg>
+    <span data-i18n="nav.response">Response (IPS)</span>
+  </a>
+  <a class="nav-item" href="#/traffic" data-view="traffic">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+    <span data-i18n="nav.traffic">Traffic</span>
+  </a>
+  <a class="nav-item" href="#/models" data-view="models">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>
+    <span data-i18n="nav.models">Models</span>
+  </a>
+  <a class="nav-item" href="#/scoreboard" data-view="scoreboard">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg>
+    <span data-i18n="nav.scoreboard">Lab scoreboard</span>
+  </a>
+  <a class="nav-item" href="#/assistant" data-view="assistant">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4V5zM8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
+    <span data-i18n="nav.assistant">AI analyst</span>
+  </a>
+  <p class="nav-foot" data-i18n="nav.foot">Loopback lab · educational use</p>
+</nav>
+
+<main id="main" class="main" tabindex="-1">
+  <p class="muted loading-boot" data-i18n="app.loading">Loading…</p>
+</main>
+
+<aside id="alert-drawer" class="drawer" hidden></aside>
+<aside id="assistant-drawer" class="drawer drawer-assistant" hidden></aside>
+<dialog id="confirm-dialog" class="dialog"></dialog>
+<dialog id="viewer-dialog" class="dialog dialog-wide"></dialog>
+<div id="banner" class="banner" role="alert" hidden></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<noscript><p class="noscript">The AEGIS dashboard needs JavaScript.</p></noscript>
+</body>
+</html>

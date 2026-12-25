@@ -1,0 +1,607 @@
+2026-12-19 06:53:08 | INFO    | === AEGIS ML study: dataset=nsl_kdd profile=full seed=42 ===
+2026-12-19 06:53:11 | INFO    |   Platform      : Windows-11-10.0.26300-SP0
+2026-12-19 06:53:11 | INFO    |   Python        : 3.12.10
+2026-12-19 06:53:11 | INFO    |   CPU           : AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD - 8 cores / 16 threads
+2026-12-19 06:53:11 | INFO    |   RAM           : 15.41 GiB total, 7.76 GiB available
+2026-12-19 06:53:11 | INFO    |   GPU           : NVIDIA GeForce RTX 3050 Laptop GPU (4.0 GiB VRAM, compute 8.6)
+2026-12-19 06:53:11 | INFO    |   PyTorch       : 2.14.1+cu126 (CUDA yes)
+2026-12-19 06:53:11 | INFO    |   XGBoost       : 2.1.4 (built with CUDA: True, GPU usable: True)
+2026-12-19 06:53:11 | INFO    |   Devices used  : torch=cuda, xgboost=cuda, sklearn=cpu (16 threads), lightgbm=cpu (8 threads)
+2026-12-19 06:53:11 | INFO    | loaded nsl_kdd/train: 107076 rows x 122 features (52 MB)
+2026-12-19 06:53:11 | INFO    | loaded nsl_kdd/val: 18897 rows x 122 features (9 MB)
+2026-12-19 06:53:11 | INFO    | loaded nsl_kdd/test: 22544 rows x 122 features (11 MB)
+2026-12-19 06:53:11 | INFO    | loaded nsl_kdd/zeroday: 3750 rows x 122 features (2 MB)
+2026-12-19 06:53:11 | INFO    | dataset nsl_kdd (benchmark plane): 122 features, classes ['benign', 'dos', 'probe', 'r2l', 'u2r'], splits {'train': 107076, 'val': 18897, 'test': 22544, 'zeroday': 3750}
+2026-12-19 06:53:11 | INFO    | rows used: {'train': 107076, 'val': 18897, 'test': 22544, 'zeroday': 3750} | torch device cuda | xgboost device cuda
+2026-12-19 06:53:11 | INFO    | [1/10] supervised model Decision Tree
+2026-12-19 06:53:11 | INFO    |   hyper-parameter search: up to 50 trials, budget 30 min 00 s
+2026-12-19 06:53:12 | INFO    |     HPO decision_tree trial 0: score 0.8960 (macro-F1 attacks 0.8960, FPR 0.198%) in 0.8 s
+2026-12-19 06:53:13 | INFO    |     HPO decision_tree trial 1: score 0.8709 (macro-F1 attacks 0.8709, FPR 0.574%) in 0.6 s
+2026-12-19 06:53:14 | INFO    |     HPO decision_tree trial 2: score 0.9179 (macro-F1 attacks 0.9179, FPR 0.109%) in 0.8 s
+2026-12-19 06:53:14 | INFO    |     HPO decision_tree trial 3: score 0.8293 (macro-F1 attacks 0.8293, FPR 0.574%) in 0.3 s
+2026-12-19 06:53:15 | INFO    |     HPO decision_tree trial 4: score 0.9037 (macro-F1 attacks 0.9037, FPR 0.356%) in 0.6 s
+2026-12-19 06:53:16 | INFO    |     HPO decision_tree trial 5: score 0.8950 (macro-F1 attacks 0.8950, FPR 0.139%) in 0.4 s
+2026-12-19 06:53:16 | INFO    |     HPO decision_tree trial 6: score 0.2375 (macro-F1 attacks 0.6939, FPR 5.564%) in 0.4 s
+2026-12-19 06:53:16 | INFO    |     HPO decision_tree trial 7: score 0.8053 (macro-F1 attacks 0.8151, FPR 1.099%) in 0.4 s
+2026-12-19 06:53:17 | INFO    |     HPO decision_tree trial 8: score 0.5055 (macro-F1 attacks 0.7025, FPR 2.970%) in 0.4 s
+2026-12-19 06:53:17 | INFO    |     HPO decision_tree trial 9: score -0.7337 (macro-F1 attacks 0.5602, FPR 13.939%) in 0.3 s
+2026-12-19 06:53:18 | INFO    |     HPO decision_tree trial 10: score 0.5941 (macro-F1 attacks 0.7169, FPR 2.228%) in 0.7 s
+2026-12-19 06:53:19 | INFO    |     HPO decision_tree trial 11: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:19 | INFO    |     HPO decision_tree trial 12: score 0.9584 (macro-F1 attacks 0.9584, FPR 0.149%) in 0.6 s
+2026-12-19 06:53:20 | INFO    |     HPO decision_tree trial 13: score 0.9582 (macro-F1 attacks 0.9582, FPR 0.158%) in 0.6 s
+2026-12-19 06:53:21 | INFO    |     HPO decision_tree trial 14: score 0.4451 (macro-F1 attacks 0.6778, FPR 3.326%) in 0.7 s
+2026-12-19 06:53:21 | INFO    |     HPO decision_tree trial 15: score 0.6959 (macro-F1 attacks 0.7572, FPR 1.614%) in 0.1 s
+2026-12-19 06:53:21 | INFO    |     HPO decision_tree trial 16: score 0.6765 (macro-F1 attacks 0.7507, FPR 1.742%) in 0.1 s
+2026-12-19 06:53:22 | INFO    |     HPO decision_tree trial 17: score 0.8267 (macro-F1 attacks 0.8307, FPR 1.040%) in 0.6 s
+2026-12-19 06:53:23 | INFO    |     HPO decision_tree trial 18: score 0.9432 (macro-F1 attacks 0.9432, FPR 0.248%) in 0.6 s
+2026-12-19 06:53:23 | INFO    |     HPO decision_tree trial 19: score 0.8749 (macro-F1 attacks 0.8749, FPR 0.386%) in 0.7 s
+2026-12-19 06:53:24 | INFO    |     HPO decision_tree trial 20: score 0.5777 (macro-F1 attacks 0.7381, FPR 2.604%) in 0.6 s
+2026-12-19 06:53:25 | INFO    |     HPO decision_tree trial 21: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:25 | INFO    |     HPO decision_tree trial 22: score -1.9492 (macro-F1 attacks 0.4932, FPR 25.423%) in 0.5 s
+2026-12-19 06:53:26 | INFO    |     HPO decision_tree trial 23: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:27 | INFO    |     HPO decision_tree trial 24: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:27 | INFO    |     HPO decision_tree trial 25: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:27 | INFO    |     HPO decision_tree trial 26: score 0.7985 (macro-F1 attacks 0.8025, FPR 1.040%) in 0.1 s
+2026-12-19 06:53:28 | INFO    |     HPO decision_tree trial 27: score 0.9381 (macro-F1 attacks 0.9381, FPR 0.149%) in 0.3 s
+2026-12-19 06:53:29 | INFO    |     HPO decision_tree trial 28: score 0.9489 (macro-F1 attacks 0.9489, FPR 0.188%) in 0.6 s
+2026-12-19 06:53:29 | INFO    |     HPO decision_tree trial 29: score 0.7985 (macro-F1 attacks 0.8025, FPR 1.040%) in 0.1 s
+2026-12-19 06:53:29 | INFO    |     HPO decision_tree trial 30: score 0.9016 (macro-F1 attacks 0.9016, FPR 0.396%) in 0.6 s
+2026-12-19 06:53:30 | INFO    |     HPO decision_tree trial 31: score 0.9179 (macro-F1 attacks 0.9179, FPR 0.109%) in 0.7 s
+2026-12-19 06:53:31 | INFO    |     HPO decision_tree trial 32: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:32 | INFO    |     HPO decision_tree trial 33: score 0.9489 (macro-F1 attacks 0.9489, FPR 0.188%) in 0.6 s
+2026-12-19 06:53:32 | INFO    |     HPO decision_tree trial 34: score 0.9489 (macro-F1 attacks 0.9489, FPR 0.188%) in 0.6 s
+2026-12-19 06:53:33 | INFO    |     HPO decision_tree trial 35: score 0.8902 (macro-F1 attacks 0.8902, FPR 0.188%) in 0.3 s
+2026-12-19 06:53:33 | INFO    |     HPO decision_tree trial 36: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:34 | INFO    |     HPO decision_tree trial 37: score 0.8885 (macro-F1 attacks 0.8885, FPR 0.436%) in 0.7 s
+2026-12-19 06:53:35 | INFO    |     HPO decision_tree trial 38: score 0.9489 (macro-F1 attacks 0.9489, FPR 0.188%) in 0.6 s
+2026-12-19 06:53:35 | INFO    |     HPO decision_tree trial 39: score 0.8741 (macro-F1 attacks 0.8741, FPR 0.287%) in 0.4 s
+2026-12-19 06:53:36 | INFO    |     HPO decision_tree trial 40: score 0.9058 (macro-F1 attacks 0.9058, FPR 0.366%) in 0.6 s
+2026-12-19 06:53:37 | INFO    |     HPO decision_tree trial 41: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:37 | INFO    |     HPO decision_tree trial 42: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:38 | INFO    |     HPO decision_tree trial 43: score 0.9016 (macro-F1 attacks 0.9016, FPR 0.396%) in 0.6 s
+2026-12-19 06:53:38 | INFO    |     HPO decision_tree trial 44: score 0.9192 (macro-F1 attacks 0.9192, FPR 0.287%) in 0.1 s
+2026-12-19 06:53:39 | INFO    |     HPO decision_tree trial 45: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:40 | INFO    |     HPO decision_tree trial 46: score 0.9598 (macro-F1 attacks 0.9598, FPR 0.139%) in 0.6 s
+2026-12-19 06:53:40 | INFO    |     HPO decision_tree trial 47: score 0.9489 (macro-F1 attacks 0.9489, FPR 0.188%) in 0.6 s
+2026-12-19 06:53:40 | INFO    |     HPO decision_tree trial 48: score 0.9196 (macro-F1 attacks 0.9196, FPR 0.297%) in 0.1 s
+2026-12-19 06:53:41 | INFO    |     HPO decision_tree trial 49: score 0.6765 (macro-F1 attacks 0.7507, FPR 1.742%) in 0.1 s
+2026-12-19 06:53:41 | INFO    |   HPO done in 28.9 s: best objective 0.9598 on 107076 train rows
+2026-12-19 06:53:41 | INFO    |   trained in 0.6 s on cpu (107,076 training rows)
+2026-12-19 06:53:41 | INFO    |   test: macro-F1(attacks) 0.4636 | detection rate 61.24 % | FPR 3.01 % | p99 latency 0.103 ms | threshold 0.500
+2026-12-19 06:53:41 | INFO    | [2/10] supervised model Random Forest
+2026-12-19 06:53:41 | INFO    |   hyper-parameter search: up to 50 trials, budget 30 min 00 s
+2026-12-19 06:53:51 | INFO    |     HPO random_forest trial 0: score 0.9203 (macro-F1 attacks 0.9203, FPR 0.030%) in 9.9 s
+2026-12-19 06:53:58 | INFO    |     HPO random_forest trial 1: score 0.8820 (macro-F1 attacks 0.8820, FPR 0.446%) in 6.4 s
+2026-12-19 06:54:02 | INFO    |     HPO random_forest trial 2: score 0.9212 (macro-F1 attacks 0.9212, FPR 0.109%) in 3.5 s
+2026-12-19 06:54:33 | INFO    |     HPO random_forest trial 3: score 0.9288 (macro-F1 attacks 0.9288, FPR 0.129%) in 31.6 s
+2026-12-19 06:54:51 | INFO    |     HPO random_forest trial 4: score 0.9196 (macro-F1 attacks 0.9196, FPR 0.139%) in 17.5 s
+2026-12-19 06:54:58 | INFO    |     HPO random_forest trial 5: score 0.8971 (macro-F1 attacks 0.8971, FPR 0.040%) in 6.5 s
+2026-12-19 06:55:06 | INFO    |     HPO random_forest trial 6: score 0.9228 (macro-F1 attacks 0.9228, FPR 0.653%) in 8.6 s
+2026-12-19 06:55:20 | INFO    |     HPO random_forest trial 7: score 0.9069 (macro-F1 attacks 0.9069, FPR 0.634%) in 13.6 s
+2026-12-19 06:55:22 | INFO    |     HPO random_forest trial 8: score 0.9072 (macro-F1 attacks 0.9072, FPR 0.050%) in 1.7 s
+2026-12-19 06:55:29 | INFO    |     HPO random_forest trial 9: score 0.4731 (macro-F1 attacks 0.7552, FPR 3.821%) in 7.1 s
+2026-12-19 06:56:01 | INFO    |     HPO random_forest trial 10: score 0.9410 (macro-F1 attacks 0.9410, FPR 0.129%) in 31.5 s
+2026-12-19 06:56:33 | INFO    |     HPO random_forest trial 11: score 0.9359 (macro-F1 attacks 0.9359, FPR 0.030%) in 31.8 s
+2026-12-19 06:57:08 | INFO    |     HPO random_forest trial 12: score 0.9223 (macro-F1 attacks 0.9223, FPR 0.059%) in 35.1 s
+2026-12-19 06:57:33 | INFO    |     HPO random_forest trial 13: score 0.9078 (macro-F1 attacks 0.9078, FPR 0.347%) in 24.1 s
+2026-12-19 06:58:01 | INFO    |     HPO random_forest trial 14: score 0.9426 (macro-F1 attacks 0.9426, FPR 0.139%) in 27.9 s
+2026-12-19 06:58:32 | INFO    |     HPO random_forest trial 15: score 0.9418 (macro-F1 attacks 0.9418, FPR 0.139%) in 31.4 s
+2026-12-19 06:58:57 | INFO    |     HPO random_forest trial 16: score 0.8918 (macro-F1 attacks 0.8918, FPR 0.307%) in 24.3 s
+2026-12-19 06:59:32 | INFO    |     HPO random_forest trial 17: score 0.9203 (macro-F1 attacks 0.9203, FPR 0.119%) in 35.0 s
+2026-12-19 06:59:41 | INFO    |     HPO random_forest trial 18: score 0.7463 (macro-F1 attacks 0.8106, FPR 1.643%) in 8.8 s
+2026-12-19 07:00:16 | INFO    |     HPO random_forest trial 19: score 0.8909 (macro-F1 attacks 0.8909, FPR 0.337%) in 34.3 s
+2026-12-19 07:00:31 | INFO    |     HPO random_forest trial 20: score 0.8736 (macro-F1 attacks 0.8736, FPR 0.337%) in 14.9 s
+2026-12-19 07:00:55 | INFO    |     HPO random_forest trial 21: score 0.9230 (macro-F1 attacks 0.9230, FPR 0.050%) in 24.6 s
+2026-12-19 07:01:24 | INFO    |     HPO random_forest trial 22: score 0.9174 (macro-F1 attacks 0.9174, FPR 0.149%) in 28.0 s
+2026-12-19 07:01:59 | INFO    |     HPO random_forest trial 23: score 0.9174 (macro-F1 attacks 0.9174, FPR 0.149%) in 34.7 s
+2026-12-19 07:02:23 | INFO    |     HPO random_forest trial 24: score 0.8907 (macro-F1 attacks 0.8907, FPR 0.347%) in 24.2 s
+2026-12-19 07:02:51 | INFO    |     HPO random_forest trial 25: score 0.9231 (macro-F1 attacks 0.9231, FPR 0.059%) in 28.1 s
+2026-12-19 07:03:16 | INFO    |     HPO random_forest trial 26: score 0.9409 (macro-F1 attacks 0.9409, FPR 0.139%) in 24.5 s
+2026-12-19 07:03:51 | INFO    |     HPO random_forest trial 27: score 0.9410 (macro-F1 attacks 0.9410, FPR 0.129%) in 35.1 s
+2026-12-19 07:04:22 | INFO    |     HPO random_forest trial 28: score 0.8908 (macro-F1 attacks 0.8908, FPR 0.347%) in 30.9 s
+2026-12-19 07:04:51 | INFO    |     HPO random_forest trial 29: score 0.9204 (macro-F1 attacks 0.9204, FPR 0.109%) in 28.1 s
+2026-12-19 07:05:09 | INFO    |     HPO random_forest trial 30: score 0.9174 (macro-F1 attacks 0.9174, FPR 0.149%) in 17.7 s
+2026-12-19 07:05:45 | INFO    |     HPO random_forest trial 31: score 0.9418 (macro-F1 attacks 0.9418, FPR 0.139%) in 36.5 s
+2026-12-19 07:05:58 | INFO    |     HPO random_forest trial 32: score 0.7087 (macro-F1 attacks 0.7909, FPR 1.822%) in 12.0 s
+2026-12-19 07:06:26 | INFO    |     HPO random_forest trial 33: score 0.9409 (macro-F1 attacks 0.9409, FPR 0.139%) in 27.8 s
+2026-12-19 07:06:50 | INFO    |     HPO random_forest trial 34: score 0.9409 (macro-F1 attacks 0.9409, FPR 0.139%) in 24.2 s
+2026-12-19 07:07:22 | INFO    |     HPO random_forest trial 35: score 0.8884 (macro-F1 attacks 0.8884, FPR 0.257%) in 31.2 s
+2026-12-19 07:07:53 | INFO    |     HPO random_forest trial 36: score 0.9174 (macro-F1 attacks 0.9174, FPR 0.149%) in 31.1 s
+2026-12-19 07:08:24 | INFO    |     HPO random_forest trial 37: score 0.9203 (macro-F1 attacks 0.9203, FPR 0.119%) in 31.3 s
+2026-12-19 07:08:59 | INFO    |     HPO random_forest trial 38: score 0.9174 (macro-F1 attacks 0.9174, FPR 0.149%) in 34.7 s
+2026-12-19 07:09:24 | INFO    |     HPO random_forest trial 39: score 0.9230 (macro-F1 attacks 0.9230, FPR 0.059%) in 24.4 s
+2026-12-19 07:09:52 | INFO    |     HPO random_forest trial 40: score 0.9275 (macro-F1 attacks 0.9275, FPR 0.139%) in 27.9 s
+2026-12-19 07:10:27 | INFO    |     HPO random_forest trial 41: score 0.9203 (macro-F1 attacks 0.9203, FPR 0.119%) in 34.8 s
+2026-12-19 07:11:03 | INFO    |     HPO random_forest trial 42: score 0.9418 (macro-F1 attacks 0.9418, FPR 0.139%) in 35.0 s
+2026-12-19 07:11:34 | INFO    |     HPO random_forest trial 43: score 0.9141 (macro-F1 attacks 0.9141, FPR 0.228%) in 31.0 s
+2026-12-19 07:12:02 | INFO    |     HPO random_forest trial 44: score 0.9426 (macro-F1 attacks 0.9426, FPR 0.139%) in 28.0 s
+2026-12-19 07:12:27 | INFO    |     HPO random_forest trial 45: score 0.9426 (macro-F1 attacks 0.9426, FPR 0.149%) in 24.6 s
+2026-12-19 07:12:37 | INFO    |     HPO random_forest trial 46: score 0.8742 (macro-F1 attacks 0.8742, FPR 0.693%) in 9.9 s
+2026-12-19 07:13:09 | INFO    |     HPO random_forest trial 47: score 0.9409 (macro-F1 attacks 0.9409, FPR 0.139%) in 31.2 s
+2026-12-19 07:13:40 | INFO    |     HPO random_forest trial 48: score 0.9409 (macro-F1 attacks 0.9409, FPR 0.139%) in 31.3 s
+2026-12-19 07:14:08 | INFO    |     HPO random_forest trial 49: score 0.9134 (macro-F1 attacks 0.9134, FPR 0.238%) in 27.6 s
+2026-12-19 07:14:08 | INFO    |   HPO done in 20 min 27 s: best objective 0.9426 on 107076 train rows
+2026-12-19 07:14:36 | INFO    |   trained in 27.7 s on cpu (107,076 training rows)
+2026-12-19 07:14:37 | INFO    |   test: macro-F1(attacks) 0.4651 | detection rate 66.87 % | FPR 2.86 % | p99 latency 0.421 ms | threshold 0.500
+2026-12-19 07:14:37 | INFO    | [3/10] supervised model Extra Trees
+2026-12-19 07:14:37 | INFO    |   hyper-parameter search: up to 50 trials, budget 30 min 00 s
+2026-12-19 07:14:54 | INFO    |     HPO extra_trees trial 0: score 0.9124 (macro-F1 attacks 0.9124, FPR 0.149%) in 16.7 s
+2026-12-19 07:15:05 | INFO    |     HPO extra_trees trial 1: score 0.5234 (macro-F1 attacks 0.7323, FPR 3.089%) in 10.8 s
+2026-12-19 07:15:11 | INFO    |     HPO extra_trees trial 2: score 0.8914 (macro-F1 attacks 0.8914, FPR 0.277%) in 5.3 s
+2026-12-19 07:16:01 | INFO    |     HPO extra_trees trial 3: score 0.8964 (macro-F1 attacks 0.8964, FPR 0.475%) in 49.9 s
+2026-12-19 07:16:29 | INFO    |     HPO extra_trees trial 4: score 0.9303 (macro-F1 attacks 0.9303, FPR 0.465%) in 27.6 s
+2026-12-19 07:16:40 | INFO    |     HPO extra_trees trial 5: score 0.8975 (macro-F1 attacks 0.8975, FPR 0.198%) in 11.1 s
+2026-12-19 07:16:53 | INFO    |     HPO extra_trees trial 6: score 0.1304 (macro-F1 attacks 0.7313, FPR 7.009%) in 12.5 s
+2026-12-19 07:17:14 | INFO    |     HPO extra_trees trial 7: score 0.6755 (macro-F1 attacks 0.7843, FPR 2.089%) in 21.1 s
+2026-12-19 07:17:17 | INFO    |     HPO extra_trees trial 8: score 0.9178 (macro-F1 attacks 0.9178, FPR 0.079%) in 2.8 s
+2026-12-19 07:17:27 | INFO    |     HPO extra_trees trial 9: score -0.4659 (macro-F1 attacks 0.6726, FPR 12.385%) in 9.9 s
+2026-12-19 07:18:17 | INFO    |     HPO extra_trees trial 10: score 0.9201 (macro-F1 attacks 0.9201, FPR 0.376%) in 49.4 s
+2026-12-19 07:18:44 | INFO    |     HPO extra_trees trial 11: score 0.9194 (macro-F1 attacks 0.9194, FPR 0.386%) in 27.6 s
+2026-12-19 07:19:40 | INFO    |     HPO extra_trees trial 12: score 0.9201 (macro-F1 attacks 0.9201, FPR 0.376%) in 55.2 s
+2026-12-19 07:20:35 | INFO    |     HPO extra_trees trial 13: score 0.9005 (macro-F1 attacks 0.9005, FPR 0.545%) in 55.2 s
+2026-12-19 07:20:57 | INFO    |     HPO extra_trees trial 14: score 0.9141 (macro-F1 attacks 0.9141, FPR 0.426%) in 21.9 s
+2026-12-19 07:21:25 | INFO    |     HPO extra_trees trial 15: score 0.8134 (macro-F1 attacks 0.8134, FPR 0.782%) in 27.8 s
+2026-12-19 07:21:31 | INFO    |     HPO extra_trees trial 16: score 0.7316 (macro-F1 attacks 0.8335, FPR 2.020%) in 5.3 s
+2026-12-19 07:22:27 | INFO    |     HPO extra_trees trial 17: score 0.9162 (macro-F1 attacks 0.9162, FPR 0.158%) in 55.5 s
+2026-12-19 07:23:06 | INFO    |     HPO extra_trees trial 18: score 0.9139 (macro-F1 attacks 0.9139, FPR 0.178%) in 39.0 s
+2026-12-19 07:23:51 | INFO    |     HPO extra_trees trial 19: score 0.8288 (macro-F1 attacks 0.8288, FPR 0.693%) in 44.3 s
+2026-12-19 07:24:30 | INFO    |     HPO extra_trees trial 20: score 0.9117 (macro-F1 attacks 0.9117, FPR 0.663%) in 39.0 s
+2026-12-19 07:25:26 | INFO    |     HPO extra_trees trial 21: score 0.9162 (macro-F1 attacks 0.9162, FPR 0.158%) in 56.0 s
+2026-12-19 07:25:48 | INFO    |     HPO extra_trees trial 22: score 0.5565 (macro-F1 attacks 0.7446, FPR 2.881%) in 21.7 s
+2026-12-19 07:26:15 | INFO    |     HPO extra_trees trial 23: score 0.4085 (macro-F1 attacks 0.7015, FPR 3.930%) in 26.5 s
+2026-12-19 07:26:37 | INFO    |     HPO extra_trees trial 24: score 0.5734 (macro-F1 attacks 0.7457, FPR 2.723%) in 21.7 s
+2026-12-19 07:26:48 | INFO    |     HPO extra_trees trial 25: score 0.9055 (macro-F1 attacks 0.9055, FPR 0.317%) in 10.7 s
+2026-12-19 07:27:10 | INFO    |     HPO extra_trees trial 26: score 0.9153 (macro-F1 attacks 0.9153, FPR 0.158%) in 22.3 s
+2026-12-19 07:27:49 | INFO    |     HPO extra_trees trial 27: score 0.9162 (macro-F1 attacks 0.9162, FPR 0.158%) in 38.6 s
+2026-12-19 07:28:14 | INFO    |     HPO extra_trees trial 28: score 0.7863 (macro-F1 attacks 0.8269, FPR 1.406%) in 24.6 s
+2026-12-19 07:28:35 | INFO    |     HPO extra_trees trial 29: score 0.4776 (macro-F1 attacks 0.7241, FPR 3.465%) in 21.1 s
+2026-12-19 07:29:14 | INFO    |     HPO extra_trees trial 30: score 0.8226 (macro-F1 attacks 0.8226, FPR 0.703%) in 38.3 s
+2026-12-19 07:29:42 | INFO    |     HPO extra_trees trial 31: score 0.9001 (macro-F1 attacks 0.9001, FPR 0.446%) in 27.9 s
+2026-12-19 07:30:04 | INFO    |     HPO extra_trees trial 32: score 0.9195 (macro-F1 attacks 0.9195, FPR 0.366%) in 22.2 s
+2026-12-19 07:30:49 | INFO    |     HPO extra_trees trial 33: score 0.9240 (macro-F1 attacks 0.9240, FPR 0.277%) in 44.0 s
+2026-12-19 07:31:39 | INFO    |     HPO extra_trees trial 34: score 0.9202 (macro-F1 attacks 0.9202, FPR 0.366%) in 49.9 s
+2026-12-19 07:32:24 | INFO    |     HPO extra_trees trial 35: score 0.9167 (macro-F1 attacks 0.9167, FPR 0.416%) in 44.6 s
+2026-12-19 07:32:43 | INFO    |     HPO extra_trees trial 36: score 0.5549 (macro-F1 attacks 0.7430, FPR 2.881%) in 18.7 s
+2026-12-19 07:33:33 | INFO    |     HPO extra_trees trial 37: score 0.9147 (macro-F1 attacks 0.9147, FPR 0.188%) in 49.8 s
+2026-12-19 07:34:18 | INFO    |     HPO extra_trees trial 38: score 0.9162 (macro-F1 attacks 0.9162, FPR 0.158%) in 44.6 s
+2026-12-19 07:34:57 | INFO    |     HPO extra_trees trial 39: score 0.9170 (macro-F1 attacks 0.9170, FPR 0.267%) in 38.8 s
+2026-12-19 07:35:15 | INFO    |     HPO extra_trees trial 40: score 0.1185 (macro-F1 attacks 0.6383, FPR 6.197%) in 17.6 s
+2026-12-19 07:36:10 | INFO    |     HPO extra_trees trial 41: score 0.9334 (macro-F1 attacks 0.9334, FPR 0.267%) in 55.0 s
+2026-12-19 07:36:43 | INFO    |     HPO extra_trees trial 42: score 0.9201 (macro-F1 attacks 0.9201, FPR 0.376%) in 33.1 s
+2026-12-19 07:37:39 | INFO    |     HPO extra_trees trial 43: score 0.9067 (macro-F1 attacks 0.9067, FPR 0.436%) in 55.1 s
+2026-12-19 07:38:29 | INFO    |     HPO extra_trees trial 44: score 0.9320 (macro-F1 attacks 0.9320, FPR 0.287%) in 49.8 s
+2026-12-19 07:39:19 | INFO    |     HPO extra_trees trial 45: score 0.9334 (macro-F1 attacks 0.9334, FPR 0.267%) in 49.6 s
+2026-12-19 07:40:03 | INFO    |     HPO extra_trees trial 46: score 0.9334 (macro-F1 attacks 0.9334, FPR 0.267%) in 44.2 s
+2026-12-19 07:40:49 | INFO    |     HPO extra_trees trial 47: score 0.9154 (macro-F1 attacks 0.9154, FPR 0.168%) in 45.3 s
+2026-12-19 07:41:45 | INFO    |     HPO extra_trees trial 48: score 0.9202 (macro-F1 attacks 0.9202, FPR 0.366%) in 55.8 s
+2026-12-19 07:42:43 | INFO    |     HPO extra_trees trial 49: score 0.9213 (macro-F1 attacks 0.9213, FPR 0.040%) in 57.5 s
+2026-12-19 07:42:43 | INFO    |   HPO done in 28 min 06 s: best objective 0.9334 on 107076 train rows
+2026-12-19 07:43:40 | INFO    |   trained in 56.6 s on cpu (107,076 training rows)
+2026-12-19 07:43:44 | INFO    |   test: macro-F1(attacks) 0.5793 | detection rate 70.79 % | FPR 3.62 % | p99 latency 1.457 ms | threshold 0.500
+2026-12-19 07:43:44 | INFO    | [4/10] supervised model k-Nearest Neighbours
+2026-12-19 07:43:44 | INFO    |   hyper-parameter search: up to 50 trials, budget 30 min 00 s
+2026-12-19 07:43:48 | INFO    |     HPO knn trial 0: score 0.9075 (macro-F1 attacks 0.9075, FPR 0.198%) in 0.3 s
+2026-12-19 07:44:21 | INFO    |     HPO knn trial 1: score 0.8970 (macro-F1 attacks 0.8970, FPR 0.248%) in 0.3 s
+2026-12-19 07:44:25 | INFO    |     HPO knn trial 2: score 0.8953 (macro-F1 attacks 0.8953, FPR 0.228%) in 0.3 s
+2026-12-19 07:44:59 | INFO    |     HPO knn trial 3: score 0.9158 (macro-F1 attacks 0.9158, FPR 0.149%) in 0.3 s
+2026-12-19 07:45:32 | INFO    |     HPO knn trial 4: score 0.9020 (macro-F1 attacks 0.9020, FPR 0.149%) in 0.3 s
+2026-12-19 07:45:36 | INFO    |     HPO knn trial 5: score 0.9045 (macro-F1 attacks 0.9045, FPR 0.257%) in 0.3 s
+2026-12-19 07:46:09 | INFO    |     HPO knn trial 6: score 0.8975 (macro-F1 attacks 0.8975, FPR 0.228%) in 0.3 s
+2026-12-19 07:46:13 | INFO    |     HPO knn trial 7: score 0.8737 (macro-F1 attacks 0.8737, FPR 0.347%) in 0.3 s
+2026-12-19 07:46:47 | INFO    |     HPO knn trial 8: score 0.8513 (macro-F1 attacks 0.8513, FPR 0.347%) in 0.3 s
+2026-12-19 07:47:21 | INFO    |     HPO knn trial 9: score 0.8971 (macro-F1 attacks 0.8971, FPR 0.228%) in 0.3 s
+2026-12-19 07:47:54 | INFO    |     HPO knn trial 10: score 0.8928 (macro-F1 attacks 0.8928, FPR 0.317%) in 0.3 s
+2026-12-19 07:47:58 | INFO    |     HPO knn trial 11: score 0.8858 (macro-F1 attacks 0.8858, FPR 0.218%) in 0.3 s
+2026-12-19 07:48:02 | INFO    |     HPO knn trial 12: score 0.8824 (macro-F1 attacks 0.8824, FPR 0.337%) in 0.3 s
+2026-12-19 07:48:35 | INFO    |     HPO knn trial 13: score 0.9158 (macro-F1 attacks 0.9158, FPR 0.149%) in 0.3 s
+2026-12-19 07:49:09 | INFO    |     HPO knn trial 14: score 0.9158 (macro-F1 attacks 0.9158, FPR 0.149%) in 0.3 s
+2026-12-19 07:49:42 | INFO    |     HPO knn trial 15: score 0.8867 (macro-F1 attacks 0.8867, FPR 0.228%) in 0.3 s
+2026-12-19 07:50:16 | INFO    |     HPO knn trial 16: score 0.9158 (macro-F1 attacks 0.9158, FPR 0.149%) in 0.3 s
+2026-12-19 07:50:49 | INFO    |     HPO knn trial 17: score 0.8936 (macro-F1 attacks 0.8936, FPR 0.287%) in 0.3 s
+2026-12-19 07:50:53 | INFO    |     HPO knn trial 18: score 0.8191 (macro-F1 attacks 0.8191, FPR 0.554%) in 0.3 s
+2026-12-19 07:50:57 | INFO    |     HPO knn trial 19: score 0.8799 (macro-F1 attacks 0.8799, FPR 0.257%) in 0.3 s
+2026-12-19 07:51:30 | INFO    |     HPO knn trial 20: score 0.8906 (macro-F1 attacks 0.8906, FPR 0.139%) in 0.3 s
+2026-12-19 07:52:04 | INFO    |     HPO knn trial 21: score 0.9158 (macro-F1 attacks 0.9158, FPR 0.149%) in 0.3 s
+2026-12-19 07:52:38 | INFO    |     HPO knn trial 22: score 0.8967 (macro-F1 attacks 0.8967, FPR 0.366%) in 0.3 s
+2026-12-19 07:52:42 | INFO    |     HPO knn trial 23: score 0.8917 (macro-F1 attacks 0.8917, FPR 0.267%) in 0.3 s
+2026-12-19 07:53:15 | INFO    |     HPO knn trial 24: score 0.8787 (macro-F1 attacks 0.8787, FPR 0.178%) in 0.3 s
+2026-12-19 07:53:19 | INFO    |     HPO knn trial 25: score 0.8785 (macro-F1 attacks 0.8785, FPR 0.475%) in 0.3 s
+2026-12-19 07:53:53 | INFO    |     HPO knn trial 26: score 0.8971 (macro-F1 attacks 0.8971, FPR 0.228%) in 0.3 s
+2026-12-19 07:54:26 | INFO    |     HPO knn trial 27: score 0.9158 (macro-F1 attacks 0.9158, FPR 0.149%) in 0.3 s
+2026-12-19 07:54:30 | INFO    |     HPO knn trial 28: score 0.9124 (macro-F1 attacks 0.9124, FPR 0.168%) in 0.3 s
+2026-12-19 07:54:34 | INFO    |     HPO knn trial 29: score 0.8790 (macro-F1 attacks 0.8790, FPR 0.257%) in 0.3 s
+2026-12-19 07:55:07 | INFO    |     HPO knn trial 30: score 0.8871 (macro-F1 attacks 0.8871, FPR 0.228%) in 0.3 s
+2026-12-19 07:55:41 | INFO    |     HPO knn trial 31: score 0.9158 (macro-F1 attacks 0.9158, FPR 0.149%) in 0.3 s
+2026-12-19 07:56:15 | INFO    |     HPO knn trial 32: score 0.8820 (macro-F1 attacks 0.8820, FPR 0.139%) in 0.3 s
+2026-12-19 07:56:48 | INFO    |     HPO knn trial 33: score 0.9158 (macro-F1 attacks 0.9158, FPR 0.149%) in 0.3 s
+2026-12-19 07:57:21 | INFO    |     HPO knn trial 34: score 0.8980 (macro-F1 attacks 0.8980, FPR 0.188%) in 0.3 s
+2026-12-19 07:57:55 | INFO    |     HPO knn trial 35: score 0.9022 (macro-F1 attacks 0.9022, FPR 0.119%) in 0.3 s
+2026-12-19 07:58:28 | INFO    |     HPO knn trial 36: score 0.8768 (macro-F1 attacks 0.8768, FPR 0.198%) in 0.3 s
+2026-12-19 07:59:02 | INFO    |     HPO knn trial 37: score 0.9119 (macro-F1 attacks 0.9119, FPR 0.158%) in 0.3 s
+2026-12-19 07:59:06 | INFO    |     HPO knn trial 38: score 0.9106 (macro-F1 attacks 0.9106, FPR 0.158%) in 0.3 s
+2026-12-19 07:59:10 | INFO    |     HPO knn trial 39: score 0.8538 (macro-F1 attacks 0.8538, FPR 0.347%) in 0.3 s
+2026-12-19 07:59:43 | INFO    |     HPO knn trial 40: score 0.9017 (macro-F1 attacks 0.9017, FPR 0.139%) in 0.3 s
+2026-12-19 08:00:17 | INFO    |     HPO knn trial 41: score 0.9158 (macro-F1 attacks 0.9158, FPR 0.149%) in 0.3 s
+2026-12-19 08:00:50 | INFO    |     HPO knn trial 42: score 0.9119 (macro-F1 attacks 0.9119, FPR 0.158%) in 0.3 s
+2026-12-19 08:01:24 | INFO    |     HPO knn trial 43: score 0.9158 (macro-F1 attacks 0.9158, FPR 0.149%) in 0.3 s
+2026-12-19 08:01:57 | INFO    |     HPO knn trial 44: score 0.9119 (macro-F1 attacks 0.9119, FPR 0.158%) in 0.3 s
+2026-12-19 08:02:31 | INFO    |     HPO knn trial 45: score 0.8768 (macro-F1 attacks 0.8768, FPR 0.198%) in 0.3 s
+2026-12-19 08:02:35 | INFO    |     HPO knn trial 46: score 0.8839 (macro-F1 attacks 0.8839, FPR 0.208%) in 0.3 s
+2026-12-19 08:02:38 | INFO    |     HPO knn trial 47: score 0.8967 (macro-F1 attacks 0.8967, FPR 0.208%) in 0.3 s
+2026-12-19 08:03:12 | INFO    |     HPO knn trial 48: score 0.9007 (macro-F1 attacks 0.9007, FPR 0.168%) in 0.3 s
+2026-12-19 08:03:16 | INFO    |     HPO knn trial 49: score 0.9124 (macro-F1 attacks 0.9124, FPR 0.168%) in 0.3 s
+2026-12-19 08:03:16 | INFO    |   HPO done in 19 min 31 s: best objective 0.9158 on 60000 train rows
+2026-12-19 08:03:16 | INFO    |   trained in 0.5 s on cpu (107,076 training rows)
+2026-12-19 08:07:09 | INFO    |   test: macro-F1(attacks) 0.5243 | detection rate 67.48 % | FPR 7.46 % | p99 latency 23.108 ms | threshold 0.500
+2026-12-19 08:07:10 | INFO    | [5/10] supervised model SVM (RBF kernel)
+2026-12-19 08:07:10 | INFO    |   hyper-parameter search: up to 50 trials, budget 30 min 00 s
+2026-12-19 08:07:17 | INFO    |     HPO svm trial 0: score 0.6274 (macro-F1 attacks 0.7689, FPR 2.416%) in 3.2 s
+2026-12-19 08:07:34 | INFO    |     HPO svm trial 1: score 0.8413 (macro-F1 attacks 0.8413, FPR 0.812%) in 10.0 s
+2026-12-19 08:07:41 | INFO    |     HPO svm trial 2: score 0.7987 (macro-F1 attacks 0.8126, FPR 1.139%) in 3.7 s
+2026-12-19 08:08:09 | INFO    |     HPO svm trial 3: score -0.3332 (macro-F1 attacks 0.5845, FPR 10.177%) in 12.1 s
+2026-12-19 08:08:37 | INFO    |     HPO svm trial 4: score 0.3260 (macro-F1 attacks 0.7259, FPR 5.000%) in 16.0 s
+2026-12-19 08:08:47 | INFO    |     HPO svm trial 5: score 0.7989 (macro-F1 attacks 0.8128, FPR 1.139%) in 5.5 s
+2026-12-19 08:09:26 | INFO    |     HPO svm trial 6: score 0.2283 (macro-F1 attacks 0.7451, FPR 6.168%) in 22.7 s
+2026-12-19 08:09:32 | INFO    |     HPO svm trial 7: score 0.6747 (macro-F1 attacks 0.8074, FPR 2.327%) in 2.6 s
+2026-12-19 08:09:55 | INFO    |     HPO svm trial 8: score -0.1384 (macro-F1 attacks 0.6002, FPR 8.385%) in 10.3 s
+2026-12-19 08:10:06 | INFO    |     HPO svm trial 9: score 0.5273 (macro-F1 attacks 0.7323, FPR 3.049%) in 4.6 s
+2026-12-19 08:10:24 | INFO    |     HPO svm trial 10: score 0.8403 (macro-F1 attacks 0.8403, FPR 0.455%) in 10.9 s
+2026-12-19 08:10:40 | INFO    |     HPO svm trial 11: score 0.8258 (macro-F1 attacks 0.8258, FPR 0.752%) in 9.8 s
+2026-12-19 08:10:53 | INFO    |     HPO svm trial 12: score 0.8378 (macro-F1 attacks 0.8378, FPR 0.535%) in 7.3 s
+2026-12-19 08:11:09 | INFO    |     HPO svm trial 13: score 0.8404 (macro-F1 attacks 0.8404, FPR 0.446%) in 10.1 s
+2026-12-19 08:11:23 | INFO    |     HPO svm trial 14: score 0.8637 (macro-F1 attacks 0.8637, FPR 0.347%) in 8.2 s
+2026-12-19 08:11:31 | INFO    |     HPO svm trial 15: score 0.8498 (macro-F1 attacks 0.8498, FPR 0.634%) in 3.8 s
+2026-12-19 08:11:48 | INFO    |     HPO svm trial 16: score 0.8674 (macro-F1 attacks 0.8674, FPR 0.257%) in 10.5 s
+2026-12-19 08:12:01 | INFO    |     HPO svm trial 17: score 0.8502 (macro-F1 attacks 0.8502, FPR 0.356%) in 7.6 s
+2026-12-19 08:12:11 | INFO    |     HPO svm trial 18: score 0.8496 (macro-F1 attacks 0.8496, FPR 0.564%) in 5.6 s
+2026-12-19 08:12:27 | INFO    |     HPO svm trial 19: score 0.8659 (macro-F1 attacks 0.8659, FPR 0.307%) in 9.8 s
+2026-12-19 08:12:44 | INFO    |     HPO svm trial 20: score 0.8685 (macro-F1 attacks 0.8685, FPR 0.267%) in 10.5 s
+2026-12-19 08:13:01 | INFO    |     HPO svm trial 21: score 0.8648 (macro-F1 attacks 0.8648, FPR 0.317%) in 10.2 s
+2026-12-19 08:13:13 | INFO    |     HPO svm trial 22: score 0.8324 (macro-F1 attacks 0.8324, FPR 0.644%) in 7.0 s
+2026-12-19 08:13:29 | INFO    |     HPO svm trial 23: score 0.8673 (macro-F1 attacks 0.8673, FPR 0.287%) in 9.5 s
+2026-12-19 08:13:47 | INFO    |     HPO svm trial 24: score 0.8767 (macro-F1 attacks 0.8767, FPR 0.267%) in 11.0 s
+2026-12-19 08:14:03 | INFO    |     HPO svm trial 25: score 0.8661 (macro-F1 attacks 0.8661, FPR 0.287%) in 10.1 s
+2026-12-19 08:14:25 | INFO    |     HPO svm trial 26: score 0.2694 (macro-F1 attacks 0.6674, FPR 4.980%) in 11.0 s
+2026-12-19 08:15:21 | INFO    |     HPO svm trial 27: score -0.6681 (macro-F1 attacks 0.5655, FPR 13.335%) in 33.0 s
+2026-12-19 08:15:23 | INFO    |     HPO svm trial 28: score 0.8218 (macro-F1 attacks 0.8237, FPR 1.020%) in 1.2 s
+2026-12-19 08:15:28 | INFO    |     HPO svm trial 29: score 0.8458 (macro-F1 attacks 0.8458, FPR 0.693%) in 2.7 s
+2026-12-19 08:15:32 | INFO    |     HPO svm trial 30: score 0.4469 (macro-F1 attacks 0.6984, FPR 3.515%) in 1.9 s
+2026-12-19 08:15:39 | INFO    |     HPO svm trial 31: score 0.8409 (macro-F1 attacks 0.8409, FPR 0.465%) in 4.6 s
+2026-12-19 08:15:44 | INFO    |     HPO svm trial 32: score 0.8456 (macro-F1 attacks 0.8456, FPR 0.673%) in 3.2 s
+2026-12-19 08:15:54 | INFO    |     HPO svm trial 33: score 0.8759 (macro-F1 attacks 0.8759, FPR 0.277%) in 6.2 s
+2026-12-19 08:16:01 | INFO    |     HPO svm trial 34: score 0.8545 (macro-F1 attacks 0.8545, FPR 0.485%) in 3.8 s
+2026-12-19 08:16:08 | INFO    |     HPO svm trial 35: score 0.8341 (macro-F1 attacks 0.8341, FPR 0.584%) in 4.7 s
+2026-12-19 08:16:15 | INFO    |     HPO svm trial 36: score 0.7702 (macro-F1 attacks 0.7979, FPR 1.277%) in 4.0 s
+2026-12-19 08:16:19 | INFO    |     HPO svm trial 37: score 0.4329 (macro-F1 attacks 0.7032, FPR 3.703%) in 1.9 s
+2026-12-19 08:16:26 | INFO    |     HPO svm trial 38: score 0.8599 (macro-F1 attacks 0.8599, FPR 0.406%) in 4.5 s
+2026-12-19 08:16:32 | INFO    |     HPO svm trial 39: score 0.8564 (macro-F1 attacks 0.8564, FPR 0.475%) in 3.8 s
+2026-12-19 08:16:40 | INFO    |     HPO svm trial 40: score 0.8645 (macro-F1 attacks 0.8645, FPR 0.327%) in 5.1 s
+2026-12-19 08:16:48 | INFO    |     HPO svm trial 41: score 0.8670 (macro-F1 attacks 0.8670, FPR 0.287%) in 5.5 s
+2026-12-19 08:17:02 | INFO    |     HPO svm trial 42: score -0.0519 (macro-F1 attacks 0.6104, FPR 7.623%) in 7.0 s
+2026-12-19 08:17:08 | INFO    |     HPO svm trial 43: score 0.8314 (macro-F1 attacks 0.8314, FPR 0.554%) in 4.0 s
+2026-12-19 08:17:18 | INFO    |     HPO svm trial 44: score 0.8767 (macro-F1 attacks 0.8767, FPR 0.267%) in 6.8 s
+2026-12-19 08:17:28 | INFO    |     HPO svm trial 45: score 0.8685 (macro-F1 attacks 0.8685, FPR 0.267%) in 6.4 s
+2026-12-19 08:17:34 | INFO    |     HPO svm trial 46: score 0.8418 (macro-F1 attacks 0.8418, FPR 0.733%) in 3.5 s
+2026-12-19 08:17:42 | INFO    |     HPO svm trial 47: score 0.8225 (macro-F1 attacks 0.8225, FPR 0.693%) in 5.6 s
+2026-12-19 08:17:52 | INFO    |     HPO svm trial 48: score 0.8767 (macro-F1 attacks 0.8767, FPR 0.267%) in 6.6 s
+2026-12-19 08:18:00 | INFO    |     HPO svm trial 49: score 0.8424 (macro-F1 attacks 0.8424, FPR 0.446%) in 4.9 s
+2026-12-19 08:18:00 | INFO    |   HPO done in 10 min 50 s: best objective 0.8767 on 20000 train rows
+2026-12-19 08:28:34 | INFO    |   trained in 10 min 34 s on cpu (100,000 training rows, stratified subsample of 107,076)
+2026-12-19 08:28:58 | INFO    |   test: macro-F1(attacks) 0.3993 | detection rate 70.13 % | FPR 7.78 % | p99 latency 0.668 ms | threshold 0.500
+2026-12-19 08:28:58 | INFO    | [6/10] supervised model Linear SVM (calibrated)
+2026-12-19 08:28:58 | INFO    |   hyper-parameter search: up to 50 trials, budget 30 min 00 s
+2026-12-19 08:30:30 | INFO    |     HPO linear_svm trial 0: score 0.1741 (macro-F1 attacks 0.6691, FPR 5.950%) in 92.0 s
+2026-12-19 08:30:54 | INFO    |     HPO linear_svm trial 1: score 0.1626 (macro-F1 attacks 0.6665, FPR 6.039%) in 23.6 s
+2026-12-19 08:33:01 | INFO    |     HPO linear_svm trial 2: score 0.1779 (macro-F1 attacks 0.6738, FPR 5.960%) in 127.4 s
+2026-12-19 08:34:23 | INFO    |     HPO linear_svm trial 3: score 0.1720 (macro-F1 attacks 0.6670, FPR 5.950%) in 81.2 s
+2026-12-19 08:35:10 | INFO    |     HPO linear_svm trial 4: score 0.1876 (macro-F1 attacks 0.6836, FPR 5.960%) in 47.7 s
+2026-12-19 08:35:29 | INFO    |     HPO linear_svm trial 5: score 0.1054 (macro-F1 attacks 0.6430, FPR 6.376%) in 18.6 s
+2026-12-19 08:35:48 | INFO    |     HPO linear_svm trial 6: score 0.1054 (macro-F1 attacks 0.6430, FPR 6.376%) in 18.9 s
+2026-12-19 08:36:07 | INFO    |     HPO linear_svm trial 7: score 0.0655 (macro-F1 attacks 0.6407, FPR 6.752%) in 18.8 s
+2026-12-19 08:38:25 | INFO    |     HPO linear_svm trial 8: score 0.1754 (macro-F1 attacks 0.6714, FPR 5.960%) in 138.2 s
+2026-12-19 08:39:12 | INFO    |     HPO linear_svm trial 9: score 0.1864 (macro-F1 attacks 0.6833, FPR 5.970%) in 46.2 s
+2026-12-19 08:39:43 | INFO    |     HPO linear_svm trial 10: score 0.1797 (macro-F1 attacks 0.6786, FPR 5.990%) in 31.5 s
+2026-12-19 08:40:27 | INFO    |     HPO linear_svm trial 11: score 0.1877 (macro-F1 attacks 0.6856, FPR 5.980%) in 43.8 s
+2026-12-19 08:40:54 | INFO    |     HPO linear_svm trial 12: score 0.1699 (macro-F1 attacks 0.6698, FPR 5.999%) in 26.3 s
+2026-12-19 08:41:41 | INFO    |     HPO linear_svm trial 13: score 0.1876 (macro-F1 attacks 0.6836, FPR 5.960%) in 46.9 s
+2026-12-19 08:42:03 | INFO    |     HPO linear_svm trial 14: score 0.1568 (macro-F1 attacks 0.6637, FPR 6.069%) in 22.4 s
+2026-12-19 08:42:45 | INFO    |     HPO linear_svm trial 15: score 0.1876 (macro-F1 attacks 0.6836, FPR 5.960%) in 41.6 s
+2026-12-19 08:44:12 | INFO    |     HPO linear_svm trial 16: score 0.1719 (macro-F1 attacks 0.6669, FPR 5.950%) in 87.3 s
+2026-12-19 08:44:47 | INFO    |     HPO linear_svm trial 17: score 0.1818 (macro-F1 attacks 0.6807, FPR 5.990%) in 34.3 s
+2026-12-19 08:45:09 | INFO    |     HPO linear_svm trial 18: score 0.1492 (macro-F1 attacks 0.6610, FPR 6.118%) in 21.6 s
+2026-12-19 08:46:07 | INFO    |     HPO linear_svm trial 19: score 0.1743 (macro-F1 attacks 0.6723, FPR 5.980%) in 58.1 s
+2026-12-19 08:48:28 | INFO    |     HPO linear_svm trial 20: score 0.1754 (macro-F1 attacks 0.6714, FPR 5.960%) in 141.4 s
+2026-12-19 08:49:04 | INFO    |     HPO linear_svm trial 21: score 0.1854 (macro-F1 attacks 0.6834, FPR 5.980%) in 35.8 s
+2026-12-19 08:50:09 | INFO    |     HPO linear_svm trial 22: score 0.1637 (macro-F1 attacks 0.6607, FPR 5.970%) in 64.3 s
+2026-12-19 08:50:35 | INFO    |     HPO linear_svm trial 23: score 0.1741 (macro-F1 attacks 0.6730, FPR 5.990%) in 26.1 s
+2026-12-19 08:51:44 | INFO    |     HPO linear_svm trial 24: score 0.1775 (macro-F1 attacks 0.6745, FPR 5.970%) in 69.0 s
+2026-12-19 08:52:21 | INFO    |     HPO linear_svm trial 25: score 0.1854 (macro-F1 attacks 0.6834, FPR 5.980%) in 37.0 s
+2026-12-19 08:54:28 | INFO    |     HPO linear_svm trial 26: score 0.1765 (macro-F1 attacks 0.6715, FPR 5.950%) in 126.9 s
+2026-12-19 08:54:48 | INFO    |     HPO linear_svm trial 27: score 0.1396 (macro-F1 attacks 0.6584, FPR 6.188%) in 19.9 s
+2026-12-19 08:55:13 | INFO    |     HPO linear_svm trial 28: score 0.1656 (macro-F1 attacks 0.6695, FPR 6.039%) in 25.1 s
+2026-12-19 08:56:58 | INFO    |     HPO linear_svm trial 29: score 0.1744 (macro-F1 attacks 0.6713, FPR 5.970%) in 104.7 s
+2026-12-19 08:57:54 | INFO    |     HPO linear_svm trial 30: score 0.1865 (macro-F1 attacks 0.6834, FPR 5.970%) in 55.4 s
+2026-12-19 08:58:41 | INFO    |     HPO linear_svm trial 31: score 0.1854 (macro-F1 attacks 0.6834, FPR 5.980%) in 47.4 s
+2026-12-19 08:59:22 | INFO    |     HPO linear_svm trial 32: score 0.1851 (macro-F1 attacks 0.6831, FPR 5.980%) in 40.7 s
+2026-12-19 08:59:22 | INFO    |   HPO done in 30 min 24 s: best objective 0.1877 on 107076 train rows
+2026-12-19 09:00:06 | INFO    |   trained in 44.0 s on cpu (107,076 training rows)
+2026-12-19 09:00:08 | INFO    |   test: macro-F1(attacks) 0.4000 | detection rate 47.64 % | FPR 5.67 % | p99 latency 1.429 ms | threshold 0.979
+2026-12-19 09:00:08 | INFO    | [7/10] supervised model Logistic Regression
+2026-12-19 09:00:08 | INFO    |   hyper-parameter search: up to 50 trials, budget 30 min 00 s
+2026-12-19 09:00:18 | INFO    |     HPO logistic_regression trial 0: score 0.2877 (macro-F1 attacks 0.6629, FPR 4.752%) in 9.9 s
+2026-12-19 09:00:24 | INFO    |     HPO logistic_regression trial 1: score 0.2437 (macro-F1 attacks 0.6595, FPR 5.158%) in 5.6 s
+2026-12-19 09:00:34 | INFO    |     HPO logistic_regression trial 2: score 0.2947 (macro-F1 attacks 0.6620, FPR 4.673%) in 9.9 s
+2026-12-19 09:00:43 | INFO    |     HPO logistic_regression trial 3: score 0.2943 (macro-F1 attacks 0.6626, FPR 4.683%) in 8.9 s
+2026-12-19 09:00:52 | INFO    |     HPO logistic_regression trial 4: score 0.2944 (macro-F1 attacks 0.6637, FPR 4.693%) in 9.3 s
+2026-12-19 09:00:56 | INFO    |     HPO logistic_regression trial 5: score 0.1446 (macro-F1 attacks 0.6545, FPR 6.098%) in 3.5 s
+2026-12-19 09:00:59 | INFO    |     HPO logistic_regression trial 6: score 0.1465 (macro-F1 attacks 0.6554, FPR 6.089%) in 3.2 s
+2026-12-19 09:01:02 | INFO    |     HPO logistic_regression trial 7: score 0.0718 (macro-F1 attacks 0.6500, FPR 6.782%) in 2.5 s
+2026-12-19 09:01:11 | INFO    |     HPO logistic_regression trial 8: score 0.2949 (macro-F1 attacks 0.6612, FPR 4.663%) in 9.5 s
+2026-12-19 09:01:19 | INFO    |     HPO logistic_regression trial 9: score 0.2854 (macro-F1 attacks 0.6616, FPR 4.762%) in 7.8 s
+2026-12-19 09:01:29 | INFO    |     HPO logistic_regression trial 10: score 0.3008 (macro-F1 attacks 0.6631, FPR 4.623%) in 10.1 s
+2026-12-19 09:01:39 | INFO    |     HPO logistic_regression trial 11: score 0.2975 (macro-F1 attacks 0.6628, FPR 4.653%) in 9.7 s
+2026-12-19 09:01:49 | INFO    |     HPO logistic_regression trial 12: score 0.2922 (macro-F1 attacks 0.6605, FPR 4.683%) in 9.5 s
+2026-12-19 09:01:59 | INFO    |     HPO logistic_regression trial 13: score 0.2964 (macro-F1 attacks 0.6617, FPR 4.653%) in 10.0 s
+2026-12-19 09:02:08 | INFO    |     HPO logistic_regression trial 14: score 0.2976 (macro-F1 attacks 0.6629, FPR 4.653%) in 9.0 s
+2026-12-19 09:02:17 | INFO    |     HPO logistic_regression trial 15: score 0.2964 (macro-F1 attacks 0.6627, FPR 4.663%) in 9.5 s
+2026-12-19 09:02:24 | INFO    |     HPO logistic_regression trial 16: score 0.2596 (macro-F1 attacks 0.6595, FPR 5.000%) in 6.6 s
+2026-12-19 09:02:33 | INFO    |     HPO logistic_regression trial 17: score 0.2947 (macro-F1 attacks 0.6629, FPR 4.683%) in 8.8 s
+2026-12-19 09:02:42 | INFO    |     HPO logistic_regression trial 18: score 0.2914 (macro-F1 attacks 0.6616, FPR 4.703%) in 8.9 s
+2026-12-19 09:02:51 | INFO    |     HPO logistic_regression trial 19: score 0.2744 (macro-F1 attacks 0.6625, FPR 4.881%) in 8.5 s
+2026-12-19 09:03:00 | INFO    |     HPO logistic_regression trial 20: score 0.2944 (macro-F1 attacks 0.6616, FPR 4.673%) in 9.5 s
+2026-12-19 09:03:10 | INFO    |     HPO logistic_regression trial 21: score 0.3011 (macro-F1 attacks 0.6634, FPR 4.623%) in 9.9 s
+2026-12-19 09:03:22 | INFO    |     HPO logistic_regression trial 22: score 0.2971 (macro-F1 attacks 0.6624, FPR 4.653%) in 11.2 s
+2026-12-19 09:03:31 | INFO    |     HPO logistic_regression trial 23: score 0.2937 (macro-F1 attacks 0.6610, FPR 4.673%) in 9.2 s
+2026-12-19 09:03:41 | INFO    |     HPO logistic_regression trial 24: score 0.2979 (macro-F1 attacks 0.6622, FPR 4.643%) in 9.6 s
+2026-12-19 09:03:50 | INFO    |     HPO logistic_regression trial 25: score 0.2924 (macro-F1 attacks 0.6627, FPR 4.703%) in 9.5 s
+2026-12-19 09:03:59 | INFO    |     HPO logistic_regression trial 26: score 0.2951 (macro-F1 attacks 0.6614, FPR 4.663%) in 8.6 s
+2026-12-19 09:04:08 | INFO    |     HPO logistic_regression trial 27: score 0.2983 (macro-F1 attacks 0.6636, FPR 4.653%) in 9.2 s
+2026-12-19 09:04:18 | INFO    |     HPO logistic_regression trial 28: score 0.2938 (macro-F1 attacks 0.6610, FPR 4.673%) in 9.8 s
+2026-12-19 09:04:26 | INFO    |     HPO logistic_regression trial 29: score 0.2916 (macro-F1 attacks 0.6619, FPR 4.703%) in 7.9 s
+2026-12-19 09:04:35 | INFO    |     HPO logistic_regression trial 30: score 0.2903 (macro-F1 attacks 0.6625, FPR 4.722%) in 8.7 s
+2026-12-19 09:04:43 | INFO    |     HPO logistic_regression trial 31: score 0.2948 (macro-F1 attacks 0.6621, FPR 4.673%) in 8.1 s
+2026-12-19 09:04:52 | INFO    |     HPO logistic_regression trial 32: score 0.2938 (macro-F1 attacks 0.6611, FPR 4.673%) in 9.1 s
+2026-12-19 09:05:02 | INFO    |     HPO logistic_regression trial 33: score 0.2959 (macro-F1 attacks 0.6622, FPR 4.663%) in 9.7 s
+2026-12-19 09:05:12 | INFO    |     HPO logistic_regression trial 34: score 0.2961 (macro-F1 attacks 0.6614, FPR 4.653%) in 9.8 s
+2026-12-19 09:05:21 | INFO    |     HPO logistic_regression trial 35: score 0.3004 (macro-F1 attacks 0.6628, FPR 4.623%) in 8.8 s
+2026-12-19 09:05:32 | INFO    |     HPO logistic_regression trial 36: score 0.2971 (macro-F1 attacks 0.6614, FPR 4.643%) in 10.7 s
+2026-12-19 09:05:41 | INFO    |     HPO logistic_regression trial 37: score 0.2941 (macro-F1 attacks 0.6614, FPR 4.673%) in 8.8 s
+2026-12-19 09:05:50 | INFO    |     HPO logistic_regression trial 38: score 0.2988 (macro-F1 attacks 0.6631, FPR 4.643%) in 9.4 s
+2026-12-19 09:06:00 | INFO    |     HPO logistic_regression trial 39: score 0.2964 (macro-F1 attacks 0.6627, FPR 4.663%) in 9.4 s
+2026-12-19 09:06:08 | INFO    |     HPO logistic_regression trial 40: score 0.2936 (macro-F1 attacks 0.6629, FPR 4.693%) in 8.6 s
+2026-12-19 09:06:18 | INFO    |     HPO logistic_regression trial 41: score 0.2906 (macro-F1 attacks 0.6608, FPR 4.703%) in 9.4 s
+2026-12-19 09:06:27 | INFO    |     HPO logistic_regression trial 42: score 0.2984 (macro-F1 attacks 0.6617, FPR 4.633%) in 9.5 s
+2026-12-19 09:06:37 | INFO    |     HPO logistic_regression trial 43: score 0.2965 (macro-F1 attacks 0.6628, FPR 4.663%) in 9.5 s
+2026-12-19 09:06:46 | INFO    |     HPO logistic_regression trial 44: score 0.2945 (macro-F1 attacks 0.6628, FPR 4.683%) in 8.6 s
+2026-12-19 09:06:55 | INFO    |     HPO logistic_regression trial 45: score 0.2941 (macro-F1 attacks 0.6613, FPR 4.673%) in 9.7 s
+2026-12-19 09:07:07 | INFO    |     HPO logistic_regression trial 46: score 0.2976 (macro-F1 attacks 0.6629, FPR 4.653%) in 11.1 s
+2026-12-19 09:07:12 | INFO    |     HPO logistic_regression trial 47: score 0.2187 (macro-F1 attacks 0.6582, FPR 5.396%) in 5.2 s
+2026-12-19 09:07:22 | INFO    |     HPO logistic_regression trial 48: score 0.2922 (macro-F1 attacks 0.6604, FPR 4.683%) in 10.1 s
+2026-12-19 09:07:32 | INFO    |     HPO logistic_regression trial 49: score 0.2999 (macro-F1 attacks 0.6623, FPR 4.623%) in 9.6 s
+2026-12-19 09:07:32 | INFO    |   HPO done in 7 min 24 s: best objective 0.3011 on 107076 train rows
+2026-12-19 09:07:42 | INFO    |   trained in 9.9 s on cpu (107,076 training rows)
+2026-12-19 09:07:42 | INFO    |   test: macro-F1(attacks) 0.4789 | detection rate 61.72 % | FPR 7.81 % | p99 latency 0.312 ms | threshold 0.973
+2026-12-19 09:07:42 | INFO    | [8/10] supervised model XGBoost
+2026-12-19 09:07:42 | INFO    |   hyper-parameter search: up to 50 trials, budget 30 min 00 s
+2026-12-19 09:07:55 | INFO    |     HPO xgboost trial 0: score 0.9337 (macro-F1 attacks 0.9337, FPR 0.119%) in 12.3 s
+2026-12-19 09:08:02 | INFO    |     HPO xgboost trial 1: score 0.9680 (macro-F1 attacks 0.9680, FPR 0.158%) in 7.7 s
+2026-12-19 09:08:08 | INFO    |     HPO xgboost trial 2: score 0.9371 (macro-F1 attacks 0.9371, FPR 0.059%) in 5.2 s
+2026-12-19 09:08:19 | INFO    |     HPO xgboost trial 3: score 0.9462 (macro-F1 attacks 0.9462, FPR 0.139%) in 10.7 s
+2026-12-19 09:08:26 | INFO    |     HPO xgboost trial 4: score 0.9370 (macro-F1 attacks 0.9370, FPR 0.079%) in 7.3 s
+2026-12-19 09:08:44 | INFO    |     HPO xgboost trial 5: score 0.9696 (macro-F1 attacks 0.9696, FPR 0.158%) in 18.1 s
+2026-12-19 09:08:59 | INFO    |     HPO xgboost trial 6: score 0.9668 (macro-F1 attacks 0.9668, FPR 0.119%) in 15.1 s
+2026-12-19 09:09:07 | INFO    |     HPO xgboost trial 7: score 0.9361 (macro-F1 attacks 0.9361, FPR 0.376%) in 7.2 s
+2026-12-19 09:09:26 | INFO    |     HPO xgboost trial 8: score 0.9393 (macro-F1 attacks 0.9393, FPR 0.238%) in 18.8 s
+2026-12-19 09:09:39 | INFO    |     HPO xgboost trial 9: score 0.9411 (macro-F1 attacks 0.9411, FPR 0.218%) in 13.0 s
+2026-12-19 09:10:00 | INFO    |     HPO xgboost trial 10: score 0.9680 (macro-F1 attacks 0.9680, FPR 0.178%) in 20.7 s
+2026-12-19 09:10:13 | INFO    |     HPO xgboost trial 11: score 0.9679 (macro-F1 attacks 0.9679, FPR 0.178%) in 12.9 s
+2026-12-19 09:10:29 | INFO    |     HPO xgboost trial 12: score 0.9714 (macro-F1 attacks 0.9714, FPR 0.119%) in 15.9 s
+2026-12-19 09:10:40 | INFO    |     HPO xgboost trial 13: score 0.9695 (macro-F1 attacks 0.9695, FPR 0.178%) in 10.4 s
+2026-12-19 09:10:59 | INFO    |     HPO xgboost trial 14: score 0.9681 (macro-F1 attacks 0.9681, FPR 0.158%) in 19.6 s
+2026-12-19 09:11:11 | INFO    |     HPO xgboost trial 15: score 0.9663 (macro-F1 attacks 0.9663, FPR 0.198%) in 11.8 s
+2026-12-19 09:11:28 | INFO    |     HPO xgboost trial 16: score 0.9698 (macro-F1 attacks 0.9698, FPR 0.119%) in 16.1 s
+2026-12-19 09:11:40 | INFO    |     HPO xgboost trial 17: score 0.9698 (macro-F1 attacks 0.9698, FPR 0.139%) in 12.3 s
+2026-12-19 09:11:57 | INFO    |     HPO xgboost trial 18: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 16.5 s
+2026-12-19 09:12:13 | INFO    |     HPO xgboost trial 19: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 16.1 s
+2026-12-19 09:12:30 | INFO    |     HPO xgboost trial 20: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 16.8 s
+2026-12-19 09:12:56 | INFO    |     HPO xgboost trial 21: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 25.7 s
+2026-12-19 09:13:25 | INFO    |     HPO xgboost trial 22: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 28.8 s
+2026-12-19 09:13:43 | INFO    |     HPO xgboost trial 23: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 17.9 s
+2026-12-19 09:14:06 | INFO    |     HPO xgboost trial 24: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 22.5 s
+2026-12-19 09:14:39 | INFO    |     HPO xgboost trial 25: score 0.9715 (macro-F1 attacks 0.9715, FPR 0.099%) in 33.0 s
+2026-12-19 09:14:53 | INFO    |     HPO xgboost trial 26: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 14.3 s
+2026-12-19 09:15:07 | INFO    |     HPO xgboost trial 27: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 13.8 s
+2026-12-19 09:15:34 | INFO    |     HPO xgboost trial 28: score 0.9702 (macro-F1 attacks 0.9702, FPR 0.099%) in 26.6 s
+2026-12-19 09:15:49 | INFO    |     HPO xgboost trial 29: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 15.0 s
+2026-12-19 09:16:21 | INFO    |     HPO xgboost trial 30: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 31.3 s
+2026-12-19 09:16:44 | INFO    |     HPO xgboost trial 31: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 23.0 s
+2026-12-19 09:17:09 | INFO    |     HPO xgboost trial 32: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 24.4 s
+2026-12-19 09:17:28 | INFO    |     HPO xgboost trial 33: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 18.8 s
+2026-12-19 09:17:46 | INFO    |     HPO xgboost trial 34: score 0.9714 (macro-F1 attacks 0.9714, FPR 0.119%) in 18.7 s
+2026-12-19 09:18:22 | INFO    |     HPO xgboost trial 35: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 35.7 s
+2026-12-19 09:18:40 | INFO    |     HPO xgboost trial 36: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 17.3 s
+2026-12-19 09:18:55 | INFO    |     HPO xgboost trial 37: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 14.5 s
+2026-12-19 09:19:14 | INFO    |     HPO xgboost trial 38: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 19.1 s
+2026-12-19 09:19:49 | INFO    |     HPO xgboost trial 39: score 0.9714 (macro-F1 attacks 0.9714, FPR 0.119%) in 34.5 s
+2026-12-19 09:20:12 | INFO    |     HPO xgboost trial 40: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 23.3 s
+2026-12-19 09:20:31 | INFO    |     HPO xgboost trial 41: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 18.2 s
+2026-12-19 09:20:46 | INFO    |     HPO xgboost trial 42: score 0.9495 (macro-F1 attacks 0.9495, FPR 0.079%) in 15.5 s
+2026-12-19 09:21:10 | INFO    |     HPO xgboost trial 43: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.099%) in 23.3 s
+2026-12-19 09:21:28 | INFO    |     HPO xgboost trial 44: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 18.5 s
+2026-12-19 09:21:45 | INFO    |     HPO xgboost trial 45: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 16.5 s
+2026-12-19 09:22:00 | INFO    |     HPO xgboost trial 46: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 14.5 s
+2026-12-19 09:22:19 | INFO    |     HPO xgboost trial 47: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 19.1 s
+2026-12-19 09:22:46 | INFO    |     HPO xgboost trial 48: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 26.5 s
+2026-12-19 09:23:05 | INFO    |     HPO xgboost trial 49: score 0.9714 (macro-F1 attacks 0.9714, FPR 0.119%) in 18.8 s
+2026-12-19 09:23:05 | INFO    |   HPO done in 15 min 22 s: best objective 0.9717 on 107076 train rows
+2026-12-19 09:23:22 | INFO    |   trained in 17.3 s on cuda (107,076 training rows)
+2026-12-19 09:23:23 | INFO    |   test: macro-F1(attacks) 0.5451 | detection rate 66.49 % | FPR 2.88 % | p99 latency 0.625 ms | threshold 0.500
+2026-12-19 09:23:23 | INFO    | [9/10] supervised model LightGBM
+2026-12-19 09:23:23 | INFO    |   hyper-parameter search: up to 50 trials, budget 30 min 00 s
+2026-12-19 09:23:26 | INFO    |     HPO lightgbm trial 0: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 2.3 s
+2026-12-19 09:23:29 | INFO    |     HPO lightgbm trial 1: score 0.9699 (macro-F1 attacks 0.9699, FPR 0.079%) in 3.0 s
+2026-12-19 09:23:30 | INFO    |     HPO lightgbm trial 2: score 0.9700 (macro-F1 attacks 0.9700, FPR 0.099%) in 1.5 s
+2026-12-19 09:23:33 | INFO    |     HPO lightgbm trial 3: score 0.9680 (macro-F1 attacks 0.9680, FPR 0.158%) in 2.6 s
+2026-12-19 09:23:36 | INFO    |     HPO lightgbm trial 4: score 0.9698 (macro-F1 attacks 0.9698, FPR 0.139%) in 2.8 s
+2026-12-19 09:23:38 | INFO    |     HPO lightgbm trial 5: score 0.9088 (macro-F1 attacks 0.9088, FPR 0.257%) in 2.1 s
+2026-12-19 09:23:40 | INFO    |     HPO lightgbm trial 6: score 0.9141 (macro-F1 attacks 0.9141, FPR 0.158%) in 1.0 s
+2026-12-19 09:23:44 | INFO    |     HPO lightgbm trial 7: score 0.9700 (macro-F1 attacks 0.9700, FPR 0.059%) in 4.6 s
+2026-12-19 09:23:48 | INFO    |     HPO lightgbm trial 8: score 0.9700 (macro-F1 attacks 0.9700, FPR 0.119%) in 2.9 s
+2026-12-19 09:23:51 | INFO    |     HPO lightgbm trial 9: score 0.9649 (macro-F1 attacks 0.9649, FPR 0.158%) in 3.1 s
+2026-12-19 09:23:53 | INFO    |     HPO lightgbm trial 10: score 0.9665 (macro-F1 attacks 0.9665, FPR 0.178%) in 1.8 s
+2026-12-19 09:23:57 | INFO    |     HPO lightgbm trial 11: score 0.9683 (macro-F1 attacks 0.9683, FPR 0.139%) in 4.1 s
+2026-12-19 09:24:00 | INFO    |     HPO lightgbm trial 12: score 0.9700 (macro-F1 attacks 0.9700, FPR 0.059%) in 3.2 s
+2026-12-19 09:24:04 | INFO    |     HPO lightgbm trial 13: score 0.9700 (macro-F1 attacks 0.9700, FPR 0.059%) in 3.3 s
+2026-12-19 09:24:09 | INFO    |     HPO lightgbm trial 14: score 0.9684 (macro-F1 attacks 0.9684, FPR 0.099%) in 5.2 s
+2026-12-19 09:24:12 | INFO    |     HPO lightgbm trial 15: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 2.7 s
+2026-12-19 09:24:17 | INFO    |     HPO lightgbm trial 16: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 5.0 s
+2026-12-19 09:24:20 | INFO    |     HPO lightgbm trial 17: score 0.9369 (macro-F1 attacks 0.9369, FPR 0.079%) in 2.3 s
+2026-12-19 09:24:24 | INFO    |     HPO lightgbm trial 18: score 0.9699 (macro-F1 attacks 0.9699, FPR 0.099%) in 4.0 s
+2026-12-19 09:24:28 | INFO    |     HPO lightgbm trial 19: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 3.7 s
+2026-12-19 09:24:31 | INFO    |     HPO lightgbm trial 20: score 0.9355 (macro-F1 attacks 0.9355, FPR 0.079%) in 2.7 s
+2026-12-19 09:24:34 | INFO    |     HPO lightgbm trial 21: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.079%) in 3.4 s
+2026-12-19 09:24:38 | INFO    |     HPO lightgbm trial 22: score 0.8905 (macro-F1 attacks 0.8905, FPR 0.059%) in 3.3 s
+2026-12-19 09:24:42 | INFO    |     HPO lightgbm trial 23: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 3.7 s
+2026-12-19 09:24:45 | INFO    |     HPO lightgbm trial 24: score 0.9700 (macro-F1 attacks 0.9700, FPR 0.079%) in 2.9 s
+2026-12-19 09:24:48 | INFO    |     HPO lightgbm trial 25: score 0.9702 (macro-F1 attacks 0.9702, FPR 0.059%) in 2.7 s
+2026-12-19 09:24:51 | INFO    |     HPO lightgbm trial 26: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.059%) in 3.1 s
+2026-12-19 09:24:55 | INFO    |     HPO lightgbm trial 27: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.079%) in 3.9 s
+2026-12-19 09:24:58 | INFO    |     HPO lightgbm trial 28: score 0.9702 (macro-F1 attacks 0.9702, FPR 0.059%) in 2.6 s
+2026-12-19 09:25:02 | INFO    |     HPO lightgbm trial 29: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 3.8 s
+2026-12-19 09:25:06 | INFO    |     HPO lightgbm trial 30: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 3.7 s
+2026-12-19 09:25:10 | INFO    |     HPO lightgbm trial 31: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.079%) in 4.2 s
+2026-12-19 09:25:14 | INFO    |     HPO lightgbm trial 32: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 3.9 s
+2026-12-19 09:25:18 | INFO    |     HPO lightgbm trial 33: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 3.6 s
+2026-12-19 09:25:22 | INFO    |     HPO lightgbm trial 34: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 4.1 s
+2026-12-19 09:25:25 | INFO    |     HPO lightgbm trial 35: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 2.6 s
+2026-12-19 09:25:28 | INFO    |     HPO lightgbm trial 36: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 3.1 s
+2026-12-19 09:25:33 | INFO    |     HPO lightgbm trial 37: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.059%) in 4.3 s
+2026-12-19 09:25:37 | INFO    |     HPO lightgbm trial 38: score 0.9702 (macro-F1 attacks 0.9702, FPR 0.059%) in 4.1 s
+2026-12-19 09:25:41 | INFO    |     HPO lightgbm trial 39: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 4.1 s
+2026-12-19 09:25:45 | INFO    |     HPO lightgbm trial 40: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 3.5 s
+2026-12-19 09:25:49 | INFO    |     HPO lightgbm trial 41: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 4.0 s
+2026-12-19 09:25:53 | INFO    |     HPO lightgbm trial 42: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 3.6 s
+2026-12-19 09:25:57 | INFO    |     HPO lightgbm trial 43: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 3.3 s
+2026-12-19 09:26:00 | INFO    |     HPO lightgbm trial 44: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 3.5 s
+2026-12-19 09:26:04 | INFO    |     HPO lightgbm trial 45: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 3.9 s
+2026-12-19 09:26:08 | INFO    |     HPO lightgbm trial 46: score 0.9353 (macro-F1 attacks 0.9353, FPR 0.059%) in 3.6 s
+2026-12-19 09:26:11 | INFO    |     HPO lightgbm trial 47: score 0.9716 (macro-F1 attacks 0.9716, FPR 0.099%) in 2.9 s
+2026-12-19 09:26:15 | INFO    |     HPO lightgbm trial 48: score 0.9719 (macro-F1 attacks 0.9719, FPR 0.059%) in 3.8 s
+2026-12-19 09:26:19 | INFO    |     HPO lightgbm trial 49: score 0.9717 (macro-F1 attacks 0.9717, FPR 0.079%) in 3.6 s
+2026-12-19 09:26:19 | INFO    |   HPO done in 2 min 56 s: best objective 0.9719 on 107076 train rows
+2026-12-19 09:26:22 | INFO    |   trained in 3.1 s on cpu (107,076 training rows)
+2026-12-19 09:26:23 | INFO    |   test: macro-F1(attacks) 0.5195 | detection rate 65.44 % | FPR 2.85 % | p99 latency 0.504 ms | threshold 0.500
+2026-12-19 09:26:23 | INFO    | [10/10] supervised model MLP (PyTorch)
+2026-12-19 09:26:23 | INFO    |   hyper-parameter search: up to 50 trials, budget 30 min 00 s
+2026-12-19 09:26:34 | INFO    |     HPO mlp trial 0: score 0.8408 (macro-F1 attacks 0.8408, FPR 0.792%) in 10.0 s
+2026-12-19 09:27:01 | INFO    |     HPO mlp trial 1: score 0.8571 (macro-F1 attacks 0.8571, FPR 0.772%) in 27.4 s
+2026-12-19 09:27:08 | INFO    |     HPO mlp trial 2: score 0.8160 (macro-F1 attacks 0.8329, FPR 1.168%) in 6.5 s
+2026-12-19 09:27:24 | INFO    |     HPO mlp trial 3: score 0.8271 (macro-F1 attacks 0.8271, FPR 0.673%) in 16.4 s
+2026-12-19 09:27:29 | INFO    |     HPO mlp trial 4: score 0.8234 (macro-F1 attacks 0.8234, FPR 0.851%) in 4.2 s
+2026-12-19 09:27:43 | INFO    |     HPO mlp trial 5: score 0.8073 (macro-F1 attacks 0.8122, FPR 1.049%) in 14.1 s
+2026-12-19 09:28:06 | INFO    |     HPO mlp trial 6: score 0.7606 (macro-F1 attacks 0.7953, FPR 1.346%) in 23.0 s
+2026-12-19 09:28:38 | INFO    |     HPO mlp trial 7: score 0.8067 (macro-F1 attacks 0.8067, FPR 0.990%) in 31.3 s
+2026-12-19 09:28:47 | INFO    |     HPO mlp trial 8: score 0.7580 (macro-F1 attacks 0.7847, FPR 1.267%) in 8.9 s
+2026-12-19 09:28:59 | INFO    |     HPO mlp trial 9: score 0.7428 (macro-F1 attacks 0.7992, FPR 1.564%) in 12.0 s
+2026-12-19 09:29:26 | INFO    |     HPO mlp trial 10: score 0.7806 (macro-F1 attacks 0.7955, FPR 1.148%) in 27.2 s
+2026-12-19 09:29:40 | INFO    |     HPO mlp trial 11: score 0.8149 (macro-F1 attacks 0.8149, FPR 0.970%) in 13.9 s
+2026-12-19 09:30:08 | INFO    |     HPO mlp trial 12: score 0.8545 (macro-F1 attacks 0.8545, FPR 0.515%) in 27.2 s
+2026-12-19 09:30:35 | INFO    |     HPO mlp trial 13: score 0.8544 (macro-F1 attacks 0.8544, FPR 0.515%) in 27.1 s
+2026-12-19 09:30:49 | INFO    |     HPO mlp trial 14: score 0.8683 (macro-F1 attacks 0.8683, FPR 0.495%) in 14.0 s
+2026-12-19 09:31:16 | INFO    |     HPO mlp trial 15: score 0.8748 (macro-F1 attacks 0.8748, FPR 0.416%) in 27.1 s
+2026-12-19 09:31:44 | INFO    |     HPO mlp trial 16: score 0.8677 (macro-F1 attacks 0.8677, FPR 0.554%) in 27.3 s
+2026-12-19 09:31:55 | INFO    |     HPO mlp trial 17: score 0.8084 (macro-F1 attacks 0.8291, FPR 1.208%) in 11.8 s
+2026-12-19 09:32:13 | INFO    |     HPO mlp trial 18: score 0.8535 (macro-F1 attacks 0.8535, FPR 0.594%) in 17.2 s
+2026-12-19 09:32:25 | INFO    |     HPO mlp trial 19: score 0.8093 (macro-F1 attacks 0.8301, FPR 1.208%) in 11.8 s
+2026-12-19 09:32:33 | INFO    |     HPO mlp trial 20: score 0.7992 (macro-F1 attacks 0.8061, FPR 1.069%) in 7.7 s
+2026-12-19 09:33:00 | INFO    |     HPO mlp trial 21: score 0.8476 (macro-F1 attacks 0.8476, FPR 0.693%) in 27.1 s
+2026-12-19 09:33:27 | INFO    |     HPO mlp trial 22: score 0.8370 (macro-F1 attacks 0.8370, FPR 0.891%) in 26.9 s
+2026-12-19 09:33:31 | INFO    |     HPO mlp trial 23: score 0.8662 (macro-F1 attacks 0.8672, FPR 1.010%) in 4.2 s
+2026-12-19 09:33:45 | INFO    |     HPO mlp trial 24: score 0.8178 (macro-F1 attacks 0.8178, FPR 0.851%) in 13.9 s
+2026-12-19 09:34:01 | INFO    |     HPO mlp trial 25: score 0.8495 (macro-F1 attacks 0.8495, FPR 0.812%) in 16.0 s
+2026-12-19 09:34:16 | INFO    |     HPO mlp trial 26: score 0.8458 (macro-F1 attacks 0.8458, FPR 0.653%) in 13.9 s
+2026-12-19 09:34:30 | INFO    |     HPO mlp trial 27: score 0.8235 (macro-F1 attacks 0.8235, FPR 0.752%) in 13.9 s
+2026-12-19 09:34:57 | INFO    |     HPO mlp trial 28: score 0.8490 (macro-F1 attacks 0.8490, FPR 0.515%) in 27.0 s
+2026-12-19 09:35:01 | INFO    |     HPO mlp trial 29: score 0.8318 (macro-F1 attacks 0.8318, FPR 0.990%) in 4.2 s
+2026-12-19 09:35:24 | INFO    |     HPO mlp trial 30: score 0.8000 (macro-F1 attacks 0.8287, FPR 1.287%) in 22.8 s
+2026-12-19 09:35:51 | INFO    |     HPO mlp trial 31: score 0.8628 (macro-F1 attacks 0.8628, FPR 0.634%) in 26.9 s
+2026-12-19 09:35:56 | INFO    |     HPO mlp trial 32: score 0.8279 (macro-F1 attacks 0.8486, FPR 1.208%) in 4.3 s
+2026-12-19 09:36:10 | INFO    |     HPO mlp trial 33: score 0.7932 (macro-F1 attacks 0.8139, FPR 1.208%) in 13.9 s
+2026-12-19 09:36:14 | INFO    |     HPO mlp trial 34: score 0.7797 (macro-F1 attacks 0.8064, FPR 1.267%) in 4.2 s
+2026-12-19 09:36:41 | INFO    |     HPO mlp trial 35: score 0.8572 (macro-F1 attacks 0.8572, FPR 0.693%) in 27.1 s
+2026-12-19 09:36:55 | INFO    |     HPO mlp trial 36: score 0.8150 (macro-F1 attacks 0.8150, FPR 0.970%) in 14.0 s
+2026-12-19 09:37:22 | INFO    |     HPO mlp trial 37: score 0.8196 (macro-F1 attacks 0.8196, FPR 0.832%) in 26.9 s
+2026-12-19 09:37:50 | INFO    |     HPO mlp trial 38: score 0.8187 (macro-F1 attacks 0.8187, FPR 0.871%) in 27.0 s
+2026-12-19 09:38:17 | INFO    |     HPO mlp trial 39: score 0.8163 (macro-F1 attacks 0.8163, FPR 0.792%) in 27.0 s
+2026-12-19 09:38:31 | INFO    |     HPO mlp trial 40: score 0.8365 (macro-F1 attacks 0.8365, FPR 0.832%) in 13.9 s
+2026-12-19 09:38:58 | INFO    |     HPO mlp trial 41: score 0.8521 (macro-F1 attacks 0.8521, FPR 0.653%) in 27.3 s
+2026-12-19 09:39:12 | INFO    |     HPO mlp trial 42: score 0.8400 (macro-F1 attacks 0.8400, FPR 0.772%) in 13.9 s
+2026-12-19 09:39:39 | INFO    |     HPO mlp trial 43: score 0.8279 (macro-F1 attacks 0.8279, FPR 0.713%) in 27.0 s
+2026-12-19 09:40:06 | INFO    |     HPO mlp trial 44: score 0.8366 (macro-F1 attacks 0.8366, FPR 0.653%) in 27.1 s
+2026-12-19 09:40:33 | INFO    |     HPO mlp trial 45: score 0.8433 (macro-F1 attacks 0.8433, FPR 0.693%) in 26.9 s
+2026-12-19 09:41:01 | INFO    |     HPO mlp trial 46: score 0.8623 (macro-F1 attacks 0.8623, FPR 0.436%) in 27.1 s
+2026-12-19 09:41:15 | INFO    |     HPO mlp trial 47: score 0.8504 (macro-F1 attacks 0.8504, FPR 0.634%) in 13.9 s
+2026-12-19 09:41:42 | INFO    |     HPO mlp trial 48: score 0.8587 (macro-F1 attacks 0.8617, FPR 1.029%) in 27.1 s
+2026-12-19 09:41:46 | INFO    |     HPO mlp trial 49: score 0.8707 (macro-F1 attacks 0.8707, FPR 0.931%) in 4.3 s
+2026-12-19 09:41:46 | INFO    |   HPO done in 15 min 23 s: best objective 0.8748 on 107076 train rows
+2026-12-19 09:41:48 | INFO    |     epoch   1  train loss 0.35757  val loss 0.12986  lr 3.26e-04  (1 s)
+2026-12-19 09:41:51 | INFO    |     epoch   5  train loss 0.03115  val loss 0.05026  lr 3.26e-04  (4 s)
+2026-12-19 09:41:56 | INFO    |     epoch  10  train loss 0.01880  val loss 0.01988  lr 3.26e-04  (9 s)
+2026-12-19 09:42:00 | INFO    |     epoch  15  train loss 0.00953  val loss 0.01773  lr 3.26e-04  (13 s)
+2026-12-19 09:42:05 | INFO    |     epoch  20  train loss 0.00897  val loss 0.02059  lr 3.26e-04  (18 s)
+2026-12-19 09:42:09 | INFO    |     epoch  25  train loss 0.00527  val loss 0.02226  lr 1.63e-04  (22 s)
+2026-12-19 09:42:11 | INFO    |   trained in 24.4 s on cuda (107,076 training rows)
+2026-12-19 09:42:11 | INFO    |   test: macro-F1(attacks) 0.5308 | detection rate 76.46 % | FPR 5.53 % | p99 latency 0.062 ms | threshold 0.523
+2026-12-19 09:42:11 | INFO    | [1/6] anomaly detector Isolation Forest
+2026-12-19 09:42:12 | INFO    |   trained in 0.8 s on cpu (57,242 benign rows)
+2026-12-19 09:42:13 | INFO    |   test: detection rate 61.39 % | FPR 1.54 % | ROC-AUC 0.9524 | zero-day DR 53.60 % | p99 latency 0.126 ms
+2026-12-19 09:42:13 | INFO    | [2/6] anomaly detector One-Class SVM
+2026-12-19 09:42:14 | INFO    |   trained in 0.5 s on cpu (20,000 benign rows of 57,242)
+2026-12-19 09:42:15 | INFO    |   test: detection rate 62.86 % | FPR 5.88 % | ROC-AUC 0.9468 | zero-day DR 50.83 % | p99 latency 0.296 ms
+2026-12-19 09:42:15 | INFO    | [3/6] anomaly detector Local Outlier Factor
+2026-12-19 09:42:19 | INFO    |   trained in 3.9 s on cpu (57,242 benign rows)
+2026-12-19 09:42:37 | INFO    |   test: detection rate 47.56 % | FPR 9.30 % | ROC-AUC 0.8835 | zero-day DR 31.68 % | p99 latency 13.239 ms
+2026-12-19 09:42:37 | INFO    | [4/6] anomaly detector k-Means distance
+2026-12-19 09:42:37 | INFO    |   trained in 0.8 s on cpu (57,242 benign rows)
+2026-12-19 09:42:38 | INFO    |   test: detection rate 55.54 % | FPR 6.25 % | ROC-AUC 0.9098 | zero-day DR 36.11 % | p99 latency 0.037 ms
+2026-12-19 09:42:38 | INFO    | [5/6] anomaly detector DBSCAN novelty
+2026-12-19 09:42:51 | INFO    |   trained in 12.9 s on cpu (30,000 benign rows of 57,242)
+2026-12-19 09:42:57 | INFO    |   test: detection rate 49.85 % | FPR 0.68 % | ROC-AUC 0.9559 | zero-day DR 46.59 % | p99 latency 4.980 ms
+2026-12-19 09:42:57 | INFO    | [6/6] anomaly detector Autoencoder (PyTorch)
+2026-12-19 09:42:57 | INFO    |     epoch   1  train loss 0.36825  val loss 0.33466  lr 1.00e-03  (0 s)
+2026-12-19 09:42:58 | INFO    |     epoch   5  train loss 0.13271  val loss 0.11908  lr 1.00e-03  (1 s)
+2026-12-19 09:42:59 | INFO    |     epoch  10  train loss 0.06820  val loss 0.06601  lr 1.00e-03  (2 s)
+2026-12-19 09:42:59 | INFO    |     epoch  15  train loss 0.04901  val loss 0.04874  lr 1.00e-03  (2 s)
+2026-12-19 09:43:00 | INFO    |     epoch  20  train loss 0.04171  val loss 0.04176  lr 1.00e-03  (3 s)
+2026-12-19 09:43:01 | INFO    |     epoch  25  train loss 0.03709  val loss 0.03722  lr 1.00e-03  (4 s)
+2026-12-19 09:43:02 | INFO    |     epoch  30  train loss 0.03302  val loss 0.03307  lr 1.00e-03  (5 s)
+2026-12-19 09:43:03 | INFO    |     epoch  35  train loss 0.02967  val loss 0.02977  lr 1.00e-03  (6 s)
+2026-12-19 09:43:03 | INFO    |     epoch  40  train loss 0.02731  val loss 0.02768  lr 1.00e-03  (6 s)
+2026-12-19 09:43:04 | INFO    |     epoch  45  train loss 0.02529  val loss 0.02532  lr 1.00e-03  (7 s)
+2026-12-19 09:43:05 | INFO    |     epoch  50  train loss 0.02382  val loss 0.02371  lr 1.00e-03  (8 s)
+2026-12-19 09:43:06 | INFO    |     epoch  55  train loss 0.02246  val loss 0.02238  lr 1.00e-03  (9 s)
+2026-12-19 09:43:07 | INFO    |     epoch  60  train loss 0.02142  val loss 0.02124  lr 1.00e-03  (10 s)
+2026-12-19 09:43:07 | INFO    |     epoch  65  train loss 0.02048  val loss 0.02079  lr 1.00e-03  (10 s)
+2026-12-19 09:43:08 | INFO    |     epoch  70  train loss 0.01966  val loss 0.01968  lr 1.00e-03  (11 s)
+2026-12-19 09:43:09 | INFO    |     epoch  75  train loss 0.01875  val loss 0.01857  lr 1.00e-03  (12 s)
+2026-12-19 09:43:10 | INFO    |     epoch  80  train loss 0.01811  val loss 0.01806  lr 1.00e-03  (13 s)
+2026-12-19 09:43:11 | INFO    |     epoch  85  train loss 0.01748  val loss 0.01750  lr 1.00e-03  (14 s)
+2026-12-19 09:43:11 | INFO    |     epoch  90  train loss 0.01696  val loss 0.01696  lr 1.00e-03  (14 s)
+2026-12-19 09:43:12 | INFO    |     epoch  95  train loss 0.01633  val loss 0.01626  lr 1.00e-03  (15 s)
+2026-12-19 09:43:13 | INFO    |     epoch 100  train loss 0.01585  val loss 0.01585  lr 1.00e-03  (16 s)
+2026-12-19 09:43:14 | INFO    |     epoch 105  train loss 0.01543  val loss 0.01552  lr 1.00e-03  (17 s)
+2026-12-19 09:43:15 | INFO    |     epoch 110  train loss 0.01503  val loss 0.01523  lr 1.00e-03  (18 s)
+2026-12-19 09:43:15 | INFO    |     epoch 115  train loss 0.01464  val loss 0.01473  lr 1.00e-03  (18 s)
+2026-12-19 09:43:16 | INFO    |     epoch 120  train loss 0.01431  val loss 0.01415  lr 1.00e-03  (19 s)
+2026-12-19 09:43:17 | INFO    |     epoch 125  train loss 0.01403  val loss 0.01396  lr 1.00e-03  (20 s)
+2026-12-19 09:43:18 | INFO    |     epoch 130  train loss 0.01356  val loss 0.01377  lr 1.00e-03  (21 s)
+2026-12-19 09:43:19 | INFO    |     epoch 135  train loss 0.01337  val loss 0.01351  lr 1.00e-03  (22 s)
+2026-12-19 09:43:19 | INFO    |     epoch 140  train loss 0.01304  val loss 0.01322  lr 1.00e-03  (22 s)
+2026-12-19 09:43:20 | INFO    |     epoch 145  train loss 0.01279  val loss 0.01280  lr 1.00e-03  (23 s)
+2026-12-19 09:43:21 | INFO    |     epoch 150  train loss 0.01259  val loss 0.01291  lr 1.00e-03  (24 s)
+2026-12-19 09:43:21 | INFO    |   trained in 24.2 s on cuda (57,242 benign rows)
+2026-12-19 09:43:21 | INFO    |   test: detection rate 75.43 % | FPR 7.59 % | ROC-AUC 0.9581 | zero-day DR 75.12 % | p99 latency 0.088 ms
+2026-12-19 09:43:21 | INFO    | selection (supervised): XGBoost selected on the validation split: it meets both hard constraints (validation FPR 0.06 % <= 1.00 %, p99 single-sample CPU latency 0.625 ms <= 5 ms) and has the best validation macro-F1 over attack classes (0.9693) among 9 eligible model(s). Reported on the untouched test split: macro-F1 0.5451, FPR 2.88 %.
+2026-12-19 09:43:21 | INFO    | selection (anomaly): Isolation Forest selected: best zero-day detection rate (53.60 %) at the threshold calibrated on benign validation traffic (test FPR 1.54 %).
+2026-12-19 09:44:31 | INFO    | exported plane 'benchmark' to C:\Users\Ahmed Amine\Desktop\ProjetSoc\models\benchmark (supervised, anomaly)
+2026-12-19 09:44:40 | INFO    | === study finished in 2 h 51 min - outputs in C:\Users\Ahmed Amine\Desktop\ProjetSoc\reports\ml\nsl_kdd ===

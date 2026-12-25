@@ -1,0 +1,10 @@
+
+==========================================================================
+ AEGIS Shop 1.4.2 - DELIBERATELY VULNERABLE TRAINING TARGET
+ Listening on http://127.0.0.1:8080  (loopback only - never expose it)
+ Database: C:\Users\Ahmed Amine\Desktop\ProjetSoc\data\lab\shop.db  (3000 products, seed 0)
+ Attack it through the IDPS gateway (default http://127.0.0.1:8000).
+==========================================================================
+
+======== Running on http://127.0.0.1:8080 ========
+(Press CTRL+C to quit)

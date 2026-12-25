@@ -1,0 +1,123 @@
+# AEGIS signature rules - the "classic" detection layer (like Snort / Suricata rules).
+#
+# A signature is a regular expression matched against one view of the request:
+#   request    : URL-decoded path + query + body (what Snort's http_inspect would normalise)
+#   path       : URL-decoded path only
+#   user_agent : the User-Agent header
+#
+# This rule set is DELIBERATELY small and "naive" (no SQL-comment stripping, no
+# HTML-entity decoding, no path traversal / command injection rules). It plays the
+# role of a traditional, signature-only IDS in the experiments: it shows what
+# signatures catch, what obfuscation slips past them, and why the ML model and the
+# anomaly detector are needed for unknown ("zero-day") attacks.
+#
+# Fields: id, msg, label (taxonomy), severity, field, pattern (Python regex,
+# case-insensitive), mitre (technique ids), confidence (0..1).
+
+- id: SIG-1001
+  msg: "SQL injection: UNION SELECT"
+  label: sqli
+  severity: high
+  field: request
+  pattern: "union\\s+(all\\s+)?select"
+  mitre: [T1190]
+  confidence: 0.95
+
+- id: SIG-1002
+  msg: "SQL injection: classic tautology ' OR '1'='1"
+  label: sqli
+  severity: high
+  field: request
+  pattern: "'\\s*or\\s+'?\\d+'?\\s*=\\s*'?\\d+"
+  mitre: [T1190]
+  confidence: 0.9
+
+- id: SIG-1003
+  msg: "SQL injection: quote followed by SQL comment"
+  label: sqli
+  severity: high
+  field: request
+  pattern: "'\\s*(--|#)"
+  mitre: [T1190]
+  confidence: 0.85
+
+- id: SIG-1004
+  msg: "SQL injection: stacked query"
+  label: sqli
+  severity: high
+  field: request
+  pattern: ";\\s*(drop|insert|delete|update|create)\\s+"
+  mitre: [T1190]
+  confidence: 0.9
+
+- id: SIG-1005
+  msg: "SQL injection: time-based blind (sleep/benchmark/waitfor/randomblob)"
+  label: sqli
+  severity: high
+  field: request
+  pattern: "(sleep\\s*\\(|benchmark\\s*\\(|waitfor\\s+delay|randomblob\\s*\\(|pg_sleep)"
+  mitre: [T1190]
+  confidence: 0.9
+
+- id: SIG-1006
+  msg: "SQL injection: schema enumeration"
+  label: sqli
+  severity: high
+  field: request
+  pattern: "(information_schema|sqlite_master|sysobjects)"
+  mitre: [T1190]
+  confidence: 0.9
+
+- id: SIG-2001
+  msg: "XSS: script tag"
+  label: xss
+  severity: medium
+  field: request
+  pattern: "<script"
+  mitre: [T1190, T1059.007]
+  confidence: 0.95
+
+- id: SIG-2002
+  msg: "XSS: event handler attribute"
+  label: xss
+  severity: medium
+  field: request
+  pattern: "\\bon(error|load|mouseover|focus|click)\\s*="
+  mitre: [T1190, T1059.007]
+  confidence: 0.85
+
+- id: SIG-2003
+  msg: "XSS: javascript: URI"
+  label: xss
+  severity: medium
+  field: request
+  pattern: "javascript\\s*:"
+  mitre: [T1190, T1059.007]
+  confidence: 0.85
+
+- id: SIG-2004
+  msg: "XSS: cookie theft attempt"
+  label: xss
+  severity: high
+  field: request
+  pattern: "document\\.cookie"
+  mitre: [T1190, T1059.007]
+  confidence: 0.9
+
+- id: SIG-3001
+  msg: "Scanner / attack tool User-Agent"
+  label: recon
+  severity: low
+  field: user_agent
+  pattern: "(sqlmap|nikto|nmap|masscan|gobuster|dirbuster|wfuzz|ffuf|hydra|nuclei|zgrab|acunetix|nessus)"
+  mitre: [T1595.002]
+  confidence: 0.8
+
+- id: SIG-3002
+  msg: "Probe for sensitive file or admin panel"
+  label: recon
+  severity: low
+  field: path
+  pattern: "(/\\.env$|/\\.git/|wp-login\\.php|phpmyadmin|/\\.htaccess|\\.ds_store|/backup\\.(zip|tar|tar\\.gz|sql)$|/server-status)"
+  mitre: [T1595.003]
+  confidence: 0.7

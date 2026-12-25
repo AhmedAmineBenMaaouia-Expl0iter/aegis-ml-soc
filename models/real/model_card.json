@@ -1,0 +1,200 @@
+{
+  "format": "aegis-model-card/1",
+  "plane": "real",
+  "description": "Normal behaviour of THIS PC, learnt without labels from its real traffic; used for flows of the real-traffic sensor.",
+  "anomaly": {
+    "model": "ocsvm",
+    "display_name": "One-Class SVM",
+    "train_rows": 3928,
+    "fit_seconds": 1.15,
+    "device": "cpu",
+    "threshold": -1.8865270862719874,
+    "val_alert_rate": 0.009501187648456057,
+    "real_test_alert_rate": 0.0023752969121140144,
+    "attack_detection": {
+      "cic_combined/test/botnet": 0.01535,
+      "cic_combined/test/brute_force": 0.03849449607804364,
+      "cic_combined/test/ddos": 0.02285,
+      "cic_combined/test/dos": 0.06175,
+      "cic_combined/test/port_scan": 0.325,
+      "cic_combined/zeroday/heartbleed": 0.18181818181818182,
+      "cic_combined/zeroday/infiltration": 0.08,
+      "cic_combined/zeroday/web_attack": 0.0,
+      "cic_combined/attempted/botnet": 0.0,
+      "cic_combined/attempted/brute_force": 0.6626506024096386,
+      "cic_combined/attempted/ddos": 0.07692307692307693,
+      "cic_combined/attempted/dos": 0.5256493506493507,
+      "cic_combined/attempted/infiltration": 0.021739130434782608,
+      "cic_combined/attempted/web_attack": 0.003061224489795918,
+      "aegis_lab_flows/train/brute_force": 0.0,
+      "aegis_lab_flows/train/ddos": 0.0,
+      "aegis_lab_flows/train/dos": 0.23099510603588908,
+      "aegis_lab_flows/train/port_scan": 0.5417057169634489,
+      "aegis_lab_flows/train/web_attack": 0.08536585365853659,
+      "aegis_lab_flows/val/brute_force": 0.0,
+      "aegis_lab_flows/val/ddos": 0.0,
+      "aegis_lab_flows/val/dos": 0.42436974789915966,
+      "aegis_lab_flows/val/port_scan": 0.03294573643410853,
+      "aegis_lab_flows/val/web_attack": 0.0,
+      "aegis_lab_flows/test/brute_force": 0.0,
+      "aegis_lab_flows/test/ddos": 0.0,
+      "aegis_lab_flows/test/dos": 0.44298245614035087,
+      "aegis_lab_flows/test/port_scan": 0.0,
+      "aegis_lab_flows/test/web_attack": 0.05555555555555555
+    },
+    "attack_detection_macro": 0.13204159432723858
+  },
+  "comparison": {
+    "anomaly": [
+      {
+        "model": "isolation_forest",
+        "display_name": "Isolation Forest",
+        "train_rows": 3928,
+        "fit_seconds": 1.32,
+        "device": "cpu",
+        "threshold": 0.5548411395934834,
+        "val_alert_rate": 0.009501187648456057,
+        "real_test_alert_rate": 0.010688836104513063,
+        "attack_detection_macro": 0.07687194450787684,
+        "latency": {
+          "n_calls": 300,
+          "p50_ms": 0.0947,
+          "p95_ms": 0.17134000000000002,
+          "p99_ms": 0.22565899999999975,
+          "mean_ms": 0.10442833333333333,
+          "max_ms": 0.2601,
+          "method": "score_samples",
+          "threads": 1
+        }
+      },
+      {
+        "model": "ocsvm",
+        "display_name": "One-Class SVM",
+        "train_rows": 3928,
+        "fit_seconds": 1.15,
+        "device": "cpu",
+        "threshold": -1.8865270862719874,
+        "val_alert_rate": 0.009501187648456057,
+        "real_test_alert_rate": 0.0023752969121140144,
+        "attack_detection_macro": 0.13204159432723858,
+        "latency": {
+          "n_calls": 300,
+          "p50_ms": 0.2913,
+          "p95_ms": 0.5219200000000002,
+          "p99_ms": 0.7110539999999996,
+          "mean_ms": 0.325644,
+          "max_ms": 0.8338,
+          "method": "score_samples",
+          "threads": 1
+        }
+      },
+      {
+        "model": "lof",
+        "display_name": "Local Outlier Factor",
+        "train_rows": 3928,
+        "fit_seconds": 1.43,
+        "device": "cpu",
+        "threshold": 11.318146705627443,
+        "val_alert_rate": 0.009501187648456057,
+        "real_test_alert_rate": 0.00831353919239905,
+        "attack_detection_macro": 0.00073692342140618,
+        "latency": {
+          "n_calls": 300,
+          "p50_ms": 1.1226,
+          "p95_ms": 1.37083,
+          "p99_ms": 2.0143789999999995,
+          "mean_ms": 1.1777373333333332,
+          "max_ms": 2.3917,
+          "method": "score_samples",
+          "threads": 1
+        }
+      },
+      {
+        "model": "kmeans",
+        "display_name": "k-Means distance",
+        "train_rows": 3928,
+        "fit_seconds": 0.29,
+        "device": "cpu",
+        "threshold": 2.486162676723891,
+        "val_alert_rate": 0.009501187648456057,
+        "real_test_alert_rate": 0.0023752969121140144,
+        "attack_detection_macro": 0.020032788756467232,
+        "latency": {
+          "n_calls": 300,
+          "p50_ms": 0.0338,
+          "p95_ms": 0.079435,
+          "p99_ms": 0.11171899999999997,
+          "mean_ms": 0.03886833333333334,
+          "max_ms": 0.1821,
+          "method": "score_samples",
+          "threads": 1
+        }
+      },
+      {
+        "model": "dbscan",
+        "display_name": "DBSCAN novelty",
+        "train_rows": 3928,
+        "fit_seconds": 1.12,
+        "device": "cpu",
+        "threshold": 1.4807449303377194,
+        "val_alert_rate": 0.009501187648456057,
+        "real_test_alert_rate": 0.0011876484560570072,
+        "attack_detection_macro": 0.03012076134425533,
+        "latency": {
+          "n_calls": 300,
+          "p50_ms": 0.87225,
+          "p95_ms": 1.2807300000000004,
+          "p99_ms": 1.6950020000000001,
+          "mean_ms": 0.941837,
+          "max_ms": 1.883,
+          "method": "score_samples",
+          "threads": 1
+        }
+      },
+      {
+        "model": "autoencoder",
+        "display_name": "Autoencoder (PyTorch)",
+        "train_rows": 3928,
+        "fit_seconds": 3.68,
+        "device": "cuda",
+        "threshold": 0.9714289231215184,
+        "val_alert_rate": 0.009501187648456057,
+        "real_test_alert_rate": 0.0011876484560570072,
+        "attack_detection_macro": 0.04917859020006922,
+        "latency": {
+          "n_calls": 300,
+          "p50_ms": 0.0501,
+          "p95_ms": 0.09868500000000009,
+          "p99_ms": 0.122804,
+          "mean_ms": 0.05628733333333333,
+          "max_ms": 0.1263,
+          "method": "score_samples",
+          "threads": 1
+        }
+      }
+    ]
+  },
+  "supervised_model_on_real_traffic": {
+    "model": "LightGBM",
+    "real_flows": 842,
+    "flagged_rate": 0.004750593824228029,
+    "flagged_by_class": {
+      "dos": 0,
+      "ddos": 0,
+      "port_scan": 4,
+      "brute_force": 0,
+      "botnet": 0
+    }
+  },
+  "dataset": {
+    "name": "pc_real_flows"
+  },
+  "files": {
+    "anomaly": {
+      "file": "anomaly_model.joblib",
+      "bytes": 20739,
+      "sha256": "9a5901d847073693b3e09980eb86ccfd145f2b6c7673240adad7384794526b1f"
+    }
+  },
+  "exported_at": "2026-12-19T04:37:02-08:00"
+}

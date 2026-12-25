@@ -1,0 +1,38 @@
+# AEGIS configuration.
+# Only the most useful settings are listed here; every other key keeps the default
+# defined in aegis/config.py (DEFAULTS). Values here override those defaults.
+
+idps:
+  mode: ips                 # ids = detect + alert only | ips = detect + block
+  port: 8000                # protected entry point (reverse proxy in front of the lab app)
+  upstream: http://127.0.0.1:8080
+  honeyports:
+    enabled: true
+    ports: [2121, 2222, 2323, 4444, 5901, 6380, 9201, 27018]
+
+lab:
+  port: 8080
+
+soc:
+  port: 8800                # dashboard + REST API + AI assistant
+
+detection:
+  models_dir: models        # models/<plane>/best_model.joblib, anomaly_model.joblib, model_card.json
+  signatures_enabled: true
+  anomaly_enabled: true
+  ml_threshold: null        # null = use the threshold tuned during training (kept in the model file)
+
+prevention:
+  block_ttl_s: 900          # first ban: 15 minutes, then x2 for repeat offenders (max 24 h)
+  whitelist: []             # IPs/networks that are never banned, e.g. ["10.0.0.0/8"]
+  firewall:
+    enforcer: inline        # inline (gateway) | windows (netsh) | iptables
+    dry_run: true           # true = only show the firewall command; false needs admin rights
+
+network:
+  flow_sensor: false        # lab (loopback) flow sensor, same as `python -m aegis idps --flows`
+  real_traffic: false       # this PC's REAL Wi-Fi/Ethernet traffic, same as `python -m aegis idps --real`
+  real_iface: null          # null = the adapter with the default route (e.g. "Wi-Fi")
+
+assistant:
+  provider: local           # 100 % local AI: model trained on this PC, no cloud, no API key

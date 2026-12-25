@@ -1,0 +1,14 @@
+2026-12-19 04:37:38,635 INFO aegis.soc.assistant: AI assistant: local (local NLU (tfidf_logreg))
+2026-12-19 04:37:38,934 INFO aegis.idps.flow_sensor: flow sensor capturing on \Device\NPF_Loopback (linktype 0) filter='host 127.0.0.1 and (tcp or udp or icmp) and not port 8080 and not port 8800'
+2026-12-19 04:37:38,952 INFO aegis.idps.realtraffic: real-traffic sensor capturing on Wi-Fi (\Device\NPF_{<adapter-id>}) filter='ip and (tcp or udp or icmp)'
+========================================================================
+ AEGIS IDPS v1.0.0  -  mode: IDS
+ Gateway (protected entry point): http://127.0.0.1:8000  ->  http://127.0.0.1:8080
+ SOC dashboard + API + AI assistant: http://127.0.0.1:8800
+ Honeyports: [2121, 2222, 2323, 4444, 5901, 6380, 9201, 27018]
+ Lab flow sensor (loopback): ON | REAL traffic sensor: ON - Wi-Fi
+ HTTP model: Linear SVM (calibrated) | network model: LightGBM | signatures: 12
+ Press Ctrl+C to stop.
+========================================================================
+2026-12-19 04:40:17,882 WARNING aegis.runtime: IDPS mode switched to IPS
+2026-12-19 04:40:17,884 WARNING aegis.soc: IDPS mode set to IPS from the SOC dashboard

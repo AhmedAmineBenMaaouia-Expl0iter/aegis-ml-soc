@@ -1,0 +1,116 @@
+{
+  "name": "AEGIS assistant language understanding",
+  "selected_model": "tfidf_logreg",
+  "selection_rule": "highest macro-F1 on hand-written questions (then on unseen templates)",
+  "corpus": {
+    "train_sentences": 10230,
+    "template_holdout_sentences": 581,
+    "handwritten_questions": 67,
+    "intents": [
+      "blocked",
+      "explain_alert",
+      "greeting",
+      "help",
+      "incident_report",
+      "investigate_ip",
+      "knowledge",
+      "latest_alert",
+      "mode",
+      "model_info",
+      "real_traffic",
+      "recommend",
+      "smalltalk",
+      "summary",
+      "top_attackers"
+    ],
+    "languages": [
+      "en",
+      "fr"
+    ]
+  },
+  "results": {
+    "tfidf_logreg": {
+      "train_s": 2.27,
+      "device": "cpu",
+      "template_holdout": {
+        "accuracy": 0.7487,
+        "macro_f1": 0.7676,
+        "ms_per_query": 0.062,
+        "n": 581
+      },
+      "handwritten": {
+        "accuracy": 0.9552,
+        "macro_f1": 0.9528,
+        "ms_per_query": 0.114,
+        "n": 67
+      }
+    },
+    "fasttext_gpu": {
+      "train_s": 31.03,
+      "device": "cuda",
+      "template_holdout": {
+        "accuracy": 0.7349,
+        "macro_f1": 0.7573,
+        "ms_per_query": 0.397,
+        "n": 581
+      },
+      "handwritten": {
+        "accuracy": 0.9254,
+        "macro_f1": 0.9242,
+        "ms_per_query": 0.211,
+        "n": 67
+      }
+    },
+    "ensemble": {
+      "train_s": 33.300000000000004,
+      "device": "cpu+cuda",
+      "template_holdout": {
+        "accuracy": 0.7418,
+        "macro_f1": 0.7639,
+        "ms_per_query": 0.207,
+        "n": 581
+      },
+      "handwritten": {
+        "accuracy": 0.9403,
+        "macro_f1": 0.9374,
+        "ms_per_query": 0.308,
+        "n": 67
+      }
+    }
+  },
+  "errors_on_handwritten": [
+    [
+      "What's the story behind alert #128?",
+      "explain_alert",
+      "latest_alert"
+    ],
+    [
+      "Which IP generated the most alerts today?",
+      "top_attackers",
+      "latest_alert"
+    ],
+    [
+      "How should I use this assistant?",
+      "help",
+      "recommend"
+    ]
+  ],
+  "pipeline_with_entity_rules": {
+    "handwritten_accuracy": 0.9701,
+    "errors": [
+      [
+        "Which IP generated the most alerts today?",
+        "top_attackers",
+        "latest_alert"
+      ],
+      [
+        "How should I use this assistant?",
+        "help",
+        "recommend"
+      ]
+    ]
+  },
+  "language_id_accuracy_handwritten": 0.9403,
+  "trained_on": "this PC",
+  "train_total_s": 34.3
+}

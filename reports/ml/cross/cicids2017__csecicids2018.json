@@ -1,0 +1,1034 @@
+{
+  "format": "aegis-ml-cross/1",
+  "train_dataset": "cicids2017",
+  "test_dataset": "csecicids2018",
+  "test_split": "test",
+  "profile": "standard",
+  "seed": 42,
+  "hpo": false,
+  "target_fpr": 0.01,
+  "created_at": "2026-12-19T06:30:06-08:00",
+  "duration_s": 809.0546567999991,
+  "shared_features": [
+    "Dst Port",
+    "Protocol",
+    "Flow Duration",
+    "Total Fwd Packet",
+    "Total Bwd packets",
+    "Total Length of Fwd Packet",
+    "Total Length of Bwd Packet",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Bwd Packet Length Std",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Total",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Max",
+    "Fwd IAT Min",
+    "Bwd IAT Total",
+    "Bwd IAT Mean",
+    "Bwd IAT Std",
+    "Bwd IAT Max",
+    "Bwd IAT Min",
+    "Fwd PSH Flags",
+    "Bwd PSH Flags",
+    "Fwd URG Flags",
+    "Bwd URG Flags",
+    "Fwd RST Flags",
+    "Bwd RST Flags",
+    "Fwd Header Length",
+    "Bwd Header Length",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Packet Length Min",
+    "Packet Length Max",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "Packet Length Variance",
+    "FIN Flag Count",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count",
+    "ACK Flag Count",
+    "URG Flag Count",
+    "CWR Flag Count",
+    "ECE Flag Count",
+    "Down/Up Ratio",
+    "Average Packet Size",
+    "Fwd Segment Size Avg",
+    "Bwd Segment Size Avg",
+    "FWD Init Win Bytes",
+    "Bwd Init Win Bytes",
+    "Fwd Act Data Pkts",
+    "Fwd Seg Size Min",
+    "Active Mean",
+    "Active Std",
+    "Active Max",
+    "Active Min",
+    "Idle Mean",
+    "Idle Std",
+    "Idle Max",
+    "Idle Min",
+    "ICMP Code",
+    "ICMP Type",
+    "Total TCP Flow Time"
+  ],
+  "n_shared_features": 73,
+  "train_classes": [
+    "benign",
+    "dos",
+    "ddos",
+    "port_scan",
+    "brute_force",
+    "botnet"
+  ],
+  "test_labels": [
+    "benign",
+    "botnet",
+    "brute_force",
+    "ddos",
+    "dos",
+    "port_scan"
+  ],
+  "shared_classes": [
+    "benign",
+    "dos",
+    "ddos",
+    "port_scan",
+    "brute_force",
+    "botnet"
+  ],
+  "unknown_test_labels": [],
+  "rows_used": {
+    "train": 1279133,
+    "val": 274103,
+    "in_domain_test": 274108,
+    "cross_test": 583722
+  },
+  "models": [
+    {
+      "name": "decision_tree",
+      "display_name": "Decision Tree",
+      "kind": "supervised",
+      "status": "ok",
+      "threshold": 0.5,
+      "fit_seconds": 98.47840190003626,
+      "device": "cpu",
+      "train_rows": 1279133,
+      "in_domain": {
+        "macro_f1_attacks": 0.995872307685168,
+        "detection_rate": 0.9938624865223522,
+        "fpr": 0.0003086665138923315,
+        "one_minus_fpr": 0.9996913334861076,
+        "precision": 0.9988996515563262,
+        "roc_auc": 0.9968396425452309,
+        "n": 274108
+      },
+      "cross_domain": {
+        "macro_f1_attacks": 0.3700259018070408,
+        "detection_rate": 0.18788584740827025,
+        "fpr": 0.0011950056088703368,
+        "one_minus_fpr": 0.9988049943911297,
+        "precision": 0.9933007389714115,
+        "roc_auc": 0.5933530569385066,
+        "n": 583722
+      },
+      "cross_per_label": {
+        "benign": {
+          "n": 300417,
+          "flagged_rate": 0.0011950056088703368
+        },
+        "botnet": {
+          "n": 21439,
+          "flagged_rate": 1.0
+        },
+        "brute_force": {
+          "n": 14130,
+          "flagged_rate": 0.0
+        },
+        "ddos": {
+          "n": 120002,
+          "flagged_rate": 0.21054649089181848
+        },
+        "dos": {
+          "n": 120001,
+          "flagged_rate": 0.005174956875359372
+        },
+        "port_scan": {
+          "n": 7733,
+          "flagged_rate": 0.7633518686150265
+        }
+      },
+      "cross_per_class": {
+        "benign": {
+          "precision": 0.5660040668962941,
+          "recall": 0.9988049943911297,
+          "f1": 0.7225516554672742,
+          "support": 300417,
+          "predicted": 530134
+        },
+        "dos": {
+          "precision": 0.023146180300629853,
+          "recall": 0.004991625069791085,
+          "f1": 0.008212229229503702,
+          "support": 120001,
+          "predicted": 25879
+        },
+        "ddos": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 120002,
+          "predicted": 0
+        },
+        "port_scan": {
+          "precision": 0.9404723906798595,
+          "recall": 0.7620587094271305,
+          "f1": 0.8419172798057004,
+          "support": 7733,
+          "predicted": 6266
+        },
+        "brute_force": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 14130,
+          "predicted": 4
+        },
+        "botnet": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 21439,
+          "predicted": 21439
+        }
+      },
+      "degradation": {
+        "macro_f1_attacks": -0.6258464058781272,
+        "detection_rate": -0.8059766391140819,
+        "one_minus_fpr": -0.0008863390949779282,
+        "precision": -0.005598912584914739,
+        "roc_auc": -0.40348658560672435
+      }
+    },
+    {
+      "name": "random_forest",
+      "display_name": "Random Forest",
+      "kind": "supervised",
+      "status": "ok",
+      "threshold": 0.5,
+      "fit_seconds": 71.41840790002607,
+      "device": "cpu",
+      "train_rows": 1279133,
+      "in_domain": {
+        "macro_f1_attacks": 0.9952122387908936,
+        "detection_rate": 0.9905614995438334,
+        "fpr": 3.273735753403516e-05,
+        "one_minus_fpr": 0.9999672626424659,
+        "precision": 0.9998827922241013,
+        "roc_auc": 0.9999588858912504,
+        "n": 274108
+      },
+      "cross_domain": {
+        "macro_f1_attacks": 0.17546535187934012,
+        "detection_rate": 0.022731684933199204,
+        "fpr": 0.0004260744232183931,
+        "one_minus_fpr": 0.9995739255767816,
+        "precision": 0.9805115712545676,
+        "roc_auc": 0.5588037573972681,
+        "n": 583722
+      },
+      "cross_per_label": {
+        "benign": {
+          "n": 300417,
+          "flagged_rate": 0.0004260744232183931
+        },
+        "botnet": {
+          "n": 21439,
+          "flagged_rate": 0.014459629646905173
+        },
+        "brute_force": {
+          "n": 14130,
+          "flagged_rate": 0.0
+        },
+        "ddos": {
+          "n": 120002,
+          "flagged_rate": 0.0
+        },
+        "dos": {
+          "n": 120001,
+          "flagged_rate": 0.003458304514129049
+        },
+        "port_scan": {
+          "n": 7733,
+          "flagged_rate": 0.7390404758825811
+        }
+      },
+      "cross_per_class": {
+        "benign": {
+          "precision": 0.5202926775176123,
+          "recall": 0.9995739255767816,
+          "f1": 0.6843640001777634,
+          "support": 300417,
+          "predicted": 577154
+        },
+        "dos": {
+          "precision": 1.0,
+          "recall": 0.003458304514129049,
+          "f1": 0.006892771724687749,
+          "support": 120001,
+          "predicted": 415
+        },
+        "ddos": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 120002,
+          "predicted": 0
+        },
+        "port_scan": {
+          "precision": 0.9780934451480404,
+          "recall": 0.7390404758825811,
+          "f1": 0.8419269298762522,
+          "support": 7733,
+          "predicted": 5843
+        },
+        "brute_force": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 14130,
+          "predicted": 0
+        },
+        "botnet": {
+          "precision": 1.0,
+          "recall": 0.014459629646905173,
+          "f1": 0.028507057795760724,
+          "support": 21439,
+          "predicted": 310
+        }
+      },
+      "degradation": {
+        "macro_f1_attacks": -0.8197468869115535,
+        "detection_rate": -0.9678298146106342,
+        "one_minus_fpr": -0.00039333706568434046,
+        "precision": -0.019371220969533698,
+        "roc_auc": -0.4411551284939823
+      }
+    },
+    {
+      "name": "extra_trees",
+      "display_name": "Extra Trees",
+      "kind": "supervised",
+      "status": "ok",
+      "threshold": 0.5,
+      "fit_seconds": 44.60914950002916,
+      "device": "cpu",
+      "train_rows": 1279133,
+      "in_domain": {
+        "macro_f1_attacks": 0.994456275570256,
+        "detection_rate": 0.9900638633159161,
+        "fpr": 1.4030296086015068e-05,
+        "one_minus_fpr": 0.999985969703914,
+        "precision": 0.9999497394829868,
+        "roc_auc": 0.9999335668525247,
+        "n": 274108
+      },
+      "cross_domain": {
+        "macro_f1_attacks": 0.17998316175372578,
+        "detection_rate": 0.023607066589011842,
+        "fpr": 0.0004260744232183931,
+        "one_minus_fpr": 0.9995739255767816,
+        "precision": 0.9812206572769953,
+        "roc_auc": 0.476357547506827,
+        "n": 583722
+      },
+      "cross_per_label": {
+        "benign": {
+          "n": 300417,
+          "flagged_rate": 0.0004260744232183931
+        },
+        "botnet": {
+          "n": 21439,
+          "flagged_rate": 0.01539250897896357
+        },
+        "brute_force": {
+          "n": 14130,
+          "flagged_rate": 0.0
+        },
+        "ddos": {
+          "n": 120002,
+          "flagged_rate": 0.0
+        },
+        "dos": {
+          "n": 120001,
+          "flagged_rate": 0.003458304514129049
+        },
+        "port_scan": {
+          "n": 7733,
+          "flagged_rate": 0.7685245053666107
+        }
+      },
+      "cross_per_class": {
+        "benign": {
+          "precision": 0.5205163406170156,
+          "recall": 0.9995739255767816,
+          "f1": 0.6845574548940356,
+          "support": 300417,
+          "predicted": 576906
+        },
+        "dos": {
+          "precision": 1.0,
+          "recall": 0.003458304514129049,
+          "f1": 0.006892771724687749,
+          "support": 120001,
+          "predicted": 415
+        },
+        "ddos": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 120002,
+          "predicted": 0
+        },
+        "port_scan": {
+          "precision": 0.9832892124420913,
+          "recall": 0.7685245053666107,
+          "f1": 0.8627422515787182,
+          "support": 7733,
+          "predicted": 6044
+        },
+        "brute_force": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 14130,
+          "predicted": 0
+        },
+        "botnet": {
+          "precision": 0.9243697478991597,
+          "recall": 0.01539250897896357,
+          "f1": 0.030280785465222976,
+          "support": 21439,
+          "predicted": 357
+        }
+      },
+      "degradation": {
+        "macro_f1_attacks": -0.8144731138165302,
+        "detection_rate": -0.9664567967269043,
+        "one_minus_fpr": -0.0004120441271323605,
+        "precision": -0.018729082205991565,
+        "roc_auc": -0.5235760193456976
+      }
+    },
+    {
+      "name": "xgboost",
+      "display_name": "XGBoost",
+      "kind": "supervised",
+      "status": "ok",
+      "threshold": 0.5,
+      "fit_seconds": 226.19224879995454,
+      "device": "cuda",
+      "train_rows": 1279133,
+      "in_domain": {
+        "macro_f1_attacks": 0.9971381480300578,
+        "detection_rate": 0.9954715103259517,
+        "fpr": 4.209088825804521e-05,
+        "one_minus_fpr": 0.999957909111742,
+        "precision": 0.9998500524816314,
+        "roc_auc": 0.9999973567761564,
+        "n": 274108
+      },
+      "cross_domain": {
+        "macro_f1_attacks": 0.17566676373273302,
+        "detection_rate": 0.023324685409717442,
+        "fpr": 0.0007556163599263691,
+        "one_minus_fpr": 0.9992443836400736,
+        "precision": 0.9667885881492319,
+        "roc_auc": 0.6219396358840249,
+        "n": 583722
+      },
+      "cross_per_label": {
+        "benign": {
+          "n": 300417,
+          "flagged_rate": 0.0007556163599263691
+        },
+        "botnet": {
+          "n": 21439,
+          "flagged_rate": 0.01539250897896357
+        },
+        "brute_force": {
+          "n": 14130,
+          "flagged_rate": 0.0
+        },
+        "ddos": {
+          "n": 120002,
+          "flagged_rate": 0.0
+        },
+        "dos": {
+          "n": 120001,
+          "flagged_rate": 0.0035083040974658542
+        },
+        "port_scan": {
+          "n": 7733,
+          "flagged_rate": 0.7574033363507048
+        }
+      },
+      "cross_per_class": {
+        "benign": {
+          "precision": 0.5203618732958101,
+          "recall": 0.9992443836400736,
+          "f1": 0.684346589095684,
+          "support": 300417,
+          "predicted": 576887
+        },
+        "dos": {
+          "precision": 1.0,
+          "recall": 0.0035083040974658542,
+          "f1": 0.006992077859527329,
+          "support": 120001,
+          "predicted": 421
+        },
+        "ddos": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 120002,
+          "predicted": 0
+        },
+        "port_scan": {
+          "precision": 0.9637487470765118,
+          "recall": 0.7460235354972197,
+          "f1": 0.8410233982068663,
+          "support": 7733,
+          "predicted": 5986
+        },
+        "brute_force": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 14130,
+          "predicted": 98
+        },
+        "botnet": {
+          "precision": 1.0,
+          "recall": 0.01539250897896357,
+          "f1": 0.03031834259727135,
+          "support": 21439,
+          "predicted": 330
+        }
+      },
+      "degradation": {
+        "macro_f1_attacks": -0.8214713842973248,
+        "detection_rate": -0.9721468249162343,
+        "one_minus_fpr": -0.0007135254716683637,
+        "precision": -0.03306146433239954,
+        "roc_auc": -0.3780577208921315
+      }
+    },
+    {
+      "name": "lightgbm",
+      "display_name": "LightGBM",
+      "kind": "supervised",
+      "status": "ok",
+      "threshold": 0.5,
+      "fit_seconds": 53.00328259996604,
+      "device": "cpu",
+      "train_rows": 1279133,
+      "in_domain": {
+        "macro_f1_attacks": 0.9973644438491771,
+        "detection_rate": 0.9952061043377292,
+        "fpr": 2.8060592172030137e-05,
+        "one_minus_fpr": 0.9999719394078279,
+        "precision": 0.9999000033332223,
+        "roc_auc": 0.9999985679563707,
+        "n": 274108
+      },
+      "cross_domain": {
+        "macro_f1_attacks": 0.32344517042630877,
+        "detection_rate": 0.09841690051358078,
+        "fpr": 0.01908347397118006,
+        "one_minus_fpr": 0.98091652602882,
+        "precision": 0.8294511378848728,
+        "roc_auc": 0.5605833956877135,
+        "n": 583722
+      },
+      "cross_per_label": {
+        "benign": {
+          "n": 300417,
+          "flagged_rate": 0.01908347397118006
+        },
+        "botnet": {
+          "n": 21439,
+          "flagged_rate": 0.9999533560333971
+        },
+        "brute_force": {
+          "n": 14130,
+          "flagged_rate": 0.0
+        },
+        "ddos": {
+          "n": 120002,
+          "flagged_rate": 0.0
+        },
+        "dos": {
+          "n": 120001,
+          "flagged_rate": 0.0036749693752552064
+        },
+        "port_scan": {
+          "n": 7733,
+          "flagged_rate": 0.7762834604939868
+        }
+      },
+      "cross_per_class": {
+        "benign": {
+          "precision": 0.5356848758514252,
+          "recall": 0.98091652602882,
+          "f1": 0.692946936241658,
+          "support": 300417,
+          "predicted": 550107
+        },
+        "dos": {
+          "precision": 1.0,
+          "recall": 0.0036749693752552064,
+          "f1": 0.007323026851098454,
+          "support": 120001,
+          "predicted": 441
+        },
+        "ddos": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 120002,
+          "predicted": 0
+        },
+        "port_scan": {
+          "precision": 0.5077386070507308,
+          "recall": 0.7636105004526057,
+          "f1": 0.6099261478076744,
+          "support": 7733,
+          "predicted": 11630
+        },
+        "brute_force": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 14130,
+          "predicted": 106
+        },
+        "botnet": {
+          "precision": 1.0,
+          "recall": 0.9999533560333971,
+          "f1": 0.999976677472771,
+          "support": 21439,
+          "predicted": 21438
+        }
+      },
+      "degradation": {
+        "macro_f1_attacks": -0.6739192734228683,
+        "detection_rate": -0.8967892038241484,
+        "one_minus_fpr": -0.019055413379007957,
+        "precision": -0.17044886544834947,
+        "roc_auc": -0.4394151722686571
+      }
+    },
+    {
+      "name": "mlp",
+      "display_name": "MLP (PyTorch)",
+      "kind": "supervised",
+      "status": "ok",
+      "threshold": 0.5,
+      "fit_seconds": 73.93681300000753,
+      "device": "cuda",
+      "train_rows": 1279133,
+      "in_domain": {
+        "macro_f1_attacks": 0.9884402096730263,
+        "detection_rate": 0.9976113461059966,
+        "fpr": 0.00016836355303218083,
+        "one_minus_fpr": 0.9998316364469678,
+        "precision": 0.9994017647938581,
+        "roc_auc": 0.9999493731713001,
+        "n": 274108
+      },
+      "cross_domain": {
+        "macro_f1_attacks": 0.31976170142345833,
+        "detection_rate": 0.07419918462434479,
+        "fpr": 0.0208044151962106,
+        "one_minus_fpr": 0.9791955848037894,
+        "precision": 0.7708188185251733,
+        "roc_auc": 0.8806782328585927,
+        "n": 583722
+      },
+      "cross_per_label": {
+        "benign": {
+          "n": 300417,
+          "flagged_rate": 0.0208044151962106
+        },
+        "botnet": {
+          "n": 21439,
+          "flagged_rate": 0.0
+        },
+        "brute_force": {
+          "n": 14130,
+          "flagged_rate": 0.9880396319886766
+        },
+        "ddos": {
+          "n": 120002,
+          "flagged_rate": 0.0
+        },
+        "dos": {
+          "n": 120001,
+          "flagged_rate": 0.010858242847976266
+        },
+        "port_scan": {
+          "n": 7733,
+          "flagged_rate": 0.7444717444717445
+        }
+      },
+      "cross_per_class": {
+        "benign": {
+          "precision": 0.5286485243085195,
+          "recall": 0.9791955848037894,
+          "f1": 0.6866098395552174,
+          "support": 300417,
+          "predicted": 556451
+        },
+        "dos": {
+          "precision": 0.9992331288343558,
+          "recall": 0.010858242847976266,
+          "f1": 0.021483038621656157,
+          "support": 120001,
+          "predicted": 1304
+        },
+        "ddos": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 120002,
+          "predicted": 0
+        },
+        "port_scan": {
+          "precision": 0.4810327540106952,
+          "recall": 0.7444717444717445,
+          "f1": 0.5844373382061824,
+          "support": 7733,
+          "predicted": 11968
+        },
+        "brute_force": {
+          "precision": 0.9977844482561463,
+          "recall": 0.9880396319886766,
+          "f1": 0.9928881302894531,
+          "support": 14130,
+          "predicted": 13992
+        },
+        "botnet": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21439,
+          "predicted": 7
+        }
+      },
+      "degradation": {
+        "macro_f1_attacks": -0.6686785082495679,
+        "detection_rate": -0.9234121614816517,
+        "one_minus_fpr": -0.020636051643178388,
+        "precision": -0.2285829462686848,
+        "roc_auc": -0.11927114031270736
+      }
+    },
+    {
+      "name": "logistic_regression",
+      "display_name": "Logistic Regression",
+      "kind": "supervised",
+      "status": "ok",
+      "threshold": 0.5074709057807923,
+      "fit_seconds": 17.12889389996417,
+      "device": "cpu",
+      "train_rows": 1000000,
+      "in_domain": {
+        "macro_f1_attacks": 0.9451347485326906,
+        "detection_rate": 0.9973625279920378,
+        "fpr": 0.0017163728878558434,
+        "one_minus_fpr": 0.9982836271121441,
+        "precision": 0.993933182351677,
+        "roc_auc": 0.9995564134018864,
+        "n": 274108
+      },
+      "cross_domain": {
+        "macro_f1_attacks": 0.36389597838162036,
+        "detection_rate": 0.1750410335151162,
+        "fpr": 0.026399970707383404,
+        "one_minus_fpr": 0.9736000292926166,
+        "precision": 0.8621199214200032,
+        "roc_auc": 0.7034739464449058,
+        "n": 583722
+      },
+      "cross_per_label": {
+        "benign": {
+          "n": 300417,
+          "flagged_rate": 0.026399970707383404
+        },
+        "botnet": {
+          "n": 21439,
+          "flagged_rate": 0.997667801669854
+        },
+        "brute_force": {
+          "n": 14130,
+          "flagged_rate": 0.0
+        },
+        "ddos": {
+          "n": 120002,
+          "flagged_rate": 0.17162213963100614
+        },
+        "dos": {
+          "n": 120001,
+          "flagged_rate": 0.014608211598236682
+        },
+        "port_scan": {
+          "n": 7733,
+          "flagged_rate": 0.7568860726755463
+        }
+      },
+      "cross_per_class": {
+        "benign": {
+          "precision": 0.5558446297137406,
+          "recall": 0.9736000292926166,
+          "f1": 0.7076690805184499,
+          "support": 300417,
+          "predicted": 526201
+        },
+        "dos": {
+          "precision": 0.9903954802259887,
+          "recall": 0.014608211598236682,
+          "f1": 0.02879174844585328,
+          "support": 120001,
+          "predicted": 1770
+        },
+        "ddos": {
+          "precision": 0.9927875946628201,
+          "recall": 0.16058899018349695,
+          "f1": 0.27645915373745633,
+          "support": 120002,
+          "predicted": 19411
+        },
+        "port_scan": {
+          "precision": 0.39555434708721365,
+          "recall": 0.7524893314366998,
+          "f1": 0.5185350204954553,
+          "support": 7733,
+          "predicted": 14711
+        },
+        "brute_force": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 14130,
+          "predicted": 105
+        },
+        "botnet": {
+          "precision": 0.9937279316112246,
+          "recall": 0.997667801669854,
+          "f1": 0.9956939692293368,
+          "support": 21439,
+          "predicted": 21524
+        }
+      },
+      "degradation": {
+        "macro_f1_attacks": -0.5812387701510703,
+        "detection_rate": -0.8223214944769216,
+        "one_minus_fpr": -0.02468359781952756,
+        "precision": -0.1318132609316739,
+        "roc_auc": -0.2960824669569806
+      }
+    },
+    {
+      "name": "isolation_forest",
+      "display_name": "Isolation Forest",
+      "kind": "anomaly",
+      "status": "ok",
+      "threshold": 0.5796703036187331,
+      "fit_seconds": 0.8443434999790043,
+      "device": "cpu",
+      "train_rows": 500000,
+      "in_domain": {
+        "macro_f1_attacks": null,
+        "detection_rate": 0.0015260844322800033,
+        "fpr": 0.010836065343765638,
+        "one_minus_fpr": 0.9891639346562343,
+        "precision": 0.038190120381901206,
+        "roc_auc": 0.9164467379257303,
+        "n": 274108
+      },
+      "cross_domain": {
+        "macro_f1_attacks": null,
+        "detection_rate": 0.0024955436720142605,
+        "fpr": 0.005006374472816119,
+        "one_minus_fpr": 0.9949936255271838,
+        "precision": 0.3197648123021257,
+        "roc_auc": 0.37548383248951767,
+        "n": 583722
+      },
+      "cross_per_label": {
+        "benign": {
+          "n": 300417,
+          "flagged_rate": 0.005006374472816119
+        },
+        "botnet": {
+          "n": 21439,
+          "flagged_rate": 0.01539250897896357
+        },
+        "brute_force": {
+          "n": 14130,
+          "flagged_rate": 0.0
+        },
+        "ddos": {
+          "n": 120002,
+          "flagged_rate": 0.0
+        },
+        "dos": {
+          "n": 120001,
+          "flagged_rate": 0.0031416404863292805
+        },
+        "port_scan": {
+          "n": 7733,
+          "flagged_rate": 0.0
+        }
+      },
+      "degradation": {
+        "macro_f1_attacks": null,
+        "detection_rate": 0.0009694592397342572,
+        "one_minus_fpr": 0.005829690870949533,
+        "precision": 0.2815746919202245,
+        "roc_auc": -0.5409629054362126
+      }
+    },
+    {
+      "name": "autoencoder",
+      "display_name": "Autoencoder (PyTorch)",
+      "kind": "anomaly",
+      "status": "ok",
+      "threshold": 0.23914114674943535,
+      "fit_seconds": 169.5142091999296,
+      "device": "cuda",
+      "train_rows": 997828,
+      "in_domain": {
+        "macro_f1_attacks": null,
+        "detection_rate": 0.14506096043791988,
+        "fpr": 0.003867684954378154,
+        "one_minus_fpr": 0.9961323150456218,
+        "precision": 0.9136021730045968,
+        "roc_auc": 0.988874668825074,
+        "n": 274108
+      },
+      "cross_domain": {
+        "macro_f1_attacks": null,
+        "detection_rate": 0.25318296535535906,
+        "fpr": 0.37799791622977397,
+        "one_minus_fpr": 0.622002083770226,
+        "precision": 0.3871225409504277,
+        "roc_auc": 0.4460453570074121,
+        "n": 583722
+      },
+      "cross_per_label": {
+        "benign": {
+          "n": 300417,
+          "flagged_rate": 0.37799791622977397
+        },
+        "botnet": {
+          "n": 21439,
+          "flagged_rate": 1.0
+        },
+        "brute_force": {
+          "n": 14130,
+          "flagged_rate": 0.0
+        },
+        "ddos": {
+          "n": 120002,
+          "flagged_rate": 0.392918451359144
+        },
+        "dos": {
+          "n": 120001,
+          "flagged_rate": 0.0049082924308964096
+        },
+        "port_scan": {
+          "n": 7733,
+          "flagged_rate": 0.32962627699469804
+        }
+      },
+      "degradation": {
+        "macro_f1_attacks": null,
+        "detection_rate": 0.10812200491743917,
+        "one_minus_fpr": -0.3741302312753958,
+        "precision": -0.5264796320541691,
+        "roc_auc": -0.5428293118176619
+      }
+    }
+  ],
+  "figure": "cicids2017__csecicids2018_degradation.png",
+  "hardware": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "cpu_threads": 16,
+    "physical_cores": 8,
+    "ram": {
+      "total_gb": 15.41,
+      "available_gb": 3.83
+    },
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "vram_gb": 4.0,
+      "compute_capability": "8.6"
+    },
+    "torch": {
+      "installed": true,
+      "version": "2.14.1+cu126",
+      "cuda_build": "12.6",
+      "cuda_available": true,
+      "device_count": 1,
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "vram_gb": 4.0,
+      "compute_capability": "8.6",
+      "cudnn": 91002
+    },
+    "xgboost": {
+      "installed": true,
+      "version": "2.1.4",
+      "built_with_cuda": true,
+      "cuda_version": "12.4",
+      "cuda_usable": true
+    },
+    "force_cpu": false,
+    "devices": {
+      "torch": "cuda",
+      "xgboost": "cuda",
+      "sklearn": "cpu (16 threads)",
+      "lightgbm": "cpu (8 threads)"
+    }
+  },
+  "versions": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "2.2.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.6.1",
+    "xgboost": "2.1.4",
+    "lightgbm": "4.7.0",
+    "optuna": "5.1.0",
+    "torch": "2.14.1+cu126",
+    "matplotlib": "3.11.2",
+    "joblib": "1.6.0",
+    "pyarrow": "26.0.1"
+  }
+}

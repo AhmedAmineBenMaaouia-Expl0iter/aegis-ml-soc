@@ -1,0 +1,1831 @@
+{
+  "started": "20261219_044952",
+  "fast": false,
+  "flows": true,
+  "real": true,
+  "phases": {
+    "ids": {
+      "phase": "ids",
+      "attacks": [
+        {
+          "attack": "sqli",
+          "variant": "classic",
+          "campaign": "demo-ids-sqli-classic",
+          "family": "sqli",
+          "requests": 60,
+          "successes": 35,
+          "blocked": 0,
+          "errors": 0,
+          "first_block_s": null,
+          "responses": {
+            "200": 16,
+            "500": 25,
+            "401": 19
+          },
+          "duration_s": 9.8,
+          "detected": 60,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": null,
+          "inspected_by_idps": 60
+        },
+        {
+          "attack": "sqli",
+          "variant": "evasion",
+          "campaign": "demo-ids-sqli-evasion",
+          "family": "sqli",
+          "requests": 40,
+          "successes": 15,
+          "blocked": 0,
+          "errors": 0,
+          "first_block_s": null,
+          "responses": {
+            "401": 14,
+            "500": 15,
+            "200": 11
+          },
+          "duration_s": 7.86,
+          "detected": 40,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": null,
+          "inspected_by_idps": 40
+        },
+        {
+          "attack": "xss",
+          "variant": "classic",
+          "campaign": "demo-ids-xss-classic",
+          "family": "xss",
+          "requests": 40,
+          "successes": 45,
+          "blocked": 0,
+          "errors": 0,
+          "first_block_s": null,
+          "responses": {
+            "500": 11,
+            "303": 20,
+            "200": 9
+          },
+          "duration_s": 7.78,
+          "detected": 41,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": null,
+          "inspected_by_idps": 41
+        },
+        {
+          "attack": "bruteforce",
+          "variant": "fast",
+          "campaign": "demo-ids-bruteforce-fast",
+          "family": "brute_force",
+          "requests": 220,
+          "successes": 1,
+          "blocked": 0,
+          "errors": 0,
+          "first_block_s": null,
+          "responses": {
+            "401": 219,
+            "200": 1
+          },
+          "duration_s": 14.45,
+          "detected": 220,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": null,
+          "inspected_by_idps": 220
+        },
+        {
+          "attack": "stuffing",
+          "variant": "distributed",
+          "campaign": "demo-ids-stuffing-distributed",
+          "family": "credential_stuffing",
+          "requests": 160,
+          "successes": 4,
+          "blocked": 0,
+          "errors": 0,
+          "first_block_s": null,
+          "responses": {
+            "401": 156,
+            "200": 4
+          },
+          "duration_s": 19.8,
+          "detected": 160,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": null,
+          "inspected_by_idps": 160
+        },
+        {
+          "attack": "flood",
+          "variant": "dos",
+          "campaign": "demo-ids-flood-dos",
+          "family": "dos",
+          "requests": 1828,
+          "successes": 1828,
+          "blocked": 0,
+          "errors": 0,
+          "first_block_s": null,
+          "responses": {
+            "200": 1828
+          },
+          "duration_s": 15.0,
+          "detected": 1827,
+          "time_to_detect_s": 0.002,
+          "requests_before_detection": 1,
+          "time_to_block_s": null,
+          "inspected_by_idps": 1828
+        },
+        {
+          "attack": "recon",
+          "variant": "tool",
+          "campaign": "demo-ids-recon-tool",
+          "family": "recon",
+          "requests": 200,
+          "successes": 0,
+          "blocked": 0,
+          "errors": 0,
+          "first_block_s": null,
+          "responses": {
+            "404": 200
+          },
+          "duration_s": 9.78,
+          "detected": 200,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": null,
+          "inspected_by_idps": 200
+        },
+        {
+          "attack": "portscan",
+          "variant": "fast",
+          "campaign": "demo-ids-portscan-fast",
+          "family": "port_scan",
+          "requests": 428,
+          "successes": 12,
+          "blocked": 0,
+          "errors": 416,
+          "first_block_s": null,
+          "responses": {},
+          "duration_s": 1.53,
+          "detected": null,
+          "time_to_detect_s": null,
+          "requests_before_detection": null,
+          "time_to_block_s": null,
+          "inspected_by_idps": null
+        },
+        {
+          "attack": "traversal",
+          "variant": "default",
+          "campaign": "demo-ids-traversal-default",
+          "family": "path_traversal",
+          "requests": 40,
+          "successes": 11,
+          "blocked": 0,
+          "errors": 0,
+          "first_block_s": null,
+          "responses": {
+            "404": 11,
+            "200": 22,
+            "403": 7
+          },
+          "duration_s": 7.78,
+          "detected": 40,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": null,
+          "inspected_by_idps": 40
+        },
+        {
+          "attack": "cmdi",
+          "variant": "default",
+          "campaign": "demo-ids-cmdi-default",
+          "family": "cmd_injection",
+          "requests": 40,
+          "successes": 13,
+          "blocked": 0,
+          "errors": 0,
+          "first_block_s": null,
+          "responses": {
+            "200": 40
+          },
+          "duration_s": 7.78,
+          "detected": 40,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": null,
+          "inspected_by_idps": 40
+        }
+      ],
+      "benign": {
+        "requests": 1235,
+        "inspected": 1235,
+        "detected": 7,
+        "denied": 0
+      },
+      "benign_generator": {
+        "requests": 1235,
+        "blocked": 0,
+        "errors": 0
+      },
+      "status": {
+        "detection_latency_ms": {
+          "mean": 0.962,
+          "p50": 0.743,
+          "p95": 1.994,
+          "p99": 2.4,
+          "n": 3864
+        },
+        "blocked_ips": 0,
+        "models": {
+          "signatures": 12,
+          "anomaly_enabled": true,
+          "http": {
+            "plane": "http",
+            "supervised": {
+              "name": "mlp",
+              "display_name": "MLP (PyTorch)",
+              "kind": "supervised",
+              "plane": "http",
+              "threshold": 0.5,
+              "n_features": 46,
+              "classes": [
+                "benign",
+                "sqli",
+                "xss",
+                "brute_force",
+                "credential_stuffing",
+                "dos",
+                "recon"
+              ],
+              "trained_at": "2026-12-19T04:48:30-08:00",
+              "dataset": {
+                "name": "aegis_lab_http",
+                "plane": "http",
+                "description": "HTTP requests captured by the AEGIS IDPS gateway in front of the lab web application, labelled with the ground truth of our own traffic generators.",
+                "source": {
+                  "files": [
+                    {
+                      "file": "capture_20261211_022501.jsonl",
+                      "bytes": 83679035
+                    },
+                    {
+                      "file": "capture_network.jsonl",
+                      "bytes": 2046
+                    }
+                  ]
+                },
+                "created_at": "2026-12-11T10:40:29+00:00",
+                "preprocessing": [
+                  "parse_jsonl",
+                  "drop_unlabelled (19 rows removed)",
+                  "drop_incomplete_features",
+                  "non_finite_to_zero",
+                  "route_extra_splits",
+                  "caps",
+                  "group_split"
+                ],
+                "license": "Generated by the project; no third-party data.",
+                "citation": [
+                  "AEGIS project (this repository): lab traffic generated and captured locally on loopback."
+                ],
+                "n_features": 46,
+                "classes": [
+                  "benign",
+                  "sqli",
+                  "xss",
+                  "brute_force",
+                  "credential_stuffing",
+                  "dos",
+                  "recon"
+                ],
+                "splits": {
+                  "train": 36954,
+                  "val": 6988,
+                  "test": 7406,
+                  "zeroday": 2894,
+                  "evasion": 3107
+                },
+                "counts": {
+                  "train": {
+                    "benign": 10131,
+                    "brute_force": 2470,
+                    "credential_stuffing": 2609,
+                    "dos": 13457,
+                    "recon": 2586,
+                    "sqli": 2636,
+                    "xss": 3065
+                  },
+                  "val": {
+                    "benign": 2169,
+                    "brute_force": 764,
+                    "credential_stuffing": 551,
+                    "dos": 1972,
+                    "recon": 543,
+                    "sqli": 398,
+                    "xss": 591
+                  },
+                  "test": {
+                    "benign": 2156,
+                    "brute_force": 421,
+                    "credential_stuffing": 617,
+                    "dos": 3065,
+                    "recon": 340,
+                    "sqli": 311,
+                    "xss": 496
+                  },
+                  "zeroday": {
+                    "cmd_injection": 1432,
+                    "path_traversal": 1462
+                  },
+                  "evasion": {
+                    "sqli": 1450,
+                    "xss": 1657
+                  }
+                },
+                "nonfinite_values_replaced": {
+                  "train": 0,
+                  "val": 0,
+                  "test": 0,
+                  "zeroday": 0,
+                  "evasion": 0
+                }
+              },
+              "metrics": {
+                "name": "mlp",
+                "display_name": "MLP (PyTorch)",
+                "family": "neural",
+                "kind": "supervised",
+                "status": "ok",
+                "error": null,
+                "hpo_seconds": 0.0,
+                "device": "cuda",
+                "train_rows": 36954,
+                "train_subsampled": false,
+                "fit_seconds": 7.825205699889921,
+                "eval_rows": 7406,
+                "eval_subsampled": false,
+                "threshold": 0.5,
+                "macro_f1_attacks": 0.9966797002352075,
+                "detection_rate": 0.9982857142857143,
+                "fpr": 0.00046382189239332097,
+                "precision": 0.9998092331171309,
+                "f1_attack": 0.9990468928707588,
+                "roc_auc": 0.99999355066702,
+                "pr_auc": 0.9999973546545137,
+                "accuracy": 0.9982446664866325,
+                "balanced_accuracy": 0.9952663923677572,
+                "precision_macro": 0.9984265994872101,
+                "recall_macro": 0.9952663923677572,
+                "f1_macro": 0.9968233409423471,
+                "f1_weighted": 0.9982392539180528,
+                "mcc": 0.997581331372836,
+                "val_macro_f1_attacks": 0.9997397504731493,
+                "val_detection_rate": 1.0,
+                "val_fpr": 0.0,
+                "zeroday_flagged_rate": 0.9993089149965446,
+                "evasion_detection_rate": 0.9990344383649823,
+                "evasion_macro_f1_attacks": 0.666206261510129,
+                "throughput_device": "cuda",
+                "throughput_device_us": 1.39852822764545,
+                "throughput_cpu_us": 3.158614637876946,
+                "latency_p50_ms": 0.0531,
+                "latency_p95_ms": 0.07431,
+                "latency_p99_ms": 0.11594099999999996,
+                "latency_mean_ms": 0.0566471,
+                "size_kb": 1390.2548828125
+              }
+            },
+            "anomaly": {
+              "name": "ocsvm",
+              "display_name": "One-Class SVM",
+              "kind": "anomaly",
+              "plane": "http",
+              "threshold": -0.6395841508205952,
+              "n_features": 46,
+              "classes": null,
+              "trained_at": "2026-12-19T04:48:30-08:00",
+              "dataset": {
+                "name": "aegis_lab_http",
+                "plane": "http",
+                "description": "HTTP requests captured by the AEGIS IDPS gateway in front of the lab web application, labelled with the ground truth of our own traffic generators.",
+                "source": {
+                  "files": [
+                    {
+                      "file": "capture_20261211_022501.jsonl",
+                      "bytes": 83679035
+                    },
+                    {
+                      "file": "capture_network.jsonl",
+                      "bytes": 2046
+                    }
+                  ]
+                },
+                "created_at": "2026-12-11T10:40:29+00:00",
+                "preprocessing": [
+                  "parse_jsonl",
+                  "drop_unlabelled (19 rows removed)",
+                  "drop_incomplete_features",
+                  "non_finite_to_zero",
+                  "route_extra_splits",
+                  "caps",
+                  "group_split"
+                ],
+                "license": "Generated by the project; no third-party data.",
+                "citation": [
+                  "AEGIS project (this repository): lab traffic generated and captured locally on loopback."
+                ],
+                "n_features": 46,
+                "classes": [
+                  "benign",
+                  "sqli",
+                  "xss",
+                  "brute_force",
+                  "credential_stuffing",
+                  "dos",
+                  "recon"
+                ],
+                "splits": {
+                  "train": 36954,
+                  "val": 6988,
+                  "test": 7406,
+                  "zeroday": 2894,
+                  "evasion": 3107
+                },
+                "counts": {
+                  "train": {
+                    "benign": 10131,
+                    "brute_force": 2470,
+                    "credential_stuffing": 2609,
+                    "dos": 13457,
+                    "recon": 2586,
+                    "sqli": 2636,
+                    "xss": 3065
+                  },
+                  "val": {
+                    "benign": 2169,
+                    "brute_force": 764,
+                    "credential_stuffing": 551,
+                    "dos": 1972,
+                    "recon": 543,
+                    "sqli": 398,
+                    "xss": 591
+                  },
+                  "test": {
+                    "benign": 2156,
+                    "brute_force": 421,
+                    "credential_stuffing": 617,
+                    "dos": 3065,
+                    "recon": 340,
+                    "sqli": 311,
+                    "xss": 496
+                  },
+                  "zeroday": {
+                    "cmd_injection": 1432,
+                    "path_traversal": 1462
+                  },
+                  "evasion": {
+                    "sqli": 1450,
+                    "xss": 1657
+                  }
+                },
+                "nonfinite_values_replaced": {
+                  "train": 0,
+                  "val": 0,
+                  "test": 0,
+                  "zeroday": 0,
+                  "evasion": 0
+                }
+              },
+              "metrics": {
+                "name": "ocsvm",
+                "display_name": "One-Class SVM",
+                "family": "kernel",
+                "kind": "anomaly",
+                "status": "ok",
+                "error": null,
+                "device": "cpu",
+                "train_rows": 10131,
+                "fit_seconds": 0.20990089990664274,
+                "train_subsampled": false,
+                "eval_rows": 7406,
+                "eval_subsampled": false,
+                "threshold": -0.6395841508205952,
+                "test_detection_rate": 0.86,
+                "test_fpr": 0.007884972170686457,
+                "test_precision": 0.9962488967343336,
+                "test_f1": 0.9231241054998977,
+                "test_roc_auc": 0.9929506140118385,
+                "test_pr_auc": 0.9964684511675543,
+                "zeroday_detection_rate": 0.9979267449896337,
+                "evasion_detection_rate": 1.0,
+                "throughput_device": "cpu",
+                "throughput_device_us": 18.240129636123257,
+                "throughput_cpu_us": 18.240129636123257,
+                "latency_p50_ms": 0.3077,
+                "latency_p95_ms": 0.5983350000000001,
+                "latency_p99_ms": 0.714583,
+                "latency_mean_ms": 0.3646537,
+                "size_kb": 19.1953125
+              }
+            }
+          },
+          "network": {
+            "plane": "network",
+            "supervised": {
+              "name": "lightgbm",
+              "display_name": "LightGBM",
+              "kind": "supervised",
+              "plane": "network",
+              "threshold": 0.5,
+              "n_features": 73,
+              "classes": [
+                "benign",
+                "dos",
+                "ddos",
+                "port_scan",
+                "brute_force",
+                "botnet"
+              ],
+              "trained_at": "2026-12-19T04:34:28-08:00",
+              "dataset": {
+                "name": "cic_combined",
+                "plane": "network",
+                "description": "Union of the prepared CIC flow datasets, for a network-plane model trained on more diverse traffic (two testbeds, two years).",
+                "created_at": "2026-12-11T10:24:31+00:00",
+                "preprocessing": [
+                  "concatenate",
+                  "zeroday_known_classes_to_test"
+                ],
+                "citation": [
+                  "I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani. Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization. ICISSP 2018.",
+                  "G. Engelen, V. Rimmer, W. Joosen. Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study. IEEE Security and Privacy Workshops (SPW) 2021.",
+                  "L. Liu, G. Engelen, T. Lynar, D. Essam, W. Joosen. Error Prevalence in NIDS datasets: A Case Study on CIC-IDS-2017 and CSE-CIC-IDS-2018. IEEE Conference on Communications and Network Security (CNS) 2022."
+                ],
+                "n_features": 73,
+                "classes": [
+                  "benign",
+                  "dos",
+                  "ddos",
+                  "port_scan",
+                  "brute_force",
+                  "botnet"
+                ],
+                "splits": {
+                  "train": 4003105,
+                  "val": 857814,
+                  "test": 857830,
+                  "zeroday": 723,
+                  "attempted": 9477
+                },
+                "counts": {
+                  "train": {
+                    "benign": 2399742,
+                    "botnet": 100559,
+                    "brute_force": 70789,
+                    "ddos": 626599,
+                    "dos": 680140,
+                    "port_scan": 125276
+                  },
+                  "val": {
+                    "benign": 514233,
+                    "botnet": 21548,
+                    "brute_force": 15170,
+                    "ddos": 134271,
+                    "dos": 145746,
+                    "port_scan": 26846
+                  },
+                  "test": {
+                    "benign": 514240,
+                    "botnet": 21550,
+                    "brute_force": 15171,
+                    "ddos": 134274,
+                    "dos": 145748,
+                    "port_scan": 26847
+                  },
+                  "zeroday": {
+                    "heartbleed": 11,
+                    "infiltration": 325,
+                    "web_attack": 387
+                  },
+                  "attempted": {
+                    "botnet": 1215,
+                    "brute_force": 83,
+                    "ddos": 13,
+                    "dos": 6160,
+                    "infiltration": 46,
+                    "web_attack": 1960
+                  }
+                },
+                "nonfinite_values_replaced": {
+                  "train": 0,
+                  "val": 0,
+                  "test": 0,
+                  "zeroday": 0,
+                  "attempted": 0
+                }
+              },
+              "metrics": {
+                "name": "lightgbm",
+                "display_name": "LightGBM",
+                "family": "boosting",
+                "kind": "supervised",
+                "status": "ok",
+                "error": null,
+                "hpo_seconds": 0.0,
+                "device": "cpu",
+                "train_rows": 4003105,
+                "train_subsampled": false,
+                "fit_seconds": 233.7644406000618,
+                "eval_rows": 857830,
+                "eval_subsampled": false,
+                "threshold": 0.5,
+                "macro_f1_attacks": 0.9990378779271758,
+                "detection_rate": 0.9978841060566372,
+                "fpr": 4.861543248288737e-05,
+                "precision": 0.9999270898952428,
+                "f1_attack": 0.9989045533869986,
+                "roc_auc": 0.9999975673012472,
+                "pr_auc": 0.9999969173055008,
+                "accuracy": 0.9991233694321718,
+                "balanced_accuracy": 0.9985404904857026,
+                "precision_macro": 0.9996142579224839,
+                "recall_macro": 0.9985404904857026,
+                "f1_macro": 0.9990764520438292,
+                "f1_weighted": 0.9991229986636865,
+                "mcc": 0.9985025609459387,
+                "val_macro_f1_attacks": 0.9998987693226435,
+                "val_detection_rate": 0.9999068633015213,
+                "val_fpr": 3.8892875408618275e-05,
+                "zeroday_flagged_rate": 0.0027662517289073307,
+                "attempted_detection_rate": 0.15806689880763955,
+                "attempted_macro_f1_attacks": 0.028003494975972043,
+                "throughput_device": "cpu",
+                "throughput_device_us": 11.389999999664724,
+                "throughput_cpu_us": 11.389999999664724,
+                "latency_p50_ms": 0.5041,
+                "latency_p95_ms": 0.689415,
+                "latency_p99_ms": 0.7969349999999997,
+                "latency_mean_ms": 0.5288951999999999,
+                "size_kb": 1907.666015625
+              }
+            },
+            "anomaly": {
+              "name": "ocsvm",
+              "display_name": "One-Class SVM",
+              "kind": "anomaly",
+              "plane": "network",
+              "threshold": -10.424222568850041,
+              "n_features": 73,
+              "classes": null,
+              "trained_at": "2026-12-19T04:34:28-08:00",
+              "dataset": {
+                "name": "cic_combined",
+                "plane": "network",
+                "description": "Union of the prepared CIC flow datasets, for a network-plane model trained on more diverse traffic (two testbeds, two years).",
+                "created_at": "2026-12-11T10:24:31+00:00",
+                "preprocessing": [
+                  "concatenate",
+                  "zeroday_known_classes_to_test"
+                ],
+                "citation": [
+                  "I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani. Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization. ICISSP 2018.",
+                  "G. Engelen, V. Rimmer, W. Joosen. Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study. IEEE Security and Privacy Workshops (SPW) 2021.",
+                  "L. Liu, G. Engelen, T. Lynar, D. Essam, W. Joosen. Error Prevalence in NIDS datasets: A Case Study on CIC-IDS-2017 and CSE-CIC-IDS-2018. IEEE Conference on Communications and Network Security (CNS) 2022."
+                ],
+                "n_features": 73,
+                "classes": [
+                  "benign",
+                  "dos",
+                  "ddos",
+                  "port_scan",
+                  "brute_force",
+                  "botnet"
+                ],
+                "splits": {
+                  "train": 4003105,
+                  "val": 857814,
+                  "test": 857830,
+                  "zeroday": 723,
+                  "attempted": 9477
+                },
+                "counts": {
+                  "train": {
+                    "benign": 2399742,
+                    "botnet": 100559,
+                    "brute_force": 70789,
+                    "ddos": 626599,
+                    "dos": 680140,
+                    "port_scan": 125276
+                  },
+                  "val": {
+                    "benign": 514233,
+                    "botnet": 21548,
+                    "brute_force": 15170,
+                    "ddos": 134271,
+                    "dos": 145746,
+                    "port_scan": 26846
+                  },
+                  "test": {
+                    "benign": 514240,
+                    "botnet": 21550,
+                    "brute_force": 15171,
+                    "ddos": 134274,
+                    "dos": 145748,
+                    "port_scan": 26847
+                  },
+                  "zeroday": {
+                    "heartbleed": 11,
+                    "infiltration": 325,
+                    "web_attack": 387
+                  },
+                  "attempted": {
+                    "botnet": 1215,
+                    "brute_force": 83,
+                    "ddos": 13,
+                    "dos": 6160,
+                    "infiltration": 46,
+                    "web_attack": 1960
+                  }
+                },
+                "nonfinite_values_replaced": {
+                  "train": 0,
+                  "val": 0,
+                  "test": 0,
+                  "zeroday": 0,
+                  "attempted": 0
+                }
+              },
+              "metrics": {
+                "name": "ocsvm",
+                "display_name": "One-Class SVM",
+                "family": "kernel",
+                "kind": "anomaly",
+                "status": "ok",
+                "error": null,
+                "device": "cpu",
+                "train_rows": 20000,
+                "fit_seconds": 0.484826699947007,
+                "train_subsampled": true,
+                "eval_rows": 300000,
+                "eval_subsampled": true,
+                "threshold": -10.424222568850041,
+                "test_detection_rate": 0.07663664502315623,
+                "test_fpr": 0.007381950167452789,
+                "test_precision": 0.886645126548196,
+                "test_f1": 0.14107919371077265,
+                "test_roc_auc": 0.47635883610505464,
+                "test_pr_auc": 0.5003108781860015,
+                "zeroday_detection_rate": 0.6127247579529738,
+                "attempted_detection_rate": 0.07702859554711407,
+                "throughput_device": "cpu",
+                "throughput_device_us": 21.615200000815094,
+                "throughput_cpu_us": 21.615200000815094,
+                "latency_p50_ms": 0.2944,
+                "latency_p95_ms": 0.459715,
+                "latency_p99_ms": 0.5839559999999998,
+                "latency_mean_ms": 0.3164316,
+                "size_kb": 44.759765625
+              }
+            }
+          },
+          "real": {
+            "plane": "real",
+            "supervised": null,
+            "anomaly": {
+              "name": "ocsvm",
+              "display_name": "One-Class SVM",
+              "kind": "anomaly",
+              "plane": "real",
+              "threshold": -1.8865270862719874,
+              "n_features": 73,
+              "classes": null,
+              "trained_at": "2026-12-19T04:37:02-08:00",
+              "dataset": {
+                "name": "pc_real_flows",
+                "rows": {
+                  "train": 3928,
+                  "val": 842,
+                  "test": 842
+                }
+              },
+              "metrics": {
+                "real_test_alert_rate": 0.0023752969121140144,
+                "attack_detection_macro": 0.13204159432723858,
+                "val_alert_rate": 0.009501187648456057
+              }
+            }
+          }
+        }
+      }
+    },
+    "ips": {
+      "phase": "ips",
+      "attacks": [
+        {
+          "attack": "sqli",
+          "variant": "classic",
+          "campaign": "demo-ips-sqli-classic",
+          "family": "sqli",
+          "requests": 60,
+          "successes": 0,
+          "blocked": 60,
+          "errors": 0,
+          "first_block_s": 0.0779999999795109,
+          "responses": {
+            "403": 60
+          },
+          "duration_s": 9.78,
+          "detected": 2,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": 0.0,
+          "inspected_by_idps": 60
+        },
+        {
+          "attack": "sqli",
+          "variant": "evasion",
+          "campaign": "demo-ips-sqli-evasion",
+          "family": "sqli",
+          "requests": 40,
+          "successes": 0,
+          "blocked": 40,
+          "errors": 0,
+          "first_block_s": 0.125,
+          "responses": {
+            "403": 40
+          },
+          "duration_s": 7.77,
+          "detected": 3,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": 0.0,
+          "inspected_by_idps": 40
+        },
+        {
+          "attack": "xss",
+          "variant": "classic",
+          "campaign": "demo-ips-xss-classic",
+          "family": "xss",
+          "requests": 40,
+          "successes": 1,
+          "blocked": 40,
+          "errors": 0,
+          "first_block_s": 0.18799999996554106,
+          "responses": {
+            "403": 40
+          },
+          "duration_s": 7.8,
+          "detected": 3,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": 0.0,
+          "inspected_by_idps": 41
+        },
+        {
+          "attack": "bruteforce",
+          "variant": "fast",
+          "campaign": "demo-ips-bruteforce-fast",
+          "family": "brute_force",
+          "requests": 220,
+          "successes": 0,
+          "blocked": 220,
+          "errors": 0,
+          "first_block_s": 0.20400000002700835,
+          "responses": {
+            "403": 220
+          },
+          "duration_s": 14.45,
+          "detected": 1,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": 0.0,
+          "inspected_by_idps": 220
+        },
+        {
+          "attack": "stuffing",
+          "variant": "distributed",
+          "campaign": "demo-ips-stuffing-distributed",
+          "family": "credential_stuffing",
+          "requests": 160,
+          "successes": 0,
+          "blocked": 160,
+          "errors": 0,
+          "first_block_s": 0.14000000001396984,
+          "responses": {
+            "403": 160
+          },
+          "duration_s": 19.78,
+          "detected": 12,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": 0.0,
+          "inspected_by_idps": 160
+        },
+        {
+          "attack": "flood",
+          "variant": "dos",
+          "campaign": "demo-ips-flood-dos",
+          "family": "dos",
+          "requests": 1826,
+          "successes": 2,
+          "blocked": 1824,
+          "errors": 0,
+          "first_block_s": 0.2190000000409782,
+          "responses": {
+            "403": 1824,
+            "200": 2
+          },
+          "duration_s": 15.0,
+          "detected": 3,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": 0.0,
+          "inspected_by_idps": 1826
+        },
+        {
+          "attack": "recon",
+          "variant": "tool",
+          "campaign": "demo-ips-recon-tool",
+          "family": "recon",
+          "requests": 200,
+          "successes": 0,
+          "blocked": 200,
+          "errors": 0,
+          "first_block_s": 0.1880000000819564,
+          "responses": {
+            "403": 200
+          },
+          "duration_s": 9.78,
+          "detected": 5,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": 0.0,
+          "inspected_by_idps": 200
+        },
+        {
+          "attack": "portscan",
+          "variant": "fast",
+          "campaign": "demo-ips-portscan-fast",
+          "family": "port_scan",
+          "requests": 428,
+          "successes": 12,
+          "blocked": 0,
+          "errors": 416,
+          "first_block_s": null,
+          "responses": {},
+          "duration_s": 1.5,
+          "detected": null,
+          "time_to_detect_s": null,
+          "requests_before_detection": null,
+          "time_to_block_s": null,
+          "inspected_by_idps": null
+        },
+        {
+          "attack": "traversal",
+          "variant": "default",
+          "campaign": "demo-ips-traversal-default",
+          "family": "path_traversal",
+          "requests": 40,
+          "successes": 0,
+          "blocked": 40,
+          "errors": 0,
+          "first_block_s": 0.18700000003445894,
+          "responses": {
+            "403": 40
+          },
+          "duration_s": 7.78,
+          "detected": 5,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": 0.0,
+          "inspected_by_idps": 40
+        },
+        {
+          "attack": "cmdi",
+          "variant": "default",
+          "campaign": "demo-ips-cmdi-default",
+          "family": "cmd_injection",
+          "requests": 40,
+          "successes": 0,
+          "blocked": 40,
+          "errors": 0,
+          "first_block_s": 0.125,
+          "responses": {
+            "403": 40
+          },
+          "duration_s": 7.78,
+          "detected": 3,
+          "time_to_detect_s": 0.0,
+          "requests_before_detection": 0,
+          "time_to_block_s": 0.0,
+          "inspected_by_idps": 40
+        }
+      ],
+      "benign": {
+        "requests": 1120,
+        "inspected": 1120,
+        "detected": 3,
+        "denied": 3
+      },
+      "benign_generator": {
+        "requests": 1120,
+        "blocked": 3,
+        "errors": 0
+      },
+      "status": {
+        "detection_latency_ms": {
+          "mean": 1.127,
+          "p50": 0.946,
+          "p95": 2.131,
+          "p99": 2.518,
+          "n": 5000
+        },
+        "blocked_ips": 23,
+        "models": {
+          "signatures": 12,
+          "anomaly_enabled": true,
+          "http": {
+            "plane": "http",
+            "supervised": {
+              "name": "mlp",
+              "display_name": "MLP (PyTorch)",
+              "kind": "supervised",
+              "plane": "http",
+              "threshold": 0.5,
+              "n_features": 46,
+              "classes": [
+                "benign",
+                "sqli",
+                "xss",
+                "brute_force",
+                "credential_stuffing",
+                "dos",
+                "recon"
+              ],
+              "trained_at": "2026-12-19T04:48:30-08:00",
+              "dataset": {
+                "name": "aegis_lab_http",
+                "plane": "http",
+                "description": "HTTP requests captured by the AEGIS IDPS gateway in front of the lab web application, labelled with the ground truth of our own traffic generators.",
+                "source": {
+                  "files": [
+                    {
+                      "file": "capture_20261211_022501.jsonl",
+                      "bytes": 83679035
+                    },
+                    {
+                      "file": "capture_network.jsonl",
+                      "bytes": 2046
+                    }
+                  ]
+                },
+                "created_at": "2026-12-11T10:40:29+00:00",
+                "preprocessing": [
+                  "parse_jsonl",
+                  "drop_unlabelled (19 rows removed)",
+                  "drop_incomplete_features",
+                  "non_finite_to_zero",
+                  "route_extra_splits",
+                  "caps",
+                  "group_split"
+                ],
+                "license": "Generated by the project; no third-party data.",
+                "citation": [
+                  "AEGIS project (this repository): lab traffic generated and captured locally on loopback."
+                ],
+                "n_features": 46,
+                "classes": [
+                  "benign",
+                  "sqli",
+                  "xss",
+                  "brute_force",
+                  "credential_stuffing",
+                  "dos",
+                  "recon"
+                ],
+                "splits": {
+                  "train": 36954,
+                  "val": 6988,
+                  "test": 7406,
+                  "zeroday": 2894,
+                  "evasion": 3107
+                },
+                "counts": {
+                  "train": {
+                    "benign": 10131,
+                    "brute_force": 2470,
+                    "credential_stuffing": 2609,
+                    "dos": 13457,
+                    "recon": 2586,
+                    "sqli": 2636,
+                    "xss": 3065
+                  },
+                  "val": {
+                    "benign": 2169,
+                    "brute_force": 764,
+                    "credential_stuffing": 551,
+                    "dos": 1972,
+                    "recon": 543,
+                    "sqli": 398,
+                    "xss": 591
+                  },
+                  "test": {
+                    "benign": 2156,
+                    "brute_force": 421,
+                    "credential_stuffing": 617,
+                    "dos": 3065,
+                    "recon": 340,
+                    "sqli": 311,
+                    "xss": 496
+                  },
+                  "zeroday": {
+                    "cmd_injection": 1432,
+                    "path_traversal": 1462
+                  },
+                  "evasion": {
+                    "sqli": 1450,
+                    "xss": 1657
+                  }
+                },
+                "nonfinite_values_replaced": {
+                  "train": 0,
+                  "val": 0,
+                  "test": 0,
+                  "zeroday": 0,
+                  "evasion": 0
+                }
+              },
+              "metrics": {
+                "name": "mlp",
+                "display_name": "MLP (PyTorch)",
+                "family": "neural",
+                "kind": "supervised",
+                "status": "ok",
+                "error": null,
+                "hpo_seconds": 0.0,
+                "device": "cuda",
+                "train_rows": 36954,
+                "train_subsampled": false,
+                "fit_seconds": 7.825205699889921,
+                "eval_rows": 7406,
+                "eval_subsampled": false,
+                "threshold": 0.5,
+                "macro_f1_attacks": 0.9966797002352075,
+                "detection_rate": 0.9982857142857143,
+                "fpr": 0.00046382189239332097,
+                "precision": 0.9998092331171309,
+                "f1_attack": 0.9990468928707588,
+                "roc_auc": 0.99999355066702,
+                "pr_auc": 0.9999973546545137,
+                "accuracy": 0.9982446664866325,
+                "balanced_accuracy": 0.9952663923677572,
+                "precision_macro": 0.9984265994872101,
+                "recall_macro": 0.9952663923677572,
+                "f1_macro": 0.9968233409423471,
+                "f1_weighted": 0.9982392539180528,
+                "mcc": 0.997581331372836,
+                "val_macro_f1_attacks": 0.9997397504731493,
+                "val_detection_rate": 1.0,
+                "val_fpr": 0.0,
+                "zeroday_flagged_rate": 0.9993089149965446,
+                "evasion_detection_rate": 0.9990344383649823,
+                "evasion_macro_f1_attacks": 0.666206261510129,
+                "throughput_device": "cuda",
+                "throughput_device_us": 1.39852822764545,
+                "throughput_cpu_us": 3.158614637876946,
+                "latency_p50_ms": 0.0531,
+                "latency_p95_ms": 0.07431,
+                "latency_p99_ms": 0.11594099999999996,
+                "latency_mean_ms": 0.0566471,
+                "size_kb": 1390.2548828125
+              }
+            },
+            "anomaly": {
+              "name": "ocsvm",
+              "display_name": "One-Class SVM",
+              "kind": "anomaly",
+              "plane": "http",
+              "threshold": -0.6395841508205952,
+              "n_features": 46,
+              "classes": null,
+              "trained_at": "2026-12-19T04:48:30-08:00",
+              "dataset": {
+                "name": "aegis_lab_http",
+                "plane": "http",
+                "description": "HTTP requests captured by the AEGIS IDPS gateway in front of the lab web application, labelled with the ground truth of our own traffic generators.",
+                "source": {
+                  "files": [
+                    {
+                      "file": "capture_20261211_022501.jsonl",
+                      "bytes": 83679035
+                    },
+                    {
+                      "file": "capture_network.jsonl",
+                      "bytes": 2046
+                    }
+                  ]
+                },
+                "created_at": "2026-12-11T10:40:29+00:00",
+                "preprocessing": [
+                  "parse_jsonl",
+                  "drop_unlabelled (19 rows removed)",
+                  "drop_incomplete_features",
+                  "non_finite_to_zero",
+                  "route_extra_splits",
+                  "caps",
+                  "group_split"
+                ],
+                "license": "Generated by the project; no third-party data.",
+                "citation": [
+                  "AEGIS project (this repository): lab traffic generated and captured locally on loopback."
+                ],
+                "n_features": 46,
+                "classes": [
+                  "benign",
+                  "sqli",
+                  "xss",
+                  "brute_force",
+                  "credential_stuffing",
+                  "dos",
+                  "recon"
+                ],
+                "splits": {
+                  "train": 36954,
+                  "val": 6988,
+                  "test": 7406,
+                  "zeroday": 2894,
+                  "evasion": 3107
+                },
+                "counts": {
+                  "train": {
+                    "benign": 10131,
+                    "brute_force": 2470,
+                    "credential_stuffing": 2609,
+                    "dos": 13457,
+                    "recon": 2586,
+                    "sqli": 2636,
+                    "xss": 3065
+                  },
+                  "val": {
+                    "benign": 2169,
+                    "brute_force": 764,
+                    "credential_stuffing": 551,
+                    "dos": 1972,
+                    "recon": 543,
+                    "sqli": 398,
+                    "xss": 591
+                  },
+                  "test": {
+                    "benign": 2156,
+                    "brute_force": 421,
+                    "credential_stuffing": 617,
+                    "dos": 3065,
+                    "recon": 340,
+                    "sqli": 311,
+                    "xss": 496
+                  },
+                  "zeroday": {
+                    "cmd_injection": 1432,
+                    "path_traversal": 1462
+                  },
+                  "evasion": {
+                    "sqli": 1450,
+                    "xss": 1657
+                  }
+                },
+                "nonfinite_values_replaced": {
+                  "train": 0,
+                  "val": 0,
+                  "test": 0,
+                  "zeroday": 0,
+                  "evasion": 0
+                }
+              },
+              "metrics": {
+                "name": "ocsvm",
+                "display_name": "One-Class SVM",
+                "family": "kernel",
+                "kind": "anomaly",
+                "status": "ok",
+                "error": null,
+                "device": "cpu",
+                "train_rows": 10131,
+                "fit_seconds": 0.20990089990664274,
+                "train_subsampled": false,
+                "eval_rows": 7406,
+                "eval_subsampled": false,
+                "threshold": -0.6395841508205952,
+                "test_detection_rate": 0.86,
+                "test_fpr": 0.007884972170686457,
+                "test_precision": 0.9962488967343336,
+                "test_f1": 0.9231241054998977,
+                "test_roc_auc": 0.9929506140118385,
+                "test_pr_auc": 0.9964684511675543,
+                "zeroday_detection_rate": 0.9979267449896337,
+                "evasion_detection_rate": 1.0,
+                "throughput_device": "cpu",
+                "throughput_device_us": 18.240129636123257,
+                "throughput_cpu_us": 18.240129636123257,
+                "latency_p50_ms": 0.3077,
+                "latency_p95_ms": 0.5983350000000001,
+                "latency_p99_ms": 0.714583,
+                "latency_mean_ms": 0.3646537,
+                "size_kb": 19.1953125
+              }
+            }
+          },
+          "network": {
+            "plane": "network",
+            "supervised": {
+              "name": "lightgbm",
+              "display_name": "LightGBM",
+              "kind": "supervised",
+              "plane": "network",
+              "threshold": 0.5,
+              "n_features": 73,
+              "classes": [
+                "benign",
+                "dos",
+                "ddos",
+                "port_scan",
+                "brute_force",
+                "botnet"
+              ],
+              "trained_at": "2026-12-19T04:34:28-08:00",
+              "dataset": {
+                "name": "cic_combined",
+                "plane": "network",
+                "description": "Union of the prepared CIC flow datasets, for a network-plane model trained on more diverse traffic (two testbeds, two years).",
+                "created_at": "2026-12-11T10:24:31+00:00",
+                "preprocessing": [
+                  "concatenate",
+                  "zeroday_known_classes_to_test"
+                ],
+                "citation": [
+                  "I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani. Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization. ICISSP 2018.",
+                  "G. Engelen, V. Rimmer, W. Joosen. Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study. IEEE Security and Privacy Workshops (SPW) 2021.",
+                  "L. Liu, G. Engelen, T. Lynar, D. Essam, W. Joosen. Error Prevalence in NIDS datasets: A Case Study on CIC-IDS-2017 and CSE-CIC-IDS-2018. IEEE Conference on Communications and Network Security (CNS) 2022."
+                ],
+                "n_features": 73,
+                "classes": [
+                  "benign",
+                  "dos",
+                  "ddos",
+                  "port_scan",
+                  "brute_force",
+                  "botnet"
+                ],
+                "splits": {
+                  "train": 4003105,
+                  "val": 857814,
+                  "test": 857830,
+                  "zeroday": 723,
+                  "attempted": 9477
+                },
+                "counts": {
+                  "train": {
+                    "benign": 2399742,
+                    "botnet": 100559,
+                    "brute_force": 70789,
+                    "ddos": 626599,
+                    "dos": 680140,
+                    "port_scan": 125276
+                  },
+                  "val": {
+                    "benign": 514233,
+                    "botnet": 21548,
+                    "brute_force": 15170,
+                    "ddos": 134271,
+                    "dos": 145746,
+                    "port_scan": 26846
+                  },
+                  "test": {
+                    "benign": 514240,
+                    "botnet": 21550,
+                    "brute_force": 15171,
+                    "ddos": 134274,
+                    "dos": 145748,
+                    "port_scan": 26847
+                  },
+                  "zeroday": {
+                    "heartbleed": 11,
+                    "infiltration": 325,
+                    "web_attack": 387
+                  },
+                  "attempted": {
+                    "botnet": 1215,
+                    "brute_force": 83,
+                    "ddos": 13,
+                    "dos": 6160,
+                    "infiltration": 46,
+                    "web_attack": 1960
+                  }
+                },
+                "nonfinite_values_replaced": {
+                  "train": 0,
+                  "val": 0,
+                  "test": 0,
+                  "zeroday": 0,
+                  "attempted": 0
+                }
+              },
+              "metrics": {
+                "name": "lightgbm",
+                "display_name": "LightGBM",
+                "family": "boosting",
+                "kind": "supervised",
+                "status": "ok",
+                "error": null,
+                "hpo_seconds": 0.0,
+                "device": "cpu",
+                "train_rows": 4003105,
+                "train_subsampled": false,
+                "fit_seconds": 233.7644406000618,
+                "eval_rows": 857830,
+                "eval_subsampled": false,
+                "threshold": 0.5,
+                "macro_f1_attacks": 0.9990378779271758,
+                "detection_rate": 0.9978841060566372,
+                "fpr": 4.861543248288737e-05,
+                "precision": 0.9999270898952428,
+                "f1_attack": 0.9989045533869986,
+                "roc_auc": 0.9999975673012472,
+                "pr_auc": 0.9999969173055008,
+                "accuracy": 0.9991233694321718,
+                "balanced_accuracy": 0.9985404904857026,
+                "precision_macro": 0.9996142579224839,
+                "recall_macro": 0.9985404904857026,
+                "f1_macro": 0.9990764520438292,
+                "f1_weighted": 0.9991229986636865,
+                "mcc": 0.9985025609459387,
+                "val_macro_f1_attacks": 0.9998987693226435,
+                "val_detection_rate": 0.9999068633015213,
+                "val_fpr": 3.8892875408618275e-05,
+                "zeroday_flagged_rate": 0.0027662517289073307,
+                "attempted_detection_rate": 0.15806689880763955,
+                "attempted_macro_f1_attacks": 0.028003494975972043,
+                "throughput_device": "cpu",
+                "throughput_device_us": 11.389999999664724,
+                "throughput_cpu_us": 11.389999999664724,
+                "latency_p50_ms": 0.5041,
+                "latency_p95_ms": 0.689415,
+                "latency_p99_ms": 0.7969349999999997,
+                "latency_mean_ms": 0.5288951999999999,
+                "size_kb": 1907.666015625
+              }
+            },
+            "anomaly": {
+              "name": "ocsvm",
+              "display_name": "One-Class SVM",
+              "kind": "anomaly",
+              "plane": "network",
+              "threshold": -10.424222568850041,
+              "n_features": 73,
+              "classes": null,
+              "trained_at": "2026-12-19T04:34:28-08:00",
+              "dataset": {
+                "name": "cic_combined",
+                "plane": "network",
+                "description": "Union of the prepared CIC flow datasets, for a network-plane model trained on more diverse traffic (two testbeds, two years).",
+                "created_at": "2026-12-11T10:24:31+00:00",
+                "preprocessing": [
+                  "concatenate",
+                  "zeroday_known_classes_to_test"
+                ],
+                "citation": [
+                  "I. Sharafaldin, A. H. Lashkari, A. A. Ghorbani. Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization. ICISSP 2018.",
+                  "G. Engelen, V. Rimmer, W. Joosen. Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study. IEEE Security and Privacy Workshops (SPW) 2021.",
+                  "L. Liu, G. Engelen, T. Lynar, D. Essam, W. Joosen. Error Prevalence in NIDS datasets: A Case Study on CIC-IDS-2017 and CSE-CIC-IDS-2018. IEEE Conference on Communications and Network Security (CNS) 2022."
+                ],
+                "n_features": 73,
+                "classes": [
+                  "benign",
+                  "dos",
+                  "ddos",
+                  "port_scan",
+                  "brute_force",
+                  "botnet"
+                ],
+                "splits": {
+                  "train": 4003105,
+                  "val": 857814,
+                  "test": 857830,
+                  "zeroday": 723,
+                  "attempted": 9477
+                },
+                "counts": {
+                  "train": {
+                    "benign": 2399742,
+                    "botnet": 100559,
+                    "brute_force": 70789,
+                    "ddos": 626599,
+                    "dos": 680140,
+                    "port_scan": 125276
+                  },
+                  "val": {
+                    "benign": 514233,
+                    "botnet": 21548,
+                    "brute_force": 15170,
+                    "ddos": 134271,
+                    "dos": 145746,
+                    "port_scan": 26846
+                  },
+                  "test": {
+                    "benign": 514240,
+                    "botnet": 21550,
+                    "brute_force": 15171,
+                    "ddos": 134274,
+                    "dos": 145748,
+                    "port_scan": 26847
+                  },
+                  "zeroday": {
+                    "heartbleed": 11,
+                    "infiltration": 325,
+                    "web_attack": 387
+                  },
+                  "attempted": {
+                    "botnet": 1215,
+                    "brute_force": 83,
+                    "ddos": 13,
+                    "dos": 6160,
+                    "infiltration": 46,
+                    "web_attack": 1960
+                  }
+                },
+                "nonfinite_values_replaced": {
+                  "train": 0,
+                  "val": 0,
+                  "test": 0,
+                  "zeroday": 0,
+                  "attempted": 0
+                }
+              },
+              "metrics": {
+                "name": "ocsvm",
+                "display_name": "One-Class SVM",
+                "family": "kernel",
+                "kind": "anomaly",
+                "status": "ok",
+                "error": null,
+                "device": "cpu",
+                "train_rows": 20000,
+                "fit_seconds": 0.484826699947007,
+                "train_subsampled": true,
+                "eval_rows": 300000,
+                "eval_subsampled": true,
+                "threshold": -10.424222568850041,
+                "test_detection_rate": 0.07663664502315623,
+                "test_fpr": 0.007381950167452789,
+                "test_precision": 0.886645126548196,
+                "test_f1": 0.14107919371077265,
+                "test_roc_auc": 0.47635883610505464,
+                "test_pr_auc": 0.5003108781860015,
+                "zeroday_detection_rate": 0.6127247579529738,
+                "attempted_detection_rate": 0.07702859554711407,
+                "throughput_device": "cpu",
+                "throughput_device_us": 21.615200000815094,
+                "throughput_cpu_us": 21.615200000815094,
+                "latency_p50_ms": 0.2944,
+                "latency_p95_ms": 0.459715,
+                "latency_p99_ms": 0.5839559999999998,
+                "latency_mean_ms": 0.3164316,
+                "size_kb": 44.759765625
+              }
+            }
+          },
+          "real": {
+            "plane": "real",
+            "supervised": null,
+            "anomaly": {
+              "name": "ocsvm",
+              "display_name": "One-Class SVM",
+              "kind": "anomaly",
+              "plane": "real",
+              "threshold": -1.8865270862719874,
+              "n_features": 73,
+              "classes": null,
+              "trained_at": "2026-12-19T04:37:02-08:00",
+              "dataset": {
+                "name": "pc_real_flows",
+                "rows": {
+                  "train": 3928,
+                  "val": 842,
+                  "test": 842
+                }
+              },
+              "metrics": {
+                "real_test_alert_rate": 0.0023752969121140144,
+                "attack_detection_macro": 0.13204159432723858,
+                "val_alert_rate": 0.009501187648456057
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "alerts": {
+    "alerts": 134,
+    "hits": 6221,
+    "actions": 102,
+    "by_type": {
+      "anomaly": {
+        "alerts": 22,
+        "hits": 837
+      },
+      "brute_force": {
+        "alerts": 2,
+        "hits": 438
+      },
+      "credential_stuffing": {
+        "alerts": 57,
+        "hits": 353
+      },
+      "dos": {
+        "alerts": 8,
+        "hits": 3667
+      },
+      "port_scan": {
+        "alerts": 4,
+        "hits": 40
+      },
+      "recon": {
+        "alerts": 16,
+        "hits": 508
+      },
+      "sqli": {
+        "alerts": 14,
+        "hits": 209
+      },
+      "xss": {
+        "alerts": 11,
+        "hits": 169
+      }
+    },
+    "by_severity": {
+      "high": 83,
+      "low": 28,
+      "medium": 23
+    },
+    "by_status": {
+      "new": 134
+    },
+    "top_sources": [
+      {
+        "src_ip": "127.66.5.1",
+        "alerts": 2,
+        "hits": 3655,
+        "types": [
+          "dos"
+        ],
+        "last_seen": 1797684702.5053613
+      },
+      {
+        "src_ip": "127.66.3.1",
+        "alerts": 4,
+        "hits": 440,
+        "types": [
+          "credential_stuffing",
+          "brute_force"
+        ],
+        "last_seen": 1797684657.6689308
+      },
+      {
+        "src_ip": "127.66.7.1",
+        "alerts": 4,
+        "hits": 431,
+        "types": [
+          "port_scan",
+          "anomaly"
+        ],
+        "last_seen": 1797684725.1194124
+      },
+      {
+        "src_ip": "127.66.7.101",
+        "alerts": 4,
+        "hits": 423,
+        "types": [
+          "port_scan",
+          "anomaly"
+        ],
+        "last_seen": 1797684883.7195787
+      },
+      {
+        "src_ip": "127.66.6.1",
+        "alerts": 2,
+        "hits": 400,
+        "types": [
+          "recon"
+        ],
+        "last_seen": 1797684717.3305635
+      },
+      {
+        "src_ip": "127.66.2.1",
+        "alerts": 2,
+        "hits": 82,
+        "types": [
+          "xss"
+        ],
+        "last_seen": 1797684638.2128668
+      },
+      {
+        "src_ip": "127.66.8.1",
+        "alerts": 6,
+        "hits": 80,
+        "types": [
+          "anomaly",
+          "recon",
+          "dos",
+          "xss"
+        ],
+        "last_seen": 1797684736.667096
+      },
+      {
+        "src_ip": "127.66.9.1",
+        "alerts": 4,
+        "hits": 80,
+        "types": [
+          "recon",
+          "xss"
+        ],
+        "last_seen": 1797684749.4838252
+      },
+      {
+        "src_ip": "127.66.1.2",
+        "alerts": 5,
+        "hits": 62,
+        "types": [
+          "sqli",
+          "anomaly",
+          "credential_stuffing"
+        ],
+        "last_seen": 1797684613.5620384
+      },
+      {
+        "src_ip": "127.66.1.1",
+        "alerts": 3,
+        "hits": 60,
+        "types": [
+          "sqli",
+          "credential_stuffing"
+        ],
+        "last_seen": 1797684612.2898707
+      }
+    ],
+    "metrics": {
+      "counters": {
+        "requests": 7611,
+        "forwarded": 4983,
+        "action_rate_limit": 3,
+        "action_block_ip": 46,
+        "flows": 1664,
+        "flow_attacks": 391,
+        "real_flows": 37,
+        "action_lock_account": 1,
+        "honeyport_hits": 16,
+        "flows_ignored": 4,
+        "denied_inspect": 38,
+        "denied": 2628,
+        "denied_blocked_ip": 2590,
+        "denied_honeyport": 7
+      },
+      "verdicts": {
+        "benign": 2346,
+        "recon": 251,
+        "dos": 1831,
+        "credential_stuffing": 179,
+        "sqli": 100,
+        "xss": 89,
+        "anomaly": 6,
+        "brute_force": 219
+      },
+      "rps_10s": 5.2,
+      "rps_60s": 21.2,
+      "detection_latency_ms": {
+        "mean": 1.127,
+        "p50": 0.946,
+        "p95": 2.131,
+        "p99": 2.518,
+        "n": 5000
+      },
+      "upstream_ms_p50": 3.247
+    },
+    "minutes": 120,
+    "since": 1797677715.0629349,
+    "server_time": 1797684915.0629349,
+    "mode": "ips",
+    "alerts_created": 66,
+    "blocked_ips": 23,
+    "rate_limited_ips": 1,
+    "locked_accounts": 0
+  },
+  "screenshots": {
+    "folder": "C:\\Users\\Ahmed Amine\\Desktop\\ProjetSoc\\reports\\demo\\20261219_044952\\screenshots",
+    "returncode": 0,
+    "extra": [
+      "assistant_todo=#/assistant|click=.chat-quick button:nth-child(4)|wait=6",
+      "traffic_real=#/traffic|scroll=#real-flows",
+      "alert_detail=#/alerts/175"
+    ]
+  }
+}

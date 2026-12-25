@@ -1,0 +1,27 @@
+2026-12-19 04:29:15 | INFO    | === AEGIS ML study: dataset=cic_combined profile=standard seed=42 ===
+2026-12-19 04:29:20 | INFO    |   Platform      : Windows-11-10.0.26300-SP0
+2026-12-19 04:29:20 | INFO    |   Python        : 3.12.10
+2026-12-19 04:29:20 | INFO    |   CPU           : AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD - 8 cores / 16 threads
+2026-12-19 04:29:20 | INFO    |   RAM           : 15.41 GiB total, 7.46 GiB available
+2026-12-19 04:29:20 | INFO    |   GPU           : NVIDIA GeForce RTX 3050 Laptop GPU (4.0 GiB VRAM, compute 8.6)
+2026-12-19 04:29:20 | INFO    |   PyTorch       : 2.14.1+cu126 (CUDA yes)
+2026-12-19 04:29:20 | INFO    |   XGBoost       : 2.1.4 (built with CUDA: True, GPU usable: True)
+2026-12-19 04:29:20 | INFO    |   Devices used  : torch=cuda, xgboost=cuda, sklearn=cpu (16 threads), lightgbm=cpu (8 threads)
+2026-12-19 04:29:27 | INFO    | loaded cic_combined/train: 4003105 rows x 73 features (1169 MB)
+2026-12-19 04:29:28 | INFO    | loaded cic_combined/val: 857814 rows x 73 features (250 MB)
+2026-12-19 04:29:29 | INFO    | loaded cic_combined/test: 857830 rows x 73 features (250 MB)
+2026-12-19 04:29:29 | INFO    | loaded cic_combined/zeroday: 723 rows x 73 features (0 MB)
+2026-12-19 04:29:30 | INFO    | loaded cic_combined/attempted: 9477 rows x 73 features (3 MB)
+2026-12-19 04:29:30 | INFO    | dataset cic_combined (network plane): 73 features, classes ['benign', 'dos', 'ddos', 'port_scan', 'brute_force', 'botnet'], splits {'train': 4003105, 'val': 857814, 'test': 857830, 'zeroday': 723, 'attempted': 9477}
+2026-12-19 04:29:30 | INFO    | rows used: {'train': 4003105, 'val': 857814, 'test': 857830, 'zeroday': 723, 'attempted': 9477} | torch device cuda | xgboost device cuda
+2026-12-19 04:29:30 | INFO    | [1/1] supervised model LightGBM
+2026-12-19 04:29:30 | INFO    |   hyper-parameters reused from reports/ml/cic_combined (no new search)
+2026-12-19 04:33:23 | INFO    |   trained in 3 min 54 s on cpu (4,003,105 training rows)
+2026-12-19 04:33:46 | INFO    |   test: macro-F1(attacks) 0.9990 | detection rate 99.79 % | FPR 0.00 % | p99 latency 0.797 ms | threshold 0.500
+2026-12-19 04:33:46 | INFO    | [1/1] anomaly detector One-Class SVM
+2026-12-19 04:33:47 | INFO    |   trained in 0.5 s on cpu (20,000 benign rows of 2,399,742)
+2026-12-19 04:34:02 | INFO    |   test: detection rate 7.66 % | FPR 0.74 % | ROC-AUC 0.4764 | zero-day DR 61.27 % | p99 latency 0.584 ms
+2026-12-19 04:34:02 | INFO    | selection (supervised): LightGBM selected on the validation split: it meets both hard constraints (validation FPR 0.00 % <= 1.00 %, p99 single-sample CPU latency 0.797 ms <= 5 ms) and has the best validation macro-F1 over attack classes (0.9999) among 1 eligible model(s). Reported on the untouched test split: macro-F1 0.9990, FPR 0.00 %.
+2026-12-19 04:34:02 | INFO    | selection (anomaly): One-Class SVM selected: best zero-day detection rate (61.27 %) at the threshold calibrated on benign validation traffic (test FPR 0.74 %).
+2026-12-19 04:34:28 | INFO    | exported plane 'network' to C:\Users\Ahmed Amine\Desktop\ProjetSoc\models\network (supervised, anomaly)
+2026-12-19 04:34:33 | INFO    | === study finished in 5 min 18 s - outputs in reports\ml\cic_combined_export ===
